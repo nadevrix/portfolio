@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nadevrix portfolio
 
-## Getting Started
+The new portfolio of Rodrigo Ricaldez Martínez. It is intentionally structured
+around independent work, precise team contributions, and verifiable evidence.
 
-First, run the development server:
+## Current stack
+
+- Next.js 16 with App Router
+- React 19 and TypeScript
+- Tailwind CSS 4
+- Vercel-ready deployment
+
+Planned additions are PostgreSQL with Drizzle ORM and a small Stellar/Soroban
+registry for selected project attestations. No database credentials or blockchain
+keys are required for the current static foundation.
+
+## Getting started
+
+Reproduce the audited dependency tree from the committed lockfile, then run the
+development server:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Dependency security
 
-To learn more about Next.js, take a look at the following resources:
+Dependency versions are pinned, install-time lifecycle scripts are disabled,
+packages younger than seven days are rejected, and the three packages whose newer
+versions were affected by ChainDrop are held to reviewed versions. See
+[SECURITY.md](./SECURITY.md) before adding or updating a dependency.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content policy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Awards and rankings require a source from the organizer or competition platform.
+Team roles may use project-owned documentation. Rodrigo's personal social profiles
+are not treated as evidence until they are updated.
 
-## Deploy on Vercel
+InnovaHack and NASA Space Apps are intentionally excluded from this portfolio.
+Orquevrix and VAIM-1 must not be modified while their GrantFox evaluation is in
+progress.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel is the primary deployment target. Render is reserved for a future
+long-running indexer or worker if the on-chain integration needs one.
