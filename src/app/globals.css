@@ -136,14 +136,16 @@ button {
 }
 
 .app-sidebar nav a:hover,
-.app-sidebar nav a:focus-visible {
+.app-sidebar nav a:focus-visible,
+.app-sidebar nav a.active {
   border-color: var(--line);
   background: var(--panel);
   color: var(--foreground);
   outline: none;
 }
 
-.app-sidebar nav a:hover span {
+.app-sidebar nav a:hover span,
+.app-sidebar nav a.active span {
   color: var(--accent);
 }
 
@@ -179,6 +181,7 @@ button {
 
 .app-main {
   min-width: 0;
+  min-height: 100vh;
   margin-left: 228px;
 }
 
@@ -280,6 +283,7 @@ button {
 }
 
 .app-section {
+  min-height: calc(100vh - 66px);
   max-width: 1500px;
   margin-inline: auto;
   padding: 48px 42px 70px;
@@ -1154,6 +1158,11 @@ button {
     font-family: var(--font-mono);
     font-size: 8px;
     text-transform: uppercase;
+  }
+
+  .mobile-navigation a.active {
+    background: var(--panel-raised);
+    color: var(--accent);
   }
 
   .app-section {

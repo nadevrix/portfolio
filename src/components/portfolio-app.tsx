@@ -14,6 +14,12 @@ import {
 } from "@/data/projects";
 
 type Filter = "all" | Ownership | "games";
+export type PortfolioView =
+  | "overview"
+  | "projects"
+  | "arcade"
+  | "registry"
+  | "contact";
 
 const copy = {
   es: {
@@ -227,10 +233,13 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
       <div className="project-links" aria-label={`${t.evidence}: ${project.name}`}>
         {project.links.map((link) => {
           const external = link.href.startsWith("http");
+          const href = link.href.startsWith("#")
+            ? `/${locale}/${link.href.slice(1)}`
+            : link.href;
 
           return (
             <a
-              href={link.href}
+              href={href}
               target={external ? "_blank" : undefined}
               rel={external ? "noreferrer" : undefined}
               key={link.href}
@@ -245,7 +254,13 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
   );
 }
 
-export function PortfolioApp({ locale }: { locale: Locale }) {
+export function PortfolioApp({
+  locale,
+  view,
+}: {
+  locale: Locale;
+  view: PortfolioView;
+}) {
   const [filter, setFilter] = useState<Filter>("all");
   const t = copy[locale];
   const alternateLocale = locale === "es" ? "en" : "es";
@@ -259,12 +274,17 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
   }, [filter]);
 
   const navigation = [
-    [t.overview, "#overview"],
-    [t.projects, "#projects"],
-    [t.arcade, "#arcade"],
-    [t.registry, "#registry"],
-    [t.contact, "#contact"],
+    ["overview", t.overview, `/${locale}`],
+    ["projects", t.projects, `/${locale}/projects`],
+    ["arcade", t.arcade, `/${locale}/arcade`],
+    ["registry", t.registry, `/${locale}/registry`],
+    ["contact", t.contact, `/${locale}/contact`],
   ] as const;
+
+  const alternateHref =
+    view === "overview"
+      ? `/${alternateLocale}`
+      : `/${alternateLocale}/${view}`;
 
   const filters: Array<[Filter, string]> = [
     ["all", t.all],
@@ -276,9 +296,9 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
   return (
     <div className="portfolio-app">
       <aside className="app-sidebar">
-        <a className="brand" href="#overview" aria-label="Nadevrix">
+        <Link className="brand" href={`/${locale}`} aria-label="Nadevrix">
           N<span>/</span>R
-        </a>
+        </Link>
 
         <div className="sidebar-identity">
           <span>RODRIGO RICALDEZ</span>
@@ -286,11 +306,16 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
         </div>
 
         <nav aria-label={t.navLabel}>
-          {navigation.map(([label, href], index) => (
-            <a href={href} key={href}>
+          {navigation.map(([id, label, href], index) => (
+            <Link
+              className={view === id ? "active" : undefined}
+              aria-current={view === id ? "page" : undefined}
+              href={href}
+              key={href}
+            >
               <span>{String(index + 1).padStart(2, "0")}</span>
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -307,7 +332,9 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
             <GridIcon />
             <span>nadevrix</span>
             <i>/</i>
-            <strong>{t.console}</strong>
+            <strong>
+              {navigation.find(([id]) => id === view)?.[1] ?? t.console}
+            </strong>
           </div>
 
           <div className="topbar-actions">
@@ -316,7 +343,7 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
             </span>
             <div className="language-switch" aria-label={t.language}>
               <span aria-current="page">{locale.toUpperCase()}</span>
-              <Link href={`/${alternateLocale}`}>
+              <Link href={alternateHref}>
                 {alternateLocale.toUpperCase()}
               </Link>
             </div>
@@ -324,13 +351,19 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
         </header>
 
         <div className="mobile-navigation" aria-label={t.navLabel}>
-          {navigation.slice(0, 4).map(([label, href]) => (
-            <a href={href} key={href}>
+          {navigation.map(([id, label, href]) => (
+            <Link
+              className={view === id ? "active" : undefined}
+              aria-current={view === id ? "page" : undefined}
+              href={href}
+              key={href}
+            >
               {label}
-            </a>
+            </Link>
           ))}
         </div>
 
+        {view === "overview" ? (
         <section id="overview" className="app-section overview-section">
           <div className="console-label">
             <span>SYS.OVERVIEW</span>
@@ -346,12 +379,12 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
                 <h1>{t.title}</h1>
                 <p>{t.intro}</p>
                 <div className="action-row">
-                  <a className="action-primary" href="#projects">
+                  <Link className="action-primary" href={`/${locale}/projects`}>
                     {t.explore} <span>↓</span>
-                  </a>
-                  <a className="action-secondary" href="#registry">
+                  </Link>
+                  <Link className="action-secondary" href={`/${locale}/registry`}>
                     {t.architecture}
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -413,7 +446,9 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
             </article>
           </div>
         </section>
+        ) : null}
 
+        {view === "projects" ? (
         <section id="projects" className="app-section projects-section">
           <div className="section-title-row">
             <div>
@@ -449,7 +484,9 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
             ))}
           </div>
         </section>
+        ) : null}
 
+        {view === "arcade" ? (
         <section id="arcade" className="app-section arcade-section">
           <div className="section-title-row">
             <div>
@@ -490,7 +527,9 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
             ))}
           </div>
         </section>
+        ) : null}
 
+        {view === "registry" ? (
         <section id="registry" className="app-section registry-section">
           <div className="registry-copy">
             <div className="console-label">
@@ -524,7 +563,9 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
             ))}
           </div>
         </section>
+        ) : null}
 
+        {view === "contact" ? (
         <footer id="contact" className="app-section app-footer">
           <div>
             <div className="console-label">
@@ -542,6 +583,7 @@ export function PortfolioApp({ locale }: { locale: Locale }) {
             ))}
           </div>
         </footer>
+        ) : null}
       </main>
     </div>
   );
