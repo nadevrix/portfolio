@@ -1,8 +1,10 @@
 import Image from "next/image";
 import {
-  independentProjects,
-  teamProjects,
+  arcadeModes,
+  independentProjectGroups,
+  teamProjectGroups,
   type Project,
+  type ProjectGroup,
 } from "@/data/projects";
 
 const socialLinks = [
@@ -30,16 +32,14 @@ function ArrowIcon() {
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <a
-      className="project-card group"
-      href={project.href}
-      target="_blank"
-      rel="noreferrer"
-    >
+    <article className="project-card group">
       <div className="flex items-start justify-between gap-5">
-        <span className="font-mono text-xs text-[var(--muted)]">
-          {String(index + 1).padStart(2, "0")}
-        </span>
+        <div>
+          <span className="font-mono text-xs text-[var(--muted)]">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <p className="project-kind">{project.kind}</p>
+        </div>
         <span className="status-pill">{project.stage}</span>
       </div>
 
@@ -48,9 +48,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <h3 className="text-2xl font-semibold tracking-[-0.04em]">
             {project.name}
           </h3>
-          <span className="rounded-full border border-[var(--line)] p-2 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
-            <ArrowIcon />
-          </span>
         </div>
         <p className="mt-4 text-sm leading-6 text-[var(--muted)]">
           {project.description}
@@ -69,8 +66,64 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </span>
           ))}
         </div>
+        <div className="project-actions">
+          {project.links.map((link) => {
+            const external = link.href.startsWith("http");
+
+            return (
+              <a
+                href={link.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
+                key={`${project.name}-${link.label}`}
+              >
+                {link.label}
+                <ArrowIcon />
+              </a>
+            );
+          })}
+        </div>
       </div>
-    </a>
+    </article>
+  );
+}
+
+function ProjectGroups({
+  groups,
+  section,
+}: {
+  groups: ProjectGroup[];
+  section: string;
+}) {
+  return (
+    <div className="project-groups">
+      {groups.map((group, groupIndex) => {
+        const offset = groups
+          .slice(0, groupIndex)
+          .reduce((total, item) => total + item.projects.length, 0);
+
+        return (
+          <div className="project-group" id={group.slug} key={group.slug}>
+            <div className="project-group-heading">
+              <span>
+                {section}.{String(groupIndex + 1).padStart(2, "0")}
+              </span>
+              <h3>{group.title}</h3>
+              <p>{group.description}</p>
+            </div>
+            <div className="project-grid">
+              {group.projects.map((project, projectIndex) => (
+                <ProjectCard
+                  project={project}
+                  index={offset + projectIndex}
+                  key={project.name}
+                />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
@@ -84,6 +137,7 @@ export default function Home() {
         <nav aria-label="Primary navigation" className="hidden gap-7 md:flex">
           <a href="#independent">Independent</a>
           <a href="#team">Team work</a>
+          <a href="#compute-arcade">Arcade</a>
           <a href="#architecture">Architecture</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -175,11 +229,7 @@ export default function Home() {
             complete system.
           </p>
         </div>
-        <div className="project-grid independent-grid">
-          {independentProjects.map((project, index) => (
-            <ProjectCard project={project} index={index} key={project.name} />
-          ))}
-        </div>
+        <ProjectGroups groups={independentProjectGroups} section="01" />
       </section>
 
       <section id="team" className="section-shell content-section border-section">
@@ -193,17 +243,51 @@ export default function Home() {
             repository, or result.
           </p>
         </div>
-        <div className="project-grid">
-          {teamProjects.map((project, index) => (
-            <ProjectCard project={project} index={index} key={project.name} />
-          ))}
+        <ProjectGroups groups={teamProjectGroups} section="02" />
+      </section>
+
+      <section id="compute-arcade" className="arcade-section">
+        <div className="section-shell">
+          <div className="section-heading arcade-heading">
+            <div>
+              <p className="section-kicker">03 / Games · Arbitrum Stylus</p>
+              <h2>Five engines. One Rust core.</h2>
+            </div>
+            <p>
+              A planned collection of short games that run instantly in browser
+              Wasm and can verify selected results with Arbitrum Stylus.
+            </p>
+          </div>
+
+          <div className="arcade-status">
+            <span>Current state</span>
+            <strong>Architecture & research</strong>
+            <p>
+              No game or contract is presented as complete yet. Each mode will be
+              prototyped locally before any testnet deployment.
+            </p>
+          </div>
+
+          <div className="arcade-grid">
+            {arcadeModes.map((mode, index) => (
+              <article className="arcade-mode" key={mode.name}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{mode.name}</h3>
+                <p>{mode.mechanic}</p>
+                <dl>
+                  <dt>Verifiable compute</dt>
+                  <dd>{mode.compute}</dd>
+                </dl>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       <section id="architecture" className="architecture-section">
         <div className="section-shell architecture-grid">
           <div>
-            <p className="section-kicker">03 / Portfolio architecture</p>
+            <p className="section-kicker">04 / Portfolio architecture</p>
             <h2 className="architecture-title">
               A portfolio that proves the stack it describes.
             </h2>
@@ -248,7 +332,7 @@ export default function Home() {
 
       <footer id="contact" className="section-shell site-footer">
         <div>
-          <p className="section-kicker">04 / Contact</p>
+          <p className="section-kicker">05 / Contact</p>
           <h2>Let&apos;s build something verifiable.</h2>
         </div>
         <div className="footer-links">
