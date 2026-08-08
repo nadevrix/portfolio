@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rodrigo Ricaldez Martínez — Full-stack Web3 Developer",
+  title: "Rodrigo Ricaldez Martínez — Full-stack Web3",
   description:
     "Portfolio of Rodrigo Ricaldez Martínez, a full-stack Web3 developer building smart contracts, backend systems, data infrastructure, and product interfaces.",
   keywords: [
@@ -25,7 +25,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="es"
+      className="h-full antialiased"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'document.documentElement.lang=location.pathname.startsWith("/en")?"en":"es"',
+          }}
+        />
+      </head>
       <body className="min-h-full">{children}</body>
     </html>
   );

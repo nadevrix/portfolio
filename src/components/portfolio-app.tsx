@@ -1,0 +1,548 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import {
+  arcadeModes,
+  localize,
+  projectCategories,
+  projects,
+  type Locale,
+  type Ownership,
+  type Project,
+} from "@/data/projects";
+
+type Filter = "all" | Ownership | "games";
+
+const copy = {
+  es: {
+    overview: "Resumen",
+    projects: "Proyectos",
+    arcade: "Arcade",
+    registry: "Registro",
+    contact: "Contacto",
+    console: "Consola pública",
+    available: "Disponible para construir",
+    title: "Full-stack Web3, de la interfaz al contrato.",
+    intro:
+      "Soy Rodrigo Ricaldez Martínez. Diseño productos completos con contratos inteligentes, backend, datos, interfaces e infraestructura de producción.",
+    explore: "Explorar proyectos",
+    architecture: "Ver arquitectura",
+    publicProjects: "proyectos públicos",
+    authoredSystems: "sistemas propios",
+    teamBuilds: "proyectos en equipo",
+    networks: "redes exploradas",
+    systemState: "Estado del sistema",
+    portfolioFrontend: "Interfaz del portafolio",
+    online: "En línea",
+    contentDatabase: "Base de datos de contenido",
+    planned: "Planificada",
+    onchainRegistry: "Registro de evidencia on-chain",
+    testnetFirst: "Testnet primero",
+    explorerTitle: "Explorador de proyectos",
+    explorerIntro:
+      "Filtra por propiedad y abre la evidencia pública sin abandonar el contexto.",
+    all: "Todos",
+    independent: "Individuales",
+    team: "En equipo",
+    games: "Juegos",
+    individual: "Individual",
+    collaborative: "Equipo",
+    role: "Rol",
+    evidence: "Evidencia",
+    arcadeEyebrow: "Juegos · Arbitrum Stylus",
+    arcadeTitle: "Compute Arcade",
+    arcadeIntro:
+      "Cinco experimentos previstos sobre un núcleo Rust compartido: ejecución inmediata con Wasm y verificación selectiva con Stylus.",
+    research: "Arquitectura e investigación",
+    noFakeDeploy:
+      "Aún no existe un contrato desplegado. Cada motor se probará localmente antes de testnet.",
+    computation: "Cálculo verificable",
+    registryEyebrow: "Arquitectura del portafolio",
+    registryTitle: "La aplicación demuestra el stack que describe.",
+    registryIntro:
+      "La interfaz funciona sin wallet ni blockchain. PostgreSQL añadirá contenido administrable y Soroban anclará únicamente hitos que valga la pena verificar.",
+    publicLayer: "Capa pública",
+    publicLayerText: "Next.js en Vercel · rápida, indexable y accesible.",
+    dataLayer: "Capa de datos",
+    dataLayerText: "PostgreSQL + Drizzle · proyectos, roles y evidencias.",
+    proofLayer: "Capa de prueba",
+    proofLayerText: "Soroban testnet · hashes y registros seleccionados.",
+    noWallet: "No se requiere wallet para explorar",
+    notDeployed: "Registro todavía no desplegado",
+    contactTitle: "¿Construimos algo verificable?",
+    contactText:
+      "Puedes revisar el código y escribirme por el canal que prefieras.",
+    location: "Santa Cruz de la Sierra · Bolivia",
+    currentFocus: "Enfoque actual",
+    focusValue: "Infraestructura verificable para IA",
+    open: "Abrir",
+    navLabel: "Navegación principal",
+    language: "Idioma",
+  },
+  en: {
+    overview: "Overview",
+    projects: "Projects",
+    arcade: "Arcade",
+    registry: "Registry",
+    contact: "Contact",
+    console: "Public console",
+    available: "Available to build",
+    title: "Full-stack Web3, from interface to contract.",
+    intro:
+      "I’m Rodrigo Ricaldez Martínez. I design complete products across smart contracts, backend systems, data, interfaces, and production infrastructure.",
+    explore: "Explore projects",
+    architecture: "View architecture",
+    publicProjects: "public projects",
+    authoredSystems: "authored systems",
+    teamBuilds: "team projects",
+    networks: "networks explored",
+    systemState: "System status",
+    portfolioFrontend: "Portfolio interface",
+    online: "Online",
+    contentDatabase: "Content database",
+    planned: "Planned",
+    onchainRegistry: "On-chain evidence registry",
+    testnetFirst: "Testnet first",
+    explorerTitle: "Project explorer",
+    explorerIntro:
+      "Filter by ownership and open public evidence without losing context.",
+    all: "All",
+    independent: "Independent",
+    team: "Team work",
+    games: "Games",
+    individual: "Independent",
+    collaborative: "Team",
+    role: "Role",
+    evidence: "Evidence",
+    arcadeEyebrow: "Games · Arbitrum Stylus",
+    arcadeTitle: "Compute Arcade",
+    arcadeIntro:
+      "Five planned experiments around a shared Rust core: instant Wasm execution and selective Stylus verification.",
+    research: "Architecture & research",
+    noFakeDeploy:
+      "No contract is deployed yet. Every engine will be tested locally before testnet.",
+    computation: "Verifiable compute",
+    registryEyebrow: "Portfolio architecture",
+    registryTitle: "The application proves the stack it describes.",
+    registryIntro:
+      "The interface works without a wallet or blockchain. PostgreSQL will add managed content, while Soroban will anchor only milestones worth verifying.",
+    publicLayer: "Public layer",
+    publicLayerText: "Next.js on Vercel · fast, indexable, and accessible.",
+    dataLayer: "Data layer",
+    dataLayerText: "PostgreSQL + Drizzle · projects, roles, and evidence.",
+    proofLayer: "Proof layer",
+    proofLayerText: "Soroban testnet · selected hashes and records.",
+    noWallet: "No wallet required to explore",
+    notDeployed: "Registry not deployed yet",
+    contactTitle: "Shall we build something verifiable?",
+    contactText: "Review the code and reach me through your preferred channel.",
+    location: "Santa Cruz de la Sierra · Bolivia",
+    currentFocus: "Current focus",
+    focusValue: "Verifiable AI infrastructure",
+    open: "Open",
+    navLabel: "Primary navigation",
+    language: "Language",
+  },
+} as const;
+
+const socialLinks = [
+  ["GitHub", "https://github.com/nadevrix"],
+  ["LinkedIn", "https://www.linkedin.com/in/nadevrix/"],
+  ["X", "https://x.com/nadevrix"],
+  ["Telegram", "https://t.me/nadevrix"],
+  ["DoraHacks", "https://dorahacks.io/hacker/nadevrix"],
+] as const;
+
+function ArrowIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16">
+      <path
+        d="M4 12 12 4m0 0H5.75M12 4v6.25"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+function GridIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16">
+      <rect x="2" y="2" width="4" height="4" rx=".5" />
+      <rect x="10" y="2" width="4" height="4" rx=".5" />
+      <rect x="2" y="10" width="4" height="4" rx=".5" />
+      <rect x="10" y="10" width="4" height="4" rx=".5" />
+    </svg>
+  );
+}
+
+function ProjectCard({ project, locale }: { project: Project; locale: Locale }) {
+  const t = copy[locale];
+  const category = projectCategories.find((item) => item.id === project.category);
+
+  return (
+    <article className="project-card">
+      <div className="project-card-top">
+        <div className="project-id">
+          <span>{project.id}</span>
+          <strong>{project.name}</strong>
+        </div>
+        <span className="status-badge">{localize(project.stage, locale)}</span>
+      </div>
+
+      <div className="project-meta-row">
+        <span>{category ? localize(category.label, locale) : project.category}</span>
+        <span>{project.network ?? "Web"}</span>
+        <span>
+          {project.ownership === "independent" ? t.individual : t.collaborative}
+        </span>
+      </div>
+
+      <p className="project-kind">{localize(project.kind, locale)}</p>
+      <p className="project-description">{localize(project.description, locale)}</p>
+
+      <dl className="project-role">
+        <dt>{t.role}</dt>
+        <dd>{localize(project.role, locale)}</dd>
+      </dl>
+
+      {project.proof ? (
+        <div className="proof-line">
+          <span aria-hidden="true" />
+          {localize(project.proof, locale)}
+        </div>
+      ) : null}
+
+      <div className="tag-row">
+        {project.stack.map((item) => (
+          <span key={item}>{item}</span>
+        ))}
+      </div>
+
+      <div className="project-links" aria-label={`${t.evidence}: ${project.name}`}>
+        {project.links.map((link) => {
+          const external = link.href.startsWith("http");
+
+          return (
+            <a
+              href={link.href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noreferrer" : undefined}
+              key={link.href}
+            >
+              {localize(link.label, locale)}
+              <ArrowIcon />
+            </a>
+          );
+        })}
+      </div>
+    </article>
+  );
+}
+
+export function PortfolioApp({ locale }: { locale: Locale }) {
+  const [filter, setFilter] = useState<Filter>("all");
+  const t = copy[locale];
+  const alternateLocale = locale === "es" ? "en" : "es";
+
+  const filteredProjects = useMemo(() => {
+    if (filter === "all") return projects;
+    if (filter === "games") {
+      return projects.filter((project) => project.category === "games");
+    }
+    return projects.filter((project) => project.ownership === filter);
+  }, [filter]);
+
+  const navigation = [
+    [t.overview, "#overview"],
+    [t.projects, "#projects"],
+    [t.arcade, "#arcade"],
+    [t.registry, "#registry"],
+    [t.contact, "#contact"],
+  ] as const;
+
+  const filters: Array<[Filter, string]> = [
+    ["all", t.all],
+    ["independent", t.independent],
+    ["team", t.team],
+    ["games", t.games],
+  ];
+
+  return (
+    <div className="portfolio-app">
+      <aside className="app-sidebar">
+        <a className="brand" href="#overview" aria-label="Nadevrix">
+          N<span>/</span>R
+        </a>
+
+        <div className="sidebar-identity">
+          <span>RODRIGO RICALDEZ</span>
+          <strong>FULL-STACK WEB3</strong>
+        </div>
+
+        <nav aria-label={t.navLabel}>
+          {navigation.map(([label, href], index) => (
+            <a href={href} key={href}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="sidebar-foot">
+          <span className="network-dot" />
+          <p>{t.available}</p>
+          <small>UTC−04:00 · BO</small>
+        </div>
+      </aside>
+
+      <main className="app-main">
+        <header className="app-topbar">
+          <div className="breadcrumb">
+            <GridIcon />
+            <span>nadevrix</span>
+            <i>/</i>
+            <strong>{t.console}</strong>
+          </div>
+
+          <div className="topbar-actions">
+            <span className="runtime-status">
+              <i /> WEB · ONLINE
+            </span>
+            <div className="language-switch" aria-label={t.language}>
+              <span aria-current="page">{locale.toUpperCase()}</span>
+              <Link href={`/${alternateLocale}`}>
+                {alternateLocale.toUpperCase()}
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        <div className="mobile-navigation" aria-label={t.navLabel}>
+          {navigation.slice(0, 4).map(([label, href]) => (
+            <a href={href} key={href}>
+              {label}
+            </a>
+          ))}
+        </div>
+
+        <section id="overview" className="app-section overview-section">
+          <div className="console-label">
+            <span>SYS.OVERVIEW</span>
+            <small>01 / 05</small>
+          </div>
+
+          <div className="overview-grid">
+            <article className="identity-panel">
+              <div className="identity-copy">
+                <div className="availability">
+                  <span /> {t.available}
+                </div>
+                <h1>{t.title}</h1>
+                <p>{t.intro}</p>
+                <div className="action-row">
+                  <a className="action-primary" href="#projects">
+                    {t.explore} <span>↓</span>
+                  </a>
+                  <a className="action-secondary" href="#registry">
+                    {t.architecture}
+                  </a>
+                </div>
+              </div>
+
+              <div className="profile-module">
+                <div className="profile-image-wrap">
+                  <Image
+                    src="/rodrigo-ricaldez.jpg"
+                    alt="Rodrigo Ricaldez Martínez"
+                    width={240}
+                    height={240}
+                    priority
+                    className="profile-image"
+                  />
+                  <span className="scan-line" aria-hidden="true" />
+                </div>
+                <dl>
+                  <div>
+                    <dt>{t.location}</dt>
+                    <dd>17.7833° S / 63.1821° W</dd>
+                  </div>
+                  <div>
+                    <dt>{t.currentFocus}</dt>
+                    <dd>{t.focusValue}</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <div className="metric-grid">
+              {[
+                ["08", t.publicProjects],
+                ["02", t.authoredSystems],
+                ["05", t.teamBuilds],
+                ["03", t.networks],
+              ].map(([value, label]) => (
+                <article className="metric-card" key={label}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </article>
+              ))}
+            </div>
+
+            <article className="system-status-panel">
+              <header>
+                <span>{t.systemState}</span>
+                <small>v0.2.0</small>
+              </header>
+              {[
+                [t.portfolioFrontend, t.online, "ready"],
+                [t.contentDatabase, t.planned, "planned"],
+                [t.onchainRegistry, t.testnetFirst, "planned"],
+              ].map(([label, status, state]) => (
+                <div className="status-row" key={label}>
+                  <span className={`status-light ${state}`} />
+                  <p>{label}</p>
+                  <strong>{status}</strong>
+                </div>
+              ))}
+            </article>
+          </div>
+        </section>
+
+        <section id="projects" className="app-section projects-section">
+          <div className="section-title-row">
+            <div>
+              <div className="console-label">
+                <span>WORK.EXPLORER</span>
+                <small>02 / 05</small>
+              </div>
+              <h2>{t.explorerTitle}</h2>
+              <p>{t.explorerIntro}</p>
+            </div>
+            <div className="filter-bar" role="group" aria-label={t.explorerTitle}>
+              {filters.map(([value, label]) => (
+                <button
+                  type="button"
+                  className={filter === value ? "active" : undefined}
+                  aria-pressed={filter === value}
+                  onClick={() => setFilter(value)}
+                  key={value}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="result-bar">
+            <span>QUERY / {filter.toUpperCase()}</span>
+            <strong>{String(filteredProjects.length).padStart(2, "0")} RESULTS</strong>
+          </div>
+          <div className="project-grid">
+            {filteredProjects.map((project) => (
+              <ProjectCard project={project} locale={locale} key={project.id} />
+            ))}
+          </div>
+        </section>
+
+        <section id="arcade" className="app-section arcade-section">
+          <div className="section-title-row">
+            <div>
+              <div className="console-label">
+                <span>LAB.ARBITRUM_STYLUS</span>
+                <small>03 / 05</small>
+              </div>
+              <p className="eyebrow">{t.arcadeEyebrow}</p>
+              <h2>{t.arcadeTitle}</h2>
+              <p>{t.arcadeIntro}</p>
+            </div>
+            <div className="research-status">
+              <span className="status-light planned" />
+              <div>
+                <strong>{t.research}</strong>
+                <p>{t.noFakeDeploy}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="arcade-grid">
+            {arcadeModes.map((mode, index) => (
+              <article className="arcade-card" key={mode.name}>
+                <header>
+                  <span>GAME_{String(index + 1).padStart(2, "0")}</span>
+                  <i>OFFLINE</i>
+                </header>
+                <div className="game-visual" aria-hidden="true">
+                  <span>{mode.name.slice(0, 2).toUpperCase()}</span>
+                </div>
+                <h3>{mode.name}</h3>
+                <p>{localize(mode.mechanic, locale)}</p>
+                <dl>
+                  <dt>{t.computation}</dt>
+                  <dd>{localize(mode.compute, locale)}</dd>
+                </dl>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="registry" className="app-section registry-section">
+          <div className="registry-copy">
+            <div className="console-label">
+              <span>SYS.ARCHITECTURE</span>
+              <small>04 / 05</small>
+            </div>
+            <p className="eyebrow">{t.registryEyebrow}</p>
+            <h2>{t.registryTitle}</h2>
+            <p>{t.registryIntro}</p>
+            <div className="registry-flags">
+              <span>{t.noWallet}</span>
+              <span>{t.notDeployed}</span>
+            </div>
+          </div>
+
+          <div className="architecture-stack">
+            {[
+              ["01", t.publicLayer, t.publicLayerText, "READY"],
+              ["02", t.dataLayer, t.dataLayerText, "PLANNED"],
+              ["03", t.proofLayer, t.proofLayerText, "PLANNED"],
+            ].map(([number, title, description, state], index) => (
+              <div className="architecture-node" key={number}>
+                <span>{number}</span>
+                <div>
+                  <strong>{title}</strong>
+                  <p>{description}</p>
+                </div>
+                <i>{state}</i>
+                {index < 2 ? <b aria-hidden="true">↓</b> : null}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <footer id="contact" className="app-section app-footer">
+          <div>
+            <div className="console-label">
+              <span>COMMS.OPEN_CHANNEL</span>
+              <small>05 / 05</small>
+            </div>
+            <h2>{t.contactTitle}</h2>
+            <p>{t.contactText}</p>
+          </div>
+          <div className="social-grid">
+            {socialLinks.map(([label, href]) => (
+              <a href={href} target="_blank" rel="noreferrer" key={label}>
+                {label} <ArrowIcon />
+              </a>
+            ))}
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
