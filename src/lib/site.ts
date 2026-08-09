@@ -121,11 +121,20 @@ export function buildLocalizedMetadata(
       siteName: "Nadevrix — Rodrigo Ricaldez Martínez",
       locale: locale === "es" ? "es_BO" : "en_US",
       alternateLocale: locale === "es" ? ["en_US"] : ["es_BO"],
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: "Rodrigo Ricaldez Martínez — Full-stack Web3",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: data.title,
       description: data.description,
+      images: ["/opengraph-image"],
     },
   };
 }
