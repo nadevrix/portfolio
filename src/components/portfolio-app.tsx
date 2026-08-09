@@ -17,6 +17,7 @@ type Filter = "all" | Ownership | "games";
 export type PortfolioView =
   | "overview"
   | "projects"
+  | "project"
   | "arcade"
   | "registry"
   | "contact";
@@ -93,6 +94,16 @@ const copy = {
     currentFocus: "Enfoque actual",
     focusValue: "Infraestructura verificable para IA",
     open: "Abrir",
+    viewCaseStudy: "Ver caso de estudio",
+    backToProjects: "Volver a proyectos",
+    projectOverview: "Contexto del proyecto",
+    contribution: "Mi contribución",
+    systemArchitecture: "Arquitectura del sistema",
+    currentStatus: "Estado actual",
+    projectEvidence: "Evidencia pública",
+    ownership: "Autoría",
+    network: "Red",
+    technology: "Tecnologías",
     navLabel: "Navegación principal",
     language: "Idioma",
   },
@@ -166,6 +177,16 @@ const copy = {
     currentFocus: "Current focus",
     focusValue: "Verifiable AI infrastructure",
     open: "Open",
+    viewCaseStudy: "View case study",
+    backToProjects: "Back to projects",
+    projectOverview: "Project context",
+    contribution: "My contribution",
+    systemArchitecture: "System architecture",
+    currentStatus: "Current status",
+    projectEvidence: "Public evidence",
+    ownership: "Ownership",
+    network: "Network",
+    technology: "Technologies",
     navLabel: "Primary navigation",
     language: "Language",
   },
@@ -269,6 +290,10 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
       </div>
 
       <div className="project-links" aria-label={`${t.evidence}: ${project.name}`}>
+        <Link href={`/${locale}/projects/${project.id}`}>
+          {t.viewCaseStudy}
+          <ArrowIcon />
+        </Link>
         {project.links.map((link) => {
           const external = link.href.startsWith("http");
           const href = link.href.startsWith("#")
@@ -292,16 +317,148 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
   );
 }
 
+function ProjectDetail({ project, locale }: { project: Project; locale: Locale }) {
+  const t = copy[locale];
+  const category = projectCategories.find((item) => item.id === project.category);
+
+  return (
+    <section className="app-section project-detail-section">
+      <Link className="detail-back" href={`/${locale}/projects`}>
+        <span aria-hidden="true">←</span> {t.backToProjects}
+      </Link>
+
+      <header className="detail-hero">
+        <div className="detail-heading">
+          <div className="detail-eyebrow">
+            <span>{category ? localize(category.label, locale) : project.category}</span>
+            <i>{localize(project.stage, locale)}</i>
+          </div>
+          <h1>{project.name}</h1>
+          <p>{localize(project.description, locale)}</p>
+        </div>
+
+        <dl className="detail-summary-grid">
+          <div>
+            <dt>{t.role}</dt>
+            <dd>{localize(project.role, locale)}</dd>
+          </div>
+          <div>
+            <dt>{t.ownership}</dt>
+            <dd>
+              {project.ownership === "independent"
+                ? t.individual
+                : t.collaborative}
+            </dd>
+          </div>
+          <div>
+            <dt>{t.network}</dt>
+            <dd>{project.network ?? "Web"}</dd>
+          </div>
+        </dl>
+      </header>
+
+      {project.preview ? (
+        <div className="detail-preview">
+          <Image
+            src={project.preview.src}
+            alt={localize(project.preview.alt, locale)}
+            width={1440}
+            height={900}
+            priority
+            sizes="(max-width: 900px) 100vw, 75vw"
+          />
+          <span>{t.deployedCapture}</span>
+        </div>
+      ) : null}
+
+      <div className="detail-layout">
+        <article className="detail-panel detail-context">
+          <span className="detail-index">01</span>
+          <h2>{t.projectOverview}</h2>
+          <p>{localize(project.caseStudy.context, locale)}</p>
+        </article>
+
+        <article className="detail-panel">
+          <span className="detail-index">02</span>
+          <h2>{t.contribution}</h2>
+          <ul className="detail-list">
+            {project.caseStudy.contributions.map((contribution) => (
+              <li key={contribution.es}>{localize(contribution, locale)}</li>
+            ))}
+          </ul>
+        </article>
+
+        <article className="detail-panel">
+          <span className="detail-index">03</span>
+          <h2>{t.systemArchitecture}</h2>
+          <ol className="architecture-list">
+            {project.caseStudy.architecture.map((item, index) => (
+              <li key={item.es}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {localize(item, locale)}
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <aside className="detail-panel detail-evidence">
+          <span className="detail-index">04</span>
+          <h2>{t.currentStatus}</h2>
+          <p>{localize(project.caseStudy.statusNote, locale)}</p>
+          {project.proof ? (
+            <div className="proof-line">
+              <span aria-hidden="true" />
+              {localize(project.proof, locale)}
+            </div>
+          ) : null}
+
+          <h3>{t.technology}</h3>
+          <div className="tag-row">
+            {project.stack.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+
+          <h3>{t.projectEvidence}</h3>
+          <div className="detail-actions">
+            {project.links.map((link) => {
+              const external = link.href.startsWith("http");
+              const href = link.href.startsWith("#")
+                ? `/${locale}/${link.href.slice(1)}`
+                : link.href;
+
+              return (
+                <a
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noreferrer" : undefined}
+                  key={link.href}
+                >
+                  {localize(link.label, locale)} <ArrowIcon />
+                </a>
+              );
+            })}
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
 export function PortfolioApp({
   locale,
   view,
+  projectId,
 }: {
   locale: Locale;
   view: PortfolioView;
+  projectId?: string;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const t = copy[locale];
   const alternateLocale = locale === "es" ? "en" : "es";
+  const selectedProject = projects.find((project) => project.id === projectId);
+  const activeView = view === "project" ? "projects" : view;
 
   const filteredProjects = useMemo(() => {
     if (filter === "all") return projects;
@@ -320,7 +477,9 @@ export function PortfolioApp({
   ] as const;
 
   const alternateHref =
-    view === "overview"
+    view === "project" && projectId
+      ? `/${alternateLocale}/projects/${projectId}`
+      : view === "overview"
       ? `/${alternateLocale}`
       : `/${alternateLocale}/${view}`;
 
@@ -346,8 +505,8 @@ export function PortfolioApp({
         <nav aria-label={t.navLabel}>
           {navigation.map(([id, label, href], index) => (
             <Link
-              className={view === id ? "active" : undefined}
-              aria-current={view === id ? "page" : undefined}
+              className={activeView === id ? "active" : undefined}
+              aria-current={activeView === id ? "page" : undefined}
               href={href}
               key={href}
             >
@@ -371,7 +530,9 @@ export function PortfolioApp({
             <span>nadevrix</span>
             <i>/</i>
             <strong>
-              {navigation.find(([id]) => id === view)?.[1] ?? t.console}
+              {view === "project"
+                ? selectedProject?.name
+                : navigation.find(([id]) => id === view)?.[1] ?? t.console}
             </strong>
           </div>
 
@@ -391,8 +552,8 @@ export function PortfolioApp({
         <div className="mobile-navigation" aria-label={t.navLabel}>
           {navigation.map(([id, label, href]) => (
             <Link
-              className={view === id ? "active" : undefined}
-              aria-current={view === id ? "page" : undefined}
+              className={activeView === id ? "active" : undefined}
+              aria-current={activeView === id ? "page" : undefined}
               href={href}
               key={href}
             >
@@ -524,6 +685,10 @@ export function PortfolioApp({
             ))}
           </div>
         </section>
+        ) : null}
+
+        {view === "project" && selectedProject ? (
+          <ProjectDetail project={selectedProject} locale={locale} />
         ) : null}
 
         {view === "arcade" ? (

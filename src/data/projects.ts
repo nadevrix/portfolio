@@ -32,6 +32,12 @@ export type Project = {
     src: string;
     alt: LocalizedText;
   };
+  caseStudy: {
+    context: LocalizedText;
+    contributions: LocalizedText[];
+    architecture: LocalizedText[];
+    statusNote: LocalizedText;
+  };
 };
 
 export const projectCategories: Array<{
@@ -74,6 +80,44 @@ export const projects: Project[] = [
     ],
     proof: { es: "4 contratos · 95 pruebas", en: "4 contracts · 95 tests" },
     network: "Stellar",
+    caseStudy: {
+      context: {
+        es: "Orquevrix reúne descubrimiento, licencias, ejecución y liquidación de trabajo con IA en un único producto verificable.",
+        en: "Orquevrix brings discovery, licensing, execution, and settlement for AI work into one verifiable product.",
+      },
+      contributions: [
+        {
+          es: "Arquitectura y desarrollo integral del producto como constructor independiente.",
+          en: "End-to-end product architecture and implementation as an independent builder.",
+        },
+        {
+          es: "Diseño de cuatro contratos y una suite pública de 95 pruebas.",
+          en: "Design of four contracts and a public suite of 95 tests.",
+        },
+        {
+          es: "Integración de flujos, licencias, medición y liquidación sobre Stellar.",
+          en: "Integration of workflows, licensing, metering, and settlement on Stellar.",
+        },
+      ],
+      architecture: [
+        {
+          es: "Interfaz y orquestación de producto en TypeScript.",
+          en: "Product interface and orchestration in TypeScript.",
+        },
+        {
+          es: "Datos de producto y ejecución persistidos en PostgreSQL.",
+          en: "Product and execution data persisted in PostgreSQL.",
+        },
+        {
+          es: "Lógica verificable implementada en Rust y Soroban.",
+          en: "Verifiable logic implemented with Rust and Soroban.",
+        },
+      ],
+      statusNote: {
+        es: "El proyecto permanece en evaluación; el portafolio solo refleja evidencia ya publicada.",
+        en: "The project remains under evaluation; this portfolio only reflects already-public evidence.",
+      },
+    },
   },
   {
     id: "vaim-1",
@@ -96,6 +140,44 @@ export const projects: Project[] = [
     ],
     proof: { es: "Especificación pública", en: "Public specification" },
     network: "Stellar",
+    caseStudy: {
+      context: {
+        es: "VAIM-1 define reglas interoperables para medir inferencia, calcular cargos y emitir recibos verificables sin depender de una implementación cerrada.",
+        en: "VAIM-1 defines interoperable rules for metering inference, calculating charges, and issuing verifiable receipts without relying on a closed implementation.",
+      },
+      contributions: [
+        {
+          es: "Autoría de la especificación abierta y su modelo de interoperabilidad.",
+          en: "Authorship of the open specification and its interoperability model.",
+        },
+        {
+          es: "Definición de cargos USDC con aritmética entera y recibos firmados.",
+          en: "Definition of integer-only USDC charges and signed usage receipts.",
+        },
+        {
+          es: "Publicación de esquemas destinados a implementaciones independientes.",
+          en: "Publication of schemas intended for independent implementations.",
+        },
+      ],
+      architecture: [
+        {
+          es: "Especificación normativa abierta como fuente de verdad.",
+          en: "Open normative specification as the source of truth.",
+        },
+        {
+          es: "JSON Schema para validar mensajes y recibos.",
+          en: "JSON Schema for validating messages and receipts.",
+        },
+        {
+          es: "Liquidación denominada en USDC mediante Stellar MPP.",
+          en: "USDC-denominated settlement through Stellar MPP.",
+        },
+      ],
+      statusNote: {
+        es: "La especificación permanece en evaluación y no se presenta como estándar adoptado.",
+        en: "The specification remains under evaluation and is not presented as an adopted standard.",
+      },
+    },
   },
   {
     id: "compute-arcade",
@@ -125,6 +207,44 @@ export const projects: Project[] = [
       en: "Labyrinth · RayLab · Colony · HashRush · PixelForge",
     },
     network: "Arbitrum",
+    caseStudy: {
+      context: {
+        es: "Compute Arcade explora cuándo el cálculo determinista de un juego se beneficia realmente de Rust, WebAssembly y verificación on-chain.",
+        en: "Compute Arcade explores when deterministic game compute genuinely benefits from Rust, WebAssembly, and on-chain verification.",
+      },
+      contributions: [
+        {
+          es: "Diseño del laboratorio y separación de cinco motores experimentales.",
+          en: "Design of the laboratory and separation of five experimental engines.",
+        },
+        {
+          es: "Creación del monorepo público con licencias MIT o Apache-2.0.",
+          en: "Creation of the public monorepo under MIT or Apache-2.0 licensing.",
+        },
+        {
+          es: "Definición de una política local-first antes de cualquier despliegue Stylus.",
+          en: "Definition of a local-first policy before any Stylus deployment.",
+        },
+      ],
+      architecture: [
+        {
+          es: "Núcleo Rust compartido para reglas deterministas.",
+          en: "Shared Rust core for deterministic rules.",
+        },
+        {
+          es: "Adaptadores WebAssembly para ejecución inmediata en navegador.",
+          en: "WebAssembly adapters for instant browser execution.",
+        },
+        {
+          es: "Stylus reservado para verificar resultados seleccionados.",
+          en: "Stylus reserved for verifying selected results.",
+        },
+      ],
+      statusNote: {
+        es: "Arquitectura y documentación publicadas; todavía no existe un juego o contrato desplegado.",
+        en: "Architecture and documentation are public; no game or contract is deployed yet.",
+      },
+    },
   },
   {
     id: "pollar",
@@ -167,6 +287,44 @@ export const projects: Project[] = [
         en: "Deployed Pollar home page",
       },
     },
+    caseStudy: {
+      context: {
+        es: "Pollar abstrae wallets y rampas para que aplicaciones de LATAM integren pagos sin trasladar la complejidad blockchain al usuario.",
+        en: "Pollar abstracts wallets and ramps so LATAM applications can integrate payments without exposing blockchain complexity to users.",
+      },
+      contributions: [
+        {
+          es: "Participación en el equipo principal como desarrollador Full-stack Web3.",
+          en: "Contribution to the core team as a Full-stack Web3 developer.",
+        },
+        {
+          es: "Trabajo sobre superficies de producto e integración de infraestructura multichain.",
+          en: "Work across product surfaces and multichain infrastructure integration.",
+        },
+        {
+          es: "Entrega dentro de un producto que opera públicamente en producción.",
+          en: "Delivery within a product that operates publicly in production.",
+        },
+      ],
+      architecture: [
+        {
+          es: "SDK e integración de producto en TypeScript.",
+          en: "SDK and product integration in TypeScript.",
+        },
+        {
+          es: "Orquestación de wallets y ciclo de vida de pagos.",
+          en: "Wallet and payment lifecycle orchestration.",
+        },
+        {
+          es: "Compatibilidad pública con Stellar y Solana.",
+          en: "Public compatibility with Stellar and Solana.",
+        },
+      ],
+      statusNote: {
+        es: "Proyecto de equipo en producción; el caso distingue explícitamente mi rol de la autoría total del producto.",
+        en: "Team project in production; this case explicitly separates my role from authorship of the full product.",
+      },
+    },
   },
   {
     id: "hivework",
@@ -206,6 +364,44 @@ export const projects: Project[] = [
         en: "Deployed Hivework demo",
       },
     },
+    caseStudy: {
+      context: {
+        es: "Hivework coordina atribución de marketing y pagos por conversión para contribuciones realizadas por personas y agentes de IA.",
+        en: "Hivework coordinates marketing attribution and conversion payouts for contributions made by people and AI agents.",
+      },
+      contributions: [
+        {
+          es: "Cofundación del proyecto y desarrollo full-stack del protocolo.",
+          en: "Project cofounding and full-stack protocol development.",
+        },
+        {
+          es: "Integración de la experiencia web con lógica on-chain en Solana.",
+          en: "Integration of the web experience with on-chain logic on Solana.",
+        },
+        {
+          es: "Persistencia e integración del producto con PostgreSQL.",
+          en: "Product persistence and integration with PostgreSQL.",
+        },
+      ],
+      architecture: [
+        {
+          es: "Programa de atribución y pagos construido con Anchor.",
+          en: "Attribution and payment program built with Anchor.",
+        },
+        {
+          es: "Interfaz de producto desarrollada con Next.js.",
+          en: "Product interface developed with Next.js.",
+        },
+        {
+          es: "PostgreSQL como capa persistente fuera de la cadena.",
+          en: "PostgreSQL as the off-chain persistence layer.",
+        },
+      ],
+      statusNote: {
+        es: "La demo pública opera sobre Solana Devnet y no se presenta como producto mainnet.",
+        en: "The public demo runs on Solana Devnet and is not presented as a mainnet product.",
+      },
+    },
   },
   {
     id: "orchaix",
@@ -229,6 +425,44 @@ export const projects: Project[] = [
         href: "https://github.com/nadevrix/orchaix",
       },
     ],
+    caseStudy: {
+      context: {
+        es: "Orchaix experimenta con la coordinación de agentes y recuperación de contexto dentro de una experiencia de producto integrada.",
+        en: "Orchaix experiments with agent coordination and context retrieval inside an integrated product experience.",
+      },
+      contributions: [
+        {
+          es: "Implementación de comunicación agent-to-agent y flujos RAG.",
+          en: "Implementation of agent-to-agent communication and RAG flows.",
+        },
+        {
+          es: "Trabajo sobre API, interfaz y endurecimiento de integraciones.",
+          en: "Work across the API, interface, and integration hardening.",
+        },
+        {
+          es: "Preparación y despliegue de la demostración del equipo.",
+          en: "Preparation and deployment of the team demonstration.",
+        },
+      ],
+      architecture: [
+        {
+          es: "Capa de coordinación de agentes mediante A2A.",
+          en: "Agent coordination layer through A2A.",
+        },
+        {
+          es: "Recuperación de conocimiento mediante RAG.",
+          en: "Knowledge retrieval through RAG.",
+        },
+        {
+          es: "API e interfaz TypeScript como superficie de producto.",
+          en: "TypeScript API and interface as the product surface.",
+        },
+      ],
+      statusNote: {
+        es: "Proyecto construido en equipo y presentado actualmente como demo.",
+        en: "Team-built project currently presented as a demo.",
+      },
+    },
   },
   {
     id: "mentoria",
@@ -252,6 +486,44 @@ export const projects: Project[] = [
         href: "https://github.com/nadevrix/MentorIA",
       },
     ],
+    caseStudy: {
+      context: {
+        es: "MentorIA combina agentes, datos persistentes y lógica de producto para construir una experiencia de mentoría integrada.",
+        en: "MentorIA combines agents, persistent data, and product logic to build an integrated mentoring experience.",
+      },
+      contributions: [
+        {
+          es: "Trabajo sobre arquitectura e integración de agentes.",
+          en: "Work on agent architecture and integration.",
+        },
+        {
+          es: "Diseño de persistencia e integración con PostgreSQL.",
+          en: "Persistence design and PostgreSQL integration.",
+        },
+        {
+          es: "Implementación de cálculos de producto y despliegue.",
+          en: "Implementation of product calculations and deployment.",
+        },
+      ],
+      architecture: [
+        {
+          es: "Agentes de IA como capa de interacción y razonamiento.",
+          en: "AI agents as the interaction and reasoning layer.",
+        },
+        {
+          es: "PostgreSQL para el estado persistente del producto.",
+          en: "PostgreSQL for persistent product state.",
+        },
+        {
+          es: "Integración full-stack para cálculos y experiencia final.",
+          en: "Full-stack integration for calculations and the final experience.",
+        },
+      ],
+      statusNote: {
+        es: "Proyecto de equipo disponible como demostración técnica.",
+        en: "Team project available as a technical demonstration.",
+      },
+    },
   },
   {
     id: "prestache",
@@ -275,6 +547,44 @@ export const projects: Project[] = [
         href: "https://github.com/Prestacho/Prestacho",
       },
     ],
+    caseStudy: {
+      context: {
+        es: "Prestache fue desarrollado como un MVP Web3 enfocado en alcanzar una entrega funcional dentro del tiempo de hackathon.",
+        en: "Prestache was developed as a Web3 MVP focused on reaching a working release within a hackathon timeframe.",
+      },
+      contributions: [
+        {
+          es: "Construcción de la base del MVP con Next.js y TypeScript.",
+          en: "Construction of the MVP foundation with Next.js and TypeScript.",
+        },
+        {
+          es: "Integración de la superficie Web3 del producto.",
+          en: "Integration of the product's Web3 surface.",
+        },
+        {
+          es: "Preparación de una versión funcional para la entrega del equipo.",
+          en: "Preparation of a working release for the team submission.",
+        },
+      ],
+      architecture: [
+        {
+          es: "Aplicación de producto construida con Next.js.",
+          en: "Product application built with Next.js.",
+        },
+        {
+          es: "Integraciones Web3 encapsuladas en la experiencia del MVP.",
+          en: "Web3 integrations embedded in the MVP experience.",
+        },
+        {
+          es: "TypeScript como base compartida de implementación.",
+          en: "TypeScript as the shared implementation foundation.",
+        },
+      ],
+      statusNote: {
+        es: "Proyecto colaborativo presentado como MVP, no como producto en producción.",
+        en: "Collaborative project presented as an MVP, not as a production product.",
+      },
+    },
   },
 ];
 
