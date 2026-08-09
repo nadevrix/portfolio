@@ -54,6 +54,25 @@ Never expose the connection string with a `NEXT_PUBLIC_` prefix and never commit
 an `.env.local` file. Vercel should receive `DATABASE_URL` through Project
 Settings → Environment Variables. A redeploy is required after adding it.
 
+## Contact intake
+
+The bilingual contact form writes validated requests to Neon through a Server
+Action. It uses a honeypot, HMAC-based rate limiting, hourly deduplication, and
+stores no raw IP address. Requests expire after 90 days; a daily authenticated
+Vercel Cron removes expired rows through the private retention endpoint.
+
+Set these server-only variables in Vercel Production and Preview:
+
+- `DATABASE_URL`: the rotated pooled Neon connection string;
+- `CONTACT_HASH_SALT`: a random secret of at least 32 characters.
+
+Set `CRON_SECRET`, a separate random secret of at least 16 characters, in
+Production. Vercel sends it automatically as a Bearer token when invoking the
+daily cleanup job.
+
+The form renders as unavailable unless both the database URL and contact hash
+salt are configured. `CRON_SECRET` authorizes only the scheduled cleanup route.
+
 ## Quality checks
 
 ```bash

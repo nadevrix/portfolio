@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ContactForm } from "@/components/contact-form";
 import {
   arcadeModes,
   localize,
@@ -90,7 +91,7 @@ const copy = {
     notDeployed: "Registro todavía no desplegado",
     contactTitle: "¿Construimos algo verificable?",
     contactText:
-      "Puedes revisar el código y escribirme por el canal que prefieras.",
+      "Envíame un brief concreto o escríbeme por el canal que prefieras.",
     location: "Santa Cruz de la Sierra · Bolivia",
     currentFocus: "Enfoque actual",
     focusValue: "Infraestructura verificable para IA",
@@ -174,7 +175,7 @@ const copy = {
     noWallet: "No wallet required to explore",
     notDeployed: "Registry not deployed yet",
     contactTitle: "Shall we build something verifiable?",
-    contactText: "Review the code and reach me through your preferred channel.",
+    contactText: "Send a concise brief or reach me through your preferred channel.",
     location: "Santa Cruz de la Sierra · Bolivia",
     currentFocus: "Current focus",
     focusValue: "Verifiable AI infrastructure",
@@ -453,12 +454,14 @@ export function PortfolioApp({
   projectId,
   projectList = staticProjects,
   contentSource = "static",
+  contactEnabled = false,
 }: {
   locale: Locale;
   view: PortfolioView;
   projectId?: string;
   projectList?: Project[];
   contentSource?: "database" | "static";
+  contactEnabled?: boolean;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const t = copy[locale];
@@ -818,21 +821,22 @@ export function PortfolioApp({
 
         {view === "contact" ? (
         <footer id="contact" className="app-section app-footer">
-          <div>
+          <div className="contact-intro-panel">
             <div className="console-label">
               <span>{t.contactChannels}</span>
               <small>05 / 05</small>
             </div>
             <h2>{t.contactTitle}</h2>
             <p>{t.contactText}</p>
+            <div className="social-grid">
+              {socialLinks.map(([label, href]) => (
+                <a href={href} target="_blank" rel="noreferrer" key={label}>
+                  {label} <ArrowIcon />
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="social-grid">
-            {socialLinks.map(([label, href]) => (
-              <a href={href} target="_blank" rel="noreferrer" key={label}>
-                {label} <ArrowIcon />
-              </a>
-            ))}
-          </div>
+          <ContactForm locale={locale} enabled={contactEnabled} />
         </footer>
         ) : null}
       </main>

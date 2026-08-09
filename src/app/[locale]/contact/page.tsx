@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PortfolioApp } from "@/components/portfolio-app";
 import type { Locale } from "@/data/projects";
+import { isContactConfigured } from "@/db/inquiries";
 import { getPageMetadata } from "@/lib/site";
 
 export async function generateMetadata({
@@ -19,5 +20,11 @@ export default async function ContactPage({
 }) {
   const { locale } = await params;
 
-  return <PortfolioApp locale={locale as Locale} view="contact" />;
+  return (
+    <PortfolioApp
+      locale={locale as Locale}
+      view="contact"
+      contactEnabled={isContactConfigured()}
+    />
+  );
 }

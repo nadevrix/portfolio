@@ -48,6 +48,21 @@ export const verificationStatusEnum = pgEnum("verification_status", [
   "failed",
 ]);
 
+export const contactInquiryTypeEnum = pgEnum("contact_inquiry_type", [
+  "product",
+  "collaboration",
+  "web3",
+  "other",
+]);
+
+export const contactInquiryStatusEnum = pgEnum("contact_inquiry_status", [
+  "new",
+  "reviewing",
+  "replied",
+  "archived",
+  "spam",
+]);
+
 const timestamps = {
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
@@ -230,6 +245,37 @@ export const projectContributors = pgTable(
   (table) => [
     primaryKey({ columns: [table.projectId, table.contributorId] }),
     index("project_contributors_project_idx").on(table.projectId),
+  ],
+);
+
+export const contactInquiries = pgTable(
+  "contact_inquiries",
+  {
+    id: serial("id").primaryKey(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    organization: text("organization"),
+    type: contactInquiryTypeEnum("type").notNull(),
+    message: text("message").notNull(),
+    locale: text("locale").notNull(),
+    consentAt: timestamp("consent_at", { withTimezone: true }).notNull(),
+    fingerprintHash: text("fingerprint_hash").notNull(),
+    dedupeHash: text("dedupe_hash").notNull(),
+    status: contactInquiryStatusEnum("status").default("new").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    ...timestamps,
+  },
+  (table) => [
+    uniqueIndex("contact_inquiries_dedupe_unique").on(table.dedupeHash),
+    index("contact_inquiries_fingerprint_created_idx").on(
+      table.fingerprintHash,
+      table.createdAt,
+    ),
+    index("contact_inquiries_status_created_idx").on(
+      table.status,
+      table.createdAt,
+    ),
+    index("contact_inquiries_expires_idx").on(table.expiresAt),
   ],
 );
 
