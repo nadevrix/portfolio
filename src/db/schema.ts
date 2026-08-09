@@ -3,6 +3,7 @@ import {
   boolean,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   primaryKey,
@@ -10,6 +11,7 @@ import {
   text,
   timestamp,
   uniqueIndex,
+  uuid,
 } from "drizzle-orm/pg-core";
 
 export const ownershipEnum = pgEnum("project_ownership", [
@@ -47,6 +49,25 @@ export const verificationStatusEnum = pgEnum("verification_status", [
   "pending",
   "verified",
   "failed",
+]);
+
+export const arcadeGameEnum = pgEnum("arcade_game", [
+  "labyrinth",
+  "raylab",
+  "colony",
+  "hashrush",
+  "pixelforge",
+]);
+
+export const arcadePlayerStatusEnum = pgEnum("arcade_player_status", [
+  "active",
+  "hidden",
+  "banned",
+]);
+
+export const arcadeApiActionEnum = pgEnum("arcade_api_action", [
+  "profile",
+  "submit",
 ]);
 
 export const contactInquiryTypeEnum = pgEnum("contact_inquiry_type", [
@@ -372,5 +393,120 @@ export const chainAttestations = pgTable(
   (table) => [
     index("chain_attestations_project_idx").on(table.projectId),
     uniqueIndex("chain_attestations_content_hash_unique").on(table.contentHash),
+  ],
+);
+
+export const arcadePlayers = pgTable(
+  "arcade_players",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    alias: text("alias").notNull(),
+    aliasKey: text("alias_key").notNull(),
+    tokenHash: text("token_hash").notNull(),
+    locale: text("locale").default("es").notNull(),
+    status: arcadePlayerStatusEnum("status").default("active").notNull(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    ...timestamps,
+  },
+  (table) => [
+    uniqueIndex("arcade_players_alias_key_unique").on(table.aliasKey),
+    uniqueIndex("arcade_players_token_hash_unique").on(table.tokenHash),
+    index("arcade_players_status_created_idx").on(
+      table.status,
+      table.createdAt,
+    ),
+  ],
+);
+
+export const arcadeRuns = pgTable(
+  "arcade_runs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    playerId: uuid("player_id")
+      .notNull()
+      .references(() => arcadePlayers.id, { onDelete: "restrict" }),
+    game: arcadeGameEnum("game").notNull(),
+    engineVersion: text("engine_version").notNull(),
+    seed: text("seed").notNull(),
+    proof: jsonb("proof").$type<Record<string, unknown>>().notNull(),
+    proofHash: text("proof_hash").notNull(),
+    score: integer("score").notNull(),
+    resultFingerprint: text("result_fingerprint").notNull(),
+    requestFingerprintHash: text("request_fingerprint_hash").notNull(),
+    verifiedAt: timestamp("verified_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    published: boolean("published").default(true).notNull(),
+    ...timestamps,
+  },
+  (table) => [
+    uniqueIndex("arcade_runs_player_proof_unique").on(
+      table.playerId,
+      table.proofHash,
+    ),
+    index("arcade_runs_game_score_idx").on(
+      table.game,
+      table.score,
+      table.verifiedAt,
+    ),
+    index("arcade_runs_player_created_idx").on(
+      table.playerId,
+      table.createdAt,
+    ),
+    index("arcade_runs_published_created_idx").on(
+      table.published,
+      table.createdAt,
+    ),
+  ],
+);
+
+export const arcadeChainEvidence = pgTable(
+  "arcade_chain_evidence",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    runId: uuid("run_id")
+      .notNull()
+      .references(() => arcadeRuns.id, { onDelete: "cascade" }),
+    network: text("network").notNull(),
+    chainId: integer("chain_id").notNull(),
+    contractAddress: text("contract_address").notNull(),
+    transactionHash: text("transaction_hash").notNull(),
+    blockNumber: bigint("block_number", { mode: "number" }).notNull(),
+    status: verificationStatusEnum("status").default("verified").notNull(),
+    attestedAt: timestamp("attested_at", { withTimezone: true }).notNull(),
+    ...timestamps,
+  },
+  (table) => [
+    uniqueIndex("arcade_chain_evidence_transaction_unique").on(
+      table.transactionHash,
+    ),
+    index("arcade_chain_evidence_run_idx").on(table.runId),
+    index("arcade_chain_evidence_network_block_idx").on(
+      table.network,
+      table.blockNumber,
+    ),
+  ],
+);
+
+export const arcadeApiEvents = pgTable(
+  "arcade_api_events",
+  {
+    id: serial("id").primaryKey(),
+    fingerprintHash: text("fingerprint_hash").notNull(),
+    action: arcadeApiActionEnum("action").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    index("arcade_api_events_fingerprint_action_idx").on(
+      table.fingerprintHash,
+      table.action,
+      table.createdAt,
+    ),
+    index("arcade_api_events_expires_idx").on(table.expiresAt),
   ],
 );

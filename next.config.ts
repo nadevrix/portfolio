@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   experimental: {
     useTypeScriptCli: false,
   },
+  outputFileTracingIncludes: {
+    "/api/arcade/runs": ["./src/arcade/engine/arcade_wasm.wasm"],
+  },
   async headers() {
     const privateHeaders = [
       { key: "Cache-Control", value: "private, no-store, max-age=0" },

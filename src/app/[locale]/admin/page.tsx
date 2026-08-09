@@ -7,6 +7,8 @@ import {
 import {
   logoutAdmin,
   startGithubLogin,
+  updateArcadePlayerStatus,
+  updateArcadeRunVisibility,
   updateInquiryStatus,
 } from "@/app/[locale]/admin/actions";
 import { AdminDeleteForm } from "@/components/admin-delete-form";
@@ -16,6 +18,10 @@ import {
   listAdminInquiries,
   type InquiryStatus,
 } from "@/db/admin-inquiries";
+import {
+  arcadePlayerStatuses,
+  listAdminArcadeRuns,
+} from "@/db/admin-arcade";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +56,15 @@ const copy = {
     deleteConfirm:
       "¿Eliminar definitivamente esta solicitud? Esta acción no se puede deshacer.",
     organization: "Organización",
+    arcadeDashboard: "Moderación de Compute Arcade",
+    arcadeDashboardText:
+      "Perfiles seudónimos y las 100 pruebas verificadas más recientes.",
+    noArcadeRuns: "Todavía no hay puntuaciones publicadas.",
+    playerState: "Estado del perfil",
+    visible: "Visible",
+    hiddenRun: "Oculta",
+    publish: "Publicar",
+    hide: "Ocultar",
     types: {
       product: "Producto o desarrollo",
       collaboration: "Colaboración",
@@ -89,6 +104,15 @@ const copy = {
     deleteConfirm:
       "Permanently delete this request? This action cannot be undone.",
     organization: "Organization",
+    arcadeDashboard: "Compute Arcade moderation",
+    arcadeDashboardText:
+      "Pseudonymous profiles and the 100 most recent verified proofs.",
+    noArcadeRuns: "No scores have been published yet.",
+    playerState: "Profile status",
+    visible: "Visible",
+    hiddenRun: "Hidden",
+    publish: "Publish",
+    hide: "Hide",
     types: {
       product: "Product or development",
       collaboration: "Collaboration",
@@ -154,7 +178,10 @@ export default async function AdminPage({
     );
   }
 
-  const inquiries = await listAdminInquiries();
+  const [inquiries, arcadeRuns] = await Promise.all([
+    listAdminInquiries(),
+    listAdminArcadeRuns(),
+  ]);
   const counts = Object.fromEntries(
     inquiryStatuses.map((status) => [
       status,
@@ -162,6 +189,8 @@ export default async function AdminPage({
     ]),
   ) as Record<InquiryStatus, number>;
   const statusAction = updateInquiryStatus.bind(null, locale);
+  const arcadePlayerAction = updateArcadePlayerStatus.bind(null, locale);
+  const arcadeRunAction = updateArcadeRunVisibility.bind(null, locale);
 
   return (
     <main className="admin-shell">
@@ -259,6 +288,72 @@ export default async function AdminPage({
           ))}
         </section>
       )}
+
+      <section className="admin-arcade-section">
+        <header>
+          <div>
+            <span className="admin-eyebrow">Rust/Wasm · Neon</span>
+            <h2>{t.arcadeDashboard}</h2>
+            <p>{t.arcadeDashboardText}</p>
+          </div>
+          <strong>{arcadeRuns.length} / 100</strong>
+        </header>
+        {arcadeRuns.length === 0 ? (
+          <p className="admin-empty">{t.noArcadeRuns}</p>
+        ) : (
+          <div className="admin-arcade-list">
+            {arcadeRuns.map((run) => {
+              const variant =
+                run.variantProof &&
+                typeof run.variantProof === "object" &&
+                "variant" in run.variantProof
+                  ? String(run.variantProof.variant)
+                  : "default";
+              return (
+                <article className="admin-arcade-run" key={run.runId}>
+                  <header>
+                    <div>
+                      <span>{run.game} · {variant}</span>
+                      <h3>@{run.alias}</h3>
+                    </div>
+                    <strong>{run.score.toLocaleString(locale === "es" ? "es-BO" : "en-US")}</strong>
+                  </header>
+                  <code>{run.proofHash}</code>
+                  <small>{formatDate(run.verifiedAt, locale)}</small>
+                  <footer>
+                    <form action={arcadePlayerAction}>
+                      <input type="hidden" name="playerId" value={run.playerId} />
+                      <label>
+                        {t.playerState}
+                        <select name="status" defaultValue={run.playerStatus}>
+                          {arcadePlayerStatuses.map((status) => (
+                            <option value={status} key={status}>{status}</option>
+                          ))}
+                        </select>
+                      </label>
+                      <button type="submit">{t.update}</button>
+                    </form>
+                    <form action={arcadeRunAction}>
+                      <input type="hidden" name="runId" value={run.runId} />
+                      <input
+                        type="hidden"
+                        name="published"
+                        value={run.published ? "false" : "true"}
+                      />
+                      <button type="submit">
+                        {run.published ? t.hide : t.publish}
+                      </button>
+                    </form>
+                    <span className={`admin-status ${run.published ? "replied" : "spam"}`}>
+                      {run.published ? t.visible : t.hiddenRun}
+                    </span>
+                  </footer>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </main>
   );
 }

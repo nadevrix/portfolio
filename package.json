@@ -14,7 +14,8 @@
     "db:generate": "drizzle-kit generate",
     "db:check": "drizzle-kit check",
     "db:migrate": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs migrate",
-    "db:seed": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --env-file=.env.local scripts/seed.ts"
+    "db:seed": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --env-file=.env.local scripts/seed.ts",
+    "test:arcade-api": "node --env-file=.env.local scripts/arcade-api-smoke.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.0.2",
