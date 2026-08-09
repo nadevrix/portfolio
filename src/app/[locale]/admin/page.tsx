@@ -4,7 +4,11 @@ import {
   getAdminSession,
   isAdminAuthConfigured,
 } from "@/auth/admin";
-import { updateInquiryStatus } from "@/app/[locale]/admin/actions";
+import {
+  logoutAdmin,
+  startGithubLogin,
+  updateInquiryStatus,
+} from "@/app/[locale]/admin/actions";
 import { AdminDeleteForm } from "@/components/admin-delete-form";
 import type { Locale } from "@/data/projects";
 import {
@@ -122,6 +126,8 @@ export default async function AdminPage({
   const configured = isAdminAuthConfigured();
   const session = configured ? await getAdminSession() : null;
   const authError = (await searchParams).auth;
+  const loginAction = startGithubLogin.bind(null, locale);
+  const logoutAction = logoutAdmin.bind(null, locale);
 
   if (!session) {
     return (
@@ -132,8 +138,7 @@ export default async function AdminPage({
           <p>{t.loginText}</p>
           {authError ? <p className="admin-alert">{t.denied}</p> : null}
           {configured ? (
-            <form action="/api/auth/github/start" method="post">
-              <input type="hidden" name="locale" value={locale} />
+            <form action={loginAction}>
               <button className="admin-primary" type="submit">
                 {t.login} <span aria-hidden="true">→</span>
               </button>
@@ -169,8 +174,7 @@ export default async function AdminPage({
         <div className="admin-session">
           <span>{t.signedIn}</span>
           <strong>@{session.githubLogin}</strong>
-          <form action="/api/auth/logout" method="post">
-            <input type="hidden" name="locale" value={locale} />
+          <form action={logoutAction}>
             <button type="submit">{t.logout}</button>
           </form>
         </div>

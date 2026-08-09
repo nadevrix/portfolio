@@ -2,6 +2,8 @@
 
 import "server-only";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { beginAdminOAuth, endAdminSession } from "@/auth/admin";
 import {
   deleteAdminInquiry,
   isInquiryStatus,
@@ -10,6 +12,25 @@ import {
 
 function normalizeLocale(value: string) {
   return value === "en" ? "en" : "es";
+}
+
+export async function startGithubLogin(localeValue: string) {
+  const locale = normalizeLocale(localeValue);
+  let authorizeUrl: URL;
+
+  try {
+    authorizeUrl = await beginAdminOAuth(locale);
+  } catch {
+    redirect(`/${locale}/admin?auth=unavailable`);
+  }
+
+  redirect(authorizeUrl.toString());
+}
+
+export async function logoutAdmin(localeValue: string) {
+  const locale = normalizeLocale(localeValue);
+  await endAdminSession();
+  redirect(`/${locale}/admin`);
 }
 
 function readInquiryId(formData: FormData) {
