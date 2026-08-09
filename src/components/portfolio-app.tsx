@@ -71,12 +71,12 @@ const copy = {
     arcadeEyebrow: "Juegos · Arbitrum Stylus",
     arcadeTitle: "Compute Arcade",
     arcadeIntro:
-      "Labyrinth ya ejecuta y valida rutas con Rust/Wasm; cuatro experimentos siguen planificados y Stylus llegará después de estabilizar el motor.",
-    research: "Demo pública e investigación",
+      "Cinco juegos públicos comparten motores deterministas en Rust/Wasm; cada simulación y puntuación aceptada se valida fuera de JavaScript.",
+    research: "Cinco demos públicas",
     noFakeDeploy:
-      "Labyrinth ya puede jugarse en Vercel. El leaderboard y el contrato todavía no están desplegados.",
+      "Los cinco juegos ya pueden jugarse en Vercel. El leaderboard y los contratos todavía no están desplegados.",
     openRepository: "Repositorio open source",
-    viewSource: "Jugar Labyrinth",
+    viewSource: "Jugar",
     computation: "Cálculo verificable",
     registryEyebrow: "Arquitectura del portafolio",
     registryTitle: "La aplicación demuestra el stack que describe.",
@@ -157,12 +157,12 @@ const copy = {
     arcadeEyebrow: "Games · Arbitrum Stylus",
     arcadeTitle: "Compute Arcade",
     arcadeIntro:
-      "Labyrinth now runs and validates routes with Rust/Wasm; four experiments remain planned, with Stylus following engine stabilization.",
-    research: "Public demo & research",
+      "Five public games share deterministic Rust/Wasm engines; every accepted simulation and score is validated outside JavaScript.",
+    research: "Five public demos",
     noFakeDeploy:
-      "Labyrinth is now playable on Vercel. The leaderboard and contract are not deployed yet.",
+      "All five games are playable on Vercel. The leaderboard and contracts are not deployed yet.",
     openRepository: "Open-source repository",
-    viewSource: "Play Labyrinth",
+    viewSource: "Play",
     computation: "Verifiable compute",
     registryEyebrow: "Portfolio architecture",
     registryTitle: "The application proves the stack it describes.",
@@ -772,7 +772,11 @@ export function PortfolioApp({
                   </i>
                 </header>
                 <div className="game-visual" aria-hidden="true">
-                  <span>{mode.name.slice(0, 2).toUpperCase()}</span>
+                  {mode.preview ? (
+                    <Image src={mode.preview} alt="" fill sizes="240px" />
+                  ) : (
+                    <span>{mode.name.slice(0, 2).toUpperCase()}</span>
+                  )}
                 </div>
                 <h3>{mode.name}</h3>
                 <p>{localize(mode.mechanic, locale)}</p>

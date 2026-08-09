@@ -186,8 +186,8 @@ export const projects: Project[] = [
     category: "games",
     kind: { es: "Laboratorio de juegos", en: "Game laboratory" },
     description: {
-      es: "Laboratorio open source con un primer juego determinista ejecutable en Rust y WebAssembly, diseñado para incorporar verificación selectiva con Arbitrum Stylus.",
-      en: "Open-source lab with a first playable deterministic game running on Rust and WebAssembly, designed for selective Arbitrum Stylus verification.",
+      es: "Cinco juegos open source ejecutables con motores deterministas en Rust y WebAssembly, diseñados para incorporar verificación selectiva con Arbitrum Stylus.",
+      en: "Five playable open-source games with deterministic Rust and WebAssembly engines, designed for selective Arbitrum Stylus verification.",
     },
     role: { es: "Constructor independiente", en: "Independent builder" },
     stage: { es: "Demo pública", en: "Public demo" },
@@ -203,8 +203,8 @@ export const projects: Project[] = [
       },
     ],
     proof: {
-      es: "Labyrinth v0.1 · 6 pruebas Rust · Wasm 4.5 KB · cero imports externos",
-      en: "Labyrinth v0.1 · 6 Rust tests · 4.5 KB Wasm · zero external imports",
+      es: "5 demos · 17 pruebas Rust · Wasm 10 KB · cero imports externos",
+      en: "5 demos · 17 Rust tests · 10 KB Wasm · zero external imports",
     },
     preview: {
       src: "/projects/compute-arcade.png",
@@ -221,16 +221,16 @@ export const projects: Project[] = [
       },
       contributions: [
         {
-          es: "Implementación del motor determinista de Labyrinth con generación, pathfinding, validación y puntuación en Rust.",
-          en: "Implementation of Labyrinth's deterministic Rust engine for generation, pathfinding, validation, and scoring.",
+          es: "Implementación de cinco motores deterministas: rutas, óptica, autómatas celulares, nonces y generación visual.",
+          en: "Implementation of five deterministic engines for routes, optics, cellular automata, nonces, and visual generation.",
         },
         {
           es: "Construcción de una ABI WebAssembly sin dependencias ni imports externos.",
           en: "Construction of a dependency-free WebAssembly ABI with no external imports.",
         },
         {
-          es: "Diseño de la interfaz jugable bilingüe para teclado, WASD y controles táctiles.",
-          en: "Design of the bilingual playable interface for keyboard, WASD, and touch controls.",
+          es: "Diseño de cinco interfaces jugables bilingües para escritorio y móvil.",
+          en: "Design of five bilingual playable interfaces for desktop and mobile.",
         },
       ],
       architecture: [
@@ -239,8 +239,8 @@ export const projects: Project[] = [
           en: "Fixed-memory no_std Rust core with seed-reproducible rules.",
         },
         {
-          es: "WebAssembly valida la ruta antes de aceptar una puntuación en el navegador.",
-          en: "WebAssembly validates the route before the browser accepts a score.",
+          es: "Un único WebAssembly valida la simulación y puntuación de los cinco juegos.",
+          en: "One WebAssembly module validates simulation and scoring across all five games.",
         },
         {
           es: "Stylus reservado para verificar resultados seleccionados.",
@@ -248,8 +248,8 @@ export const projects: Project[] = [
         },
       ],
       statusNote: {
-        es: "Labyrinth está desplegado como demo pública reproducible. El leaderboard y el contrato Stylus todavía no están desplegados.",
-        en: "Labyrinth is deployed as a reproducible public demo. The leaderboard and Stylus contract are not deployed yet.",
+        es: "Los cinco juegos están desplegados como demos públicas reproducibles. El leaderboard y los contratos Stylus todavía no están desplegados.",
+        en: "All five games are deployed as reproducible public demos. The leaderboard and Stylus contracts are not deployed yet.",
       },
     },
   },
@@ -602,6 +602,7 @@ export const arcadeModes: Array<{
   stage: LocalizedText;
   available?: boolean;
   href?: string;
+  preview?: string;
 }> = [
   {
     name: "Labyrinth",
@@ -616,6 +617,7 @@ export const arcadeModes: Array<{
     stage: { es: "Demo pública", en: "Public demo" },
     available: true,
     href: "https://compute-arcade.vercel.app/",
+    preview: "/projects/compute-arcade.png",
   },
   {
     name: "RayLab",
@@ -627,7 +629,10 @@ export const arcadeModes: Array<{
       es: "Intersecciones, reflexión y puntuación de objetivos",
       en: "Intersections, reflection, and target scoring",
     },
-    stage: { es: "Planificado", en: "Planned" },
+    stage: { es: "Demo pública", en: "Public demo" },
+    available: true,
+    href: "https://compute-arcade.vercel.app/raylab/",
+    preview: "/projects/raylab.png",
   },
   {
     name: "Colony",
@@ -639,7 +644,10 @@ export const arcadeModes: Array<{
       es: "Evolución de cuadrículas durante muchas generaciones",
       en: "Grid evolution across many generations",
     },
-    stage: { es: "Planificado", en: "Planned" },
+    stage: { es: "Demo pública", en: "Public demo" },
+    available: true,
+    href: "https://compute-arcade.vercel.app/colony/",
+    preview: "/projects/colony.png",
   },
   {
     name: "HashRush",
@@ -651,7 +659,10 @@ export const arcadeModes: Array<{
       es: "Hashing por lotes y verificación de pruebas",
       en: "Batched hashing and proof verification",
     },
-    stage: { es: "Planificado", en: "Planned" },
+    stage: { es: "Demo pública", en: "Public demo" },
+    available: true,
+    href: "https://compute-arcade.vercel.app/hashrush/",
+    preview: "/projects/hashrush.png",
   },
   {
     name: "PixelForge",
@@ -663,7 +674,10 @@ export const arcadeModes: Array<{
       es: "Generación procedural con semilla y hash del resultado",
       en: "Seeded procedural generation and output hashing",
     },
-    stage: { es: "Planificado", en: "Planned" },
+    stage: { es: "Demo pública", en: "Public demo" },
+    available: true,
+    href: "https://compute-arcade.vercel.app/pixelforge/",
+    preview: "/projects/pixelforge.png",
   },
 ];
 

@@ -999,6 +999,7 @@ button {
 }
 
 .game-visual {
+  position: relative;
   display: grid;
   margin-top: 18px;
   border: 1px solid var(--line);
@@ -1007,6 +1008,11 @@ button {
   background-size: 14px 14px;
   aspect-ratio: 1.6;
   place-items: center;
+}
+
+.game-visual img {
+  object-fit: cover;
+  object-position: center top;
 }
 
 .game-visual span {
