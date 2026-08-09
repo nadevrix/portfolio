@@ -186,25 +186,21 @@ export const projects: Project[] = [
     category: "games",
     kind: { es: "Laboratorio de juegos", en: "Game laboratory" },
     description: {
-      es: "Cinco motores experimentales que compartirán un núcleo Rust entre WebAssembly en navegador y verificación con Arbitrum Stylus.",
-      en: "Five experimental engines planned around one Rust core shared by browser WebAssembly and Arbitrum Stylus verification.",
+      es: "Laboratorio open source con un primer juego determinista ejecutable en Rust y WebAssembly, diseñado para incorporar verificación selectiva con Arbitrum Stylus.",
+      en: "Open-source lab with a first playable deterministic game running on Rust and WebAssembly, designed for selective Arbitrum Stylus verification.",
     },
     role: { es: "Constructor independiente", en: "Independent builder" },
-    stage: { es: "Planificación", en: "Planning" },
-    stack: ["Rust", "WebAssembly", "Arbitrum Stylus", "Next.js"],
+    stage: { es: "Prototipo local", en: "Local prototype" },
+    stack: ["Rust", "WebAssembly", "JavaScript", "Arbitrum Stylus"],
     links: [
       {
         label: { es: "Repositorio", en: "Repository" },
         href: "https://github.com/nadevrix/compute-arcade",
       },
-      {
-        label: { es: "Ver concepto", en: "View concept" },
-        href: "#arcade",
-      },
     ],
     proof: {
-      es: "Labyrinth · RayLab · Colony · HashRush · PixelForge",
-      en: "Labyrinth · RayLab · Colony · HashRush · PixelForge",
+      es: "Labyrinth v0.1 · 6 pruebas Rust · Wasm 4.5 KB · cero imports externos",
+      en: "Labyrinth v0.1 · 6 Rust tests · 4.5 KB Wasm · zero external imports",
     },
     network: "Arbitrum",
     caseStudy: {
@@ -214,26 +210,26 @@ export const projects: Project[] = [
       },
       contributions: [
         {
-          es: "Diseño del laboratorio y separación de cinco motores experimentales.",
-          en: "Design of the laboratory and separation of five experimental engines.",
+          es: "Implementación del motor determinista de Labyrinth con generación, pathfinding, validación y puntuación en Rust.",
+          en: "Implementation of Labyrinth's deterministic Rust engine for generation, pathfinding, validation, and scoring.",
         },
         {
-          es: "Creación del monorepo público con licencias MIT o Apache-2.0.",
-          en: "Creation of the public monorepo under MIT or Apache-2.0 licensing.",
+          es: "Construcción de una ABI WebAssembly sin dependencias ni imports externos.",
+          en: "Construction of a dependency-free WebAssembly ABI with no external imports.",
         },
         {
-          es: "Definición de una política local-first antes de cualquier despliegue Stylus.",
-          en: "Definition of a local-first policy before any Stylus deployment.",
+          es: "Diseño de la interfaz jugable bilingüe para teclado, WASD y controles táctiles.",
+          en: "Design of the bilingual playable interface for keyboard, WASD, and touch controls.",
         },
       ],
       architecture: [
         {
-          es: "Núcleo Rust compartido para reglas deterministas.",
-          en: "Shared Rust core for deterministic rules.",
+          es: "Núcleo Rust no_std con memoria fija y reglas reproducibles por semilla.",
+          en: "Fixed-memory no_std Rust core with seed-reproducible rules.",
         },
         {
-          es: "Adaptadores WebAssembly para ejecución inmediata en navegador.",
-          en: "WebAssembly adapters for instant browser execution.",
+          es: "WebAssembly valida la ruta antes de aceptar una puntuación en el navegador.",
+          en: "WebAssembly validates the route before the browser accepts a score.",
         },
         {
           es: "Stylus reservado para verificar resultados seleccionados.",
@@ -241,8 +237,8 @@ export const projects: Project[] = [
         },
       ],
       statusNote: {
-        es: "Arquitectura y documentación publicadas; todavía no existe un juego o contrato desplegado.",
-        en: "Architecture and documentation are public; no game or contract is deployed yet.",
+        es: "Labyrinth está publicado como prototipo local reproducible. El leaderboard, la demo pública y el contrato Stylus todavía no están desplegados.",
+        en: "Labyrinth is published as a reproducible local prototype. The leaderboard, public demo, and Stylus contract are not deployed yet.",
       },
     },
   },
@@ -592,6 +588,9 @@ export const arcadeModes: Array<{
   name: string;
   mechanic: LocalizedText;
   compute: LocalizedText;
+  stage: LocalizedText;
+  available?: boolean;
+  href?: string;
 }> = [
   {
     name: "Labyrinth",
@@ -603,6 +602,9 @@ export const arcadeModes: Array<{
       es: "Generación, pathfinding y validación de recorridos",
       en: "Generation, pathfinding, and run validation",
     },
+    stage: { es: "Prototipo local", en: "Local prototype" },
+    available: true,
+    href: "https://github.com/nadevrix/compute-arcade/tree/main/games/labyrinth",
   },
   {
     name: "RayLab",
@@ -614,6 +616,7 @@ export const arcadeModes: Array<{
       es: "Intersecciones, reflexión y puntuación de objetivos",
       en: "Intersections, reflection, and target scoring",
     },
+    stage: { es: "Planificado", en: "Planned" },
   },
   {
     name: "Colony",
@@ -625,6 +628,7 @@ export const arcadeModes: Array<{
       es: "Evolución de cuadrículas durante muchas generaciones",
       en: "Grid evolution across many generations",
     },
+    stage: { es: "Planificado", en: "Planned" },
   },
   {
     name: "HashRush",
@@ -636,6 +640,7 @@ export const arcadeModes: Array<{
       es: "Hashing por lotes y verificación de pruebas",
       en: "Batched hashing and proof verification",
     },
+    stage: { es: "Planificado", en: "Planned" },
   },
   {
     name: "PixelForge",
@@ -647,6 +652,7 @@ export const arcadeModes: Array<{
       es: "Generación procedural con semilla y hash del resultado",
       en: "Seeded procedural generation and output hashing",
     },
+    stage: { es: "Planificado", en: "Planned" },
   },
 ];
 

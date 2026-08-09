@@ -71,11 +71,12 @@ const copy = {
     arcadeEyebrow: "Juegos · Arbitrum Stylus",
     arcadeTitle: "Compute Arcade",
     arcadeIntro:
-      "Cinco experimentos previstos sobre un núcleo Rust compartido: ejecución inmediata con Wasm y verificación selectiva con Stylus.",
-    research: "Arquitectura e investigación",
+      "Labyrinth ya ejecuta y valida rutas con Rust/Wasm; cuatro experimentos siguen planificados y Stylus llegará después de estabilizar el motor.",
+    research: "Prototipo local e investigación",
     noFakeDeploy:
-      "Aún no existe un contrato desplegado. Cada motor se probará localmente antes de testnet.",
+      "Labyrinth ya tiene código ejecutable. El leaderboard, la demo pública y el contrato todavía no están desplegados.",
     openRepository: "Repositorio open source",
+    viewSource: "Ver motor",
     computation: "Cálculo verificable",
     registryEyebrow: "Arquitectura del portafolio",
     registryTitle: "La aplicación demuestra el stack que describe.",
@@ -156,11 +157,12 @@ const copy = {
     arcadeEyebrow: "Games · Arbitrum Stylus",
     arcadeTitle: "Compute Arcade",
     arcadeIntro:
-      "Five planned experiments around a shared Rust core: instant Wasm execution and selective Stylus verification.",
-    research: "Architecture & research",
+      "Labyrinth now runs and validates routes with Rust/Wasm; four experiments remain planned, with Stylus following engine stabilization.",
+    research: "Local prototype & research",
     noFakeDeploy:
-      "No contract is deployed yet. Every engine will be tested locally before testnet.",
+      "Labyrinth now has executable code. The leaderboard, public demo, and contract are not deployed yet.",
     openRepository: "Open-source repository",
+    viewSource: "View engine",
     computation: "Verifiable compute",
     registryEyebrow: "Portfolio architecture",
     registryTitle: "The application proves the stack it describes.",
@@ -765,7 +767,9 @@ export function PortfolioApp({
               <article className="arcade-card" key={mode.name}>
                 <header>
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <i>{t.planned}</i>
+                  <i className={mode.available ? "available" : undefined}>
+                    {localize(mode.stage, locale)}
+                  </i>
                 </header>
                 <div className="game-visual" aria-hidden="true">
                   <span>{mode.name.slice(0, 2).toUpperCase()}</span>
@@ -776,6 +780,11 @@ export function PortfolioApp({
                   <dt>{t.computation}</dt>
                   <dd>{localize(mode.compute, locale)}</dd>
                 </dl>
+                {mode.href ? (
+                  <a href={mode.href} target="_blank" rel="noreferrer">
+                    {t.viewSource} <ArrowIcon />
+                  </a>
+                ) : null}
               </article>
             ))}
           </div>

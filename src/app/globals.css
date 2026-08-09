@@ -976,6 +976,28 @@ button {
   font-style: normal;
 }
 
+.arcade-card header i.available {
+  color: var(--success);
+}
+
+.arcade-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  margin-top: 18px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.arcade-card > a svg {
+  width: 0.8rem;
+}
+
 .game-visual {
   display: grid;
   margin-top: 18px;
