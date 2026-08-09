@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { pruneExpiredAdminAuth } from "@/auth/admin";
 import { pruneExpiredContactInquiries } from "@/db/inquiries";
 
 export const dynamic = "force-dynamic";
@@ -23,9 +24,12 @@ export async function GET(request: Request) {
   }
 
   try {
-    const deleted = await pruneExpiredContactInquiries();
+    const [deleted, authDeleted] = await Promise.all([
+      pruneExpiredContactInquiries(),
+      pruneExpiredAdminAuth(),
+    ]);
     return Response.json(
-      { ok: true, deleted },
+      { ok: true, deleted, authDeleted },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {

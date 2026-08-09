@@ -1,0 +1,260 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  getAdminSession,
+  isAdminAuthConfigured,
+} from "@/auth/admin";
+import { updateInquiryStatus } from "@/app/[locale]/admin/actions";
+import { AdminDeleteForm } from "@/components/admin-delete-form";
+import type { Locale } from "@/data/projects";
+import {
+  inquiryStatuses,
+  listAdminInquiries,
+  type InquiryStatus,
+} from "@/db/admin-inquiries";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Private administration — Nadevrix",
+  robots: { index: false, follow: false, nocache: true },
+};
+
+const copy = {
+  es: {
+    privateArea: "Área privada",
+    loginTitle: "Administración del portafolio",
+    loginText:
+      "El acceso se valida con GitHub y está restringido a la cuenta propietaria.",
+    login: "Continuar con GitHub",
+    unavailable:
+      "La autenticación todavía no está configurada. Completa las variables OAuth en Vercel.",
+    denied: "GitHub no autorizó esta sesión. Inténtalo nuevamente.",
+    back: "Volver al portafolio",
+    dashboard: "Bandeja de solicitudes",
+    dashboardText:
+      "Información privada recibida desde el formulario público. Máximo 100 solicitudes recientes.",
+    signedIn: "Sesión verificada",
+    logout: "Cerrar sesión",
+    empty: "Todavía no hay solicitudes.",
+    received: "Recibida",
+    expires: "Eliminación",
+    consent: "Consentimiento",
+    reply: "Responder por correo",
+    update: "Actualizar",
+    delete: "Eliminar",
+    deleteConfirm:
+      "¿Eliminar definitivamente esta solicitud? Esta acción no se puede deshacer.",
+    organization: "Organización",
+    types: {
+      product: "Producto o desarrollo",
+      collaboration: "Colaboración",
+      web3: "Blockchain / Web3",
+      other: "Otro",
+    },
+    statuses: {
+      new: "Nueva",
+      reviewing: "En revisión",
+      replied: "Respondida",
+      archived: "Archivada",
+      spam: "Spam",
+    },
+  },
+  en: {
+    privateArea: "Private area",
+    loginTitle: "Portfolio administration",
+    loginText:
+      "Access is verified through GitHub and restricted to the owner account.",
+    login: "Continue with GitHub",
+    unavailable:
+      "Authentication is not configured yet. Complete the OAuth variables in Vercel.",
+    denied: "GitHub did not authorize this session. Please try again.",
+    back: "Back to portfolio",
+    dashboard: "Request inbox",
+    dashboardText:
+      "Private information received from the public form. Up to 100 recent requests.",
+    signedIn: "Verified session",
+    logout: "Sign out",
+    empty: "No requests yet.",
+    received: "Received",
+    expires: "Deletion",
+    consent: "Consent",
+    reply: "Reply by email",
+    update: "Update",
+    delete: "Delete",
+    deleteConfirm:
+      "Permanently delete this request? This action cannot be undone.",
+    organization: "Organization",
+    types: {
+      product: "Product or development",
+      collaboration: "Collaboration",
+      web3: "Blockchain / Web3",
+      other: "Other",
+    },
+    statuses: {
+      new: "New",
+      reviewing: "Reviewing",
+      replied: "Replied",
+      archived: "Archived",
+      spam: "Spam",
+    },
+  },
+} as const;
+
+function formatDate(value: Date, locale: Locale) {
+  return new Intl.DateTimeFormat(locale === "es" ? "es-BO" : "en-US", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "America/La_Paz",
+  }).format(value);
+}
+
+export default async function AdminPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ auth?: string }>;
+}) {
+  const { locale: localeValue } = await params;
+  const locale: Locale = localeValue === "en" ? "en" : "es";
+  const t = copy[locale];
+  const configured = isAdminAuthConfigured();
+  const session = configured ? await getAdminSession() : null;
+  const authError = (await searchParams).auth;
+
+  if (!session) {
+    return (
+      <main className="admin-shell admin-login-shell">
+        <section className="admin-login-card">
+          <span className="admin-eyebrow">{t.privateArea}</span>
+          <h1>{t.loginTitle}</h1>
+          <p>{t.loginText}</p>
+          {authError ? <p className="admin-alert">{t.denied}</p> : null}
+          {configured ? (
+            <form action="/api/auth/github/start" method="post">
+              <input type="hidden" name="locale" value={locale} />
+              <button className="admin-primary" type="submit">
+                {t.login} <span aria-hidden="true">→</span>
+              </button>
+            </form>
+          ) : (
+            <p className="admin-alert">{t.unavailable}</p>
+          )}
+          <Link className="admin-back" href={`/${locale}`}>
+            ← {t.back}
+          </Link>
+        </section>
+      </main>
+    );
+  }
+
+  const inquiries = await listAdminInquiries();
+  const counts = Object.fromEntries(
+    inquiryStatuses.map((status) => [
+      status,
+      inquiries.filter((inquiry) => inquiry.status === status).length,
+    ]),
+  ) as Record<InquiryStatus, number>;
+  const statusAction = updateInquiryStatus.bind(null, locale);
+
+  return (
+    <main className="admin-shell">
+      <header className="admin-header">
+        <div>
+          <span className="admin-eyebrow">{t.privateArea}</span>
+          <h1>{t.dashboard}</h1>
+          <p>{t.dashboardText}</p>
+        </div>
+        <div className="admin-session">
+          <span>{t.signedIn}</span>
+          <strong>@{session.githubLogin}</strong>
+          <form action="/api/auth/logout" method="post">
+            <input type="hidden" name="locale" value={locale} />
+            <button type="submit">{t.logout}</button>
+          </form>
+        </div>
+      </header>
+
+      <section className="admin-metrics" aria-label={t.dashboard}>
+        {inquiryStatuses.map((status) => (
+          <article key={status}>
+            <strong>{String(counts[status]).padStart(2, "0")}</strong>
+            <span>{t.statuses[status]}</span>
+          </article>
+        ))}
+      </section>
+
+      <div className="admin-toolbar">
+        <span>{inquiries.length} / 100</span>
+        <Link href={`/${locale}`}>← {t.back}</Link>
+      </div>
+
+      {inquiries.length === 0 ? (
+        <p className="admin-empty">{t.empty}</p>
+      ) : (
+        <section className="admin-inquiry-list">
+          {inquiries.map((inquiry) => (
+            <article className="admin-inquiry" key={inquiry.id}>
+              <header>
+                <div>
+                  <span>
+                    #{String(inquiry.id).padStart(4, "0")} · {t.types[inquiry.type]}
+                  </span>
+                  <h2>{inquiry.name}</h2>
+                  <a href={`mailto:${inquiry.email}`}>{inquiry.email}</a>
+                </div>
+                <span className={`admin-status ${inquiry.status}`}>
+                  {t.statuses[inquiry.status]}
+                </span>
+              </header>
+
+              {inquiry.organization ? (
+                <p className="admin-organization">
+                  <strong>{t.organization}:</strong> {inquiry.organization}
+                </p>
+              ) : null}
+              <p className="admin-message">{inquiry.message}</p>
+
+              <dl className="admin-dates">
+                <div>
+                  <dt>{t.received}</dt>
+                  <dd>{formatDate(inquiry.createdAt, locale)}</dd>
+                </div>
+                <div>
+                  <dt>{t.consent}</dt>
+                  <dd>{formatDate(inquiry.consentAt, locale)}</dd>
+                </div>
+                <div>
+                  <dt>{t.expires}</dt>
+                  <dd>{formatDate(inquiry.expiresAt, locale)}</dd>
+                </div>
+              </dl>
+
+              <footer className="admin-inquiry-actions">
+                <a href={`mailto:${inquiry.email}`}>{t.reply}</a>
+                <form action={statusAction}>
+                  <input type="hidden" name="inquiryId" value={inquiry.id} />
+                  <select name="status" defaultValue={inquiry.status}>
+                    {inquiryStatuses.map((status) => (
+                      <option value={status} key={status}>
+                        {t.statuses[status]}
+                      </option>
+                    ))}
+                  </select>
+                  <button type="submit">{t.update}</button>
+                </form>
+                <AdminDeleteForm
+                  inquiryId={inquiry.id}
+                  locale={locale}
+                  label={t.delete}
+                  confirmation={t.deleteConfirm}
+                />
+              </footer>
+            </article>
+          ))}
+        </section>
+      )}
+    </main>
+  );
+}

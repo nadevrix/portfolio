@@ -73,6 +73,30 @@ daily cleanup job.
 The form renders as unavailable unless both the database URL and contact hash
 salt are configured. `CRON_SECRET` authorizes only the scheduled cleanup route.
 
+## Private administration
+
+`/es/admin` and `/en/admin` provide a private request inbox. Authentication uses
+a dedicated GitHub OAuth App with state, PKCE, an immutable numeric owner ID,
+database-backed sessions, and secure HTTP-only cookies. The temporary GitHub
+access token is revoked immediately after identity verification. No new npm
+authentication dependency is required.
+
+Create the GitHub OAuth App with:
+
+- Homepage URL: `https://nadevrix.dpdns.org`
+- Authorization callback URL:
+  `https://nadevrix.dpdns.org/api/auth/github/callback`
+
+Then configure these server-only Vercel Production variables:
+
+- `GITHUB_OAUTH_CLIENT_ID`
+- `GITHUB_OAUTH_CLIENT_SECRET`
+- `ADMIN_GITHUB_USER_ID=230274501`
+
+The admin routes are dynamic, excluded from indexing, and return private
+no-store response headers. Every read, status update, and deletion revalidates
+the database session inside the server-only data access layer.
+
 ## Quality checks
 
 ```bash

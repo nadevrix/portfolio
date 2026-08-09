@@ -1,4 +1,5 @@
 import {
+  bigint,
   boolean,
   index,
   integer,
@@ -276,6 +277,37 @@ export const contactInquiries = pgTable(
       table.createdAt,
     ),
     index("contact_inquiries_expires_idx").on(table.expiresAt),
+  ],
+);
+
+export const adminOauthStates = pgTable(
+  "admin_oauth_states",
+  {
+    stateHash: text("state_hash").primaryKey(),
+    codeVerifier: text("code_verifier").notNull(),
+    locale: text("locale").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [index("admin_oauth_states_expires_idx").on(table.expiresAt)],
+);
+
+export const adminSessions = pgTable(
+  "admin_sessions",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    githubUserId: bigint("github_user_id", { mode: "number" }).notNull(),
+    githubLogin: text("github_login").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    index("admin_sessions_user_idx").on(table.githubUserId),
+    index("admin_sessions_expires_idx").on(table.expiresAt),
   ],
 );
 
