@@ -28,7 +28,14 @@ const copy = {
     arcade: "Arcade",
     registry: "Registro",
     contact: "Contacto",
-    console: "Consola pública",
+    console: "Portafolio",
+    portfolioLive: "Portafolio activo",
+    professionalProfile: "Perfil profesional",
+    selectedWork: "Trabajo seleccionado",
+    gameLaboratory: "Laboratorio de juegos",
+    portfolioArchitecture: "Arquitectura del portafolio",
+    contactChannels: "Canales de contacto",
+    results: "proyectos",
     available: "Disponible para construir",
     title: "Full-stack Web3, de la interfaz al contrato.",
     intro:
@@ -95,7 +102,14 @@ const copy = {
     arcade: "Arcade",
     registry: "Registry",
     contact: "Contact",
-    console: "Public console",
+    console: "Portfolio",
+    portfolioLive: "Portfolio live",
+    professionalProfile: "Professional profile",
+    selectedWork: "Selected work",
+    gameLaboratory: "Game laboratory",
+    portfolioArchitecture: "Portfolio architecture",
+    contactChannels: "Contact channels",
+    results: "projects",
     available: "Available to build",
     title: "Full-stack Web3, from interface to contract.",
     intro:
@@ -218,6 +232,7 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
             alt={localize(project.preview.alt, locale)}
             width={1440}
             height={900}
+            loading="eager"
             sizes="(max-width: 900px) 100vw, 50vw"
           />
           <span>{t.deployedCapture}</span>
@@ -362,7 +377,7 @@ export function PortfolioApp({
 
           <div className="topbar-actions">
             <span className="runtime-status">
-              <i /> WEB · ONLINE
+              <i /> {t.portfolioLive}
             </span>
             <div className="language-switch" aria-label={t.language}>
               <span aria-current="page">{locale.toUpperCase()}</span>
@@ -389,7 +404,7 @@ export function PortfolioApp({
         {view === "overview" ? (
         <section id="overview" className="app-section overview-section">
           <div className="console-label">
-            <span>SYS.OVERVIEW</span>
+            <span>{t.professionalProfile}</span>
             <small>01 / 05</small>
           </div>
 
@@ -403,7 +418,7 @@ export function PortfolioApp({
                 <p>{t.intro}</p>
                 <div className="action-row">
                   <Link className="action-primary" href={`/${locale}/projects`}>
-                    {t.explore} <span>↓</span>
+                    {t.explore} <span>→</span>
                   </Link>
                   <Link className="action-secondary" href={`/${locale}/registry`}>
                     {t.architecture}
@@ -476,7 +491,7 @@ export function PortfolioApp({
           <div className="section-title-row">
             <div>
               <div className="console-label">
-                <span>WORK.EXPLORER</span>
+                <span>{t.selectedWork}</span>
                 <small>03 / 05</small>
               </div>
               <h2>{t.explorerTitle}</h2>
@@ -498,8 +513,10 @@ export function PortfolioApp({
           </div>
 
           <div className="result-bar">
-            <span>QUERY / {filter.toUpperCase()}</span>
-            <strong>{String(filteredProjects.length).padStart(2, "0")} RESULTS</strong>
+            <span>{filters.find(([value]) => value === filter)?.[1]}</span>
+            <strong>
+              {String(filteredProjects.length).padStart(2, "0")} {t.results}
+            </strong>
           </div>
           <div className="project-grid">
             {filteredProjects.map((project) => (
@@ -514,7 +531,7 @@ export function PortfolioApp({
           <div className="section-title-row">
             <div>
               <div className="console-label">
-                <span>LAB.ARBITRUM_STYLUS</span>
+                <span>{t.gameLaboratory}</span>
                 <small>02 / 05</small>
               </div>
               <p className="eyebrow">{t.arcadeEyebrow}</p>
@@ -542,8 +559,8 @@ export function PortfolioApp({
             {arcadeModes.map((mode, index) => (
               <article className="arcade-card" key={mode.name}>
                 <header>
-                  <span>GAME_{String(index + 1).padStart(2, "0")}</span>
-                  <i>OFFLINE</i>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <i>{t.planned}</i>
                 </header>
                 <div className="game-visual" aria-hidden="true">
                   <span>{mode.name.slice(0, 2).toUpperCase()}</span>
@@ -564,7 +581,7 @@ export function PortfolioApp({
         <section id="registry" className="app-section registry-section">
           <div className="registry-copy">
             <div className="console-label">
-              <span>SYS.ARCHITECTURE</span>
+              <span>{t.portfolioArchitecture}</span>
               <small>04 / 05</small>
             </div>
             <p className="eyebrow">{t.registryEyebrow}</p>
@@ -578,9 +595,9 @@ export function PortfolioApp({
 
           <div className="architecture-stack">
             {[
-              ["01", t.publicLayer, t.publicLayerText, "READY"],
-              ["02", t.dataLayer, t.dataLayerText, "PLANNED"],
-              ["03", t.proofLayer, t.proofLayerText, "PLANNED"],
+              ["01", t.publicLayer, t.publicLayerText, t.online],
+              ["02", t.dataLayer, t.dataLayerText, t.planned],
+              ["03", t.proofLayer, t.proofLayerText, t.planned],
             ].map(([number, title, description, state], index) => (
               <div className="architecture-node" key={number}>
                 <span>{number}</span>
@@ -600,7 +617,7 @@ export function PortfolioApp({
         <footer id="contact" className="app-section app-footer">
           <div>
             <div className="console-label">
-              <span>COMMS.OPEN_CHANNEL</span>
+              <span>{t.contactChannels}</span>
               <small>05 / 05</small>
             </div>
             <h2>{t.contactTitle}</h2>

@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #070a0c;
-  --panel: #0c1114;
-  --panel-raised: #10171b;
-  --foreground: #ecf2ed;
-  --muted: #7f8c88;
-  --dim: #53605d;
-  --line: #202a2d;
-  --line-bright: #344145;
+  --background: #0b0d10;
+  --panel: #11151a;
+  --panel-raised: #171c22;
+  --foreground: #f5f5f3;
+  --muted: #9ba3aa;
+  --dim: #6b747c;
+  --line: #272d33;
+  --line-bright: #3a424a;
   --accent: #ff3b30;
   --success: #a8ff60;
   --cyan: #66e3dc;
   --warning: #ffca68;
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-mono: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @theme inline {
@@ -60,9 +61,7 @@ button {
 
 .portfolio-app {
   min-height: 100vh;
-  background-image: linear-gradient(rgba(255, 59, 48, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 59, 48, 0.02) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background: var(--background);
 }
 
 .app-sidebar {
@@ -1139,6 +1138,501 @@ button {
   padding: 0 15px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+
+/* Professional product interface */
+.app-sidebar {
+  width: 240px;
+  padding: 30px 22px 24px;
+  background: #0e1115;
+}
+
+.app-main {
+  margin-left: 240px;
+}
+
+.brand {
+  font-size: 22px;
+  letter-spacing: -0.045em;
+}
+
+.sidebar-identity {
+  margin-top: 38px;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.sidebar-identity strong {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.app-sidebar nav {
+  margin-top: 52px;
+  gap: 7px;
+}
+
+.app-sidebar nav a {
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 8px;
+  grid-template-columns: 26px 1fr;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.app-sidebar nav a span {
+  font-size: 9px;
+}
+
+.app-sidebar nav a:hover,
+.app-sidebar nav a:focus-visible,
+.app-sidebar nav a.active {
+  border-color: color-mix(in srgb, var(--accent) 25%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+
+.sidebar-foot {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.sidebar-foot p {
+  font-size: 12px;
+}
+
+.sidebar-foot small {
+  font-size: 9px;
+}
+
+.app-topbar {
+  height: 72px;
+  padding: 0 40px;
+  background: rgba(11, 13, 16, 0.9);
+}
+
+.breadcrumb {
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.breadcrumb svg {
+  fill: var(--accent);
+}
+
+.runtime-status {
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+.language-switch {
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.language-switch span,
+.language-switch a {
+  width: 42px;
+  height: 34px;
+}
+
+.app-section {
+  min-height: calc(100vh - 72px);
+  padding: 58px 48px 76px;
+  scroll-margin-top: 72px;
+}
+
+.console-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.console-label span::before {
+  display: none;
+}
+
+.console-label small {
+  font-weight: 400;
+}
+
+.overview-grid {
+  margin-top: 24px;
+  gap: 18px;
+}
+
+.identity-panel,
+.metric-card,
+.system-status-panel,
+.project-card,
+.arcade-card,
+.research-status,
+.architecture-node {
+  border-color: var(--line);
+  background: var(--panel);
+}
+
+.identity-panel {
+  min-height: 420px;
+  padding: 38px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #15191e 0%, #11151a 68%);
+}
+
+.identity-panel::before {
+  background: radial-gradient(
+    circle at 0 100%,
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    transparent 42%
+  );
+}
+
+.availability {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.identity-copy h1 {
+  margin-top: 32px;
+  font-size: clamp(42px, 4.2vw, 68px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.identity-copy > p {
+  max-width: 620px;
+  color: #aab1b6;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.action-primary,
+.action-secondary {
+  min-height: 46px;
+  border-radius: 8px;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.profile-image-wrap {
+  border-radius: 12px;
+}
+
+.profile-image-wrap::after,
+.scan-line {
+  display: none;
+}
+
+.profile-module dt,
+.profile-module dd {
+  font-size: 9px;
+}
+
+.profile-module dt {
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.metric-card {
+  min-height: 190px;
+  padding: 24px;
+  border-radius: 14px;
+}
+
+.metric-card strong {
+  font-size: 40px;
+  font-weight: 560;
+  letter-spacing: -0.045em;
+}
+
+.metric-card span {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.system-status-panel {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.system-status-panel header {
+  min-height: 48px;
+  padding: 0 18px;
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.status-row {
+  min-height: 50px;
+  padding: 0 18px;
+}
+
+.status-row p,
+.status-row strong {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.section-title-row h2,
+.registry-copy h2,
+.app-footer h2 {
+  margin-top: 20px;
+  font-size: clamp(38px, 4vw, 60px);
+  letter-spacing: -0.05em;
+}
+
+.section-title-row > div:first-child > p:last-child,
+.registry-copy > p,
+.app-footer > div > p {
+  color: #a4abb1;
+  font-size: 15px;
+}
+
+.filter-bar {
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.filter-bar button {
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 7px;
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.result-bar {
+  min-height: 44px;
+  margin: 36px 0 14px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+.project-grid {
+  border-left: 0;
+  gap: 16px;
+}
+
+.project-card {
+  min-height: 480px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.project-card:hover {
+  border-color: var(--line-bright);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+}
+
+.project-id span {
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.project-id strong {
+  font-size: 24px;
+}
+
+.status-badge {
+  padding: 7px 10px;
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.project-preview {
+  border-radius: 10px;
+}
+
+.project-preview > span {
+  border-radius: 6px;
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.project-meta-row {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0e1216;
+}
+
+.project-meta-row span {
+  padding: 10px 7px;
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.project-kind {
+  font-size: 14px;
+}
+
+.project-description {
+  color: #9fa7ad;
+  font-size: 13px;
+}
+
+.project-role dt {
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.project-role dd {
+  font-size: 11px;
+}
+
+.proof-line {
+  font-size: 10px;
+}
+
+.tag-row span {
+  padding: 6px 9px;
+  border-radius: 999px;
+  font-size: 9px;
+}
+
+.project-links a,
+.social-grid a {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.eyebrow {
+  font-size: 10px !important;
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+.research-status {
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.research-status strong {
+  font-size: 12px;
+}
+
+.research-status p {
+  font-size: 11px;
+}
+
+.arcade-repo-link {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.arcade-grid {
+  margin-top: 38px;
+  border: 0;
+  gap: 14px;
+}
+
+.arcade-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.arcade-card header {
+  font-size: 9px;
+}
+
+.game-visual {
+  overflow: hidden;
+  border-radius: 10px;
+  background: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 55%
+    ),
+    #0e1216;
+}
+
+.game-visual span {
+  font-size: 28px;
+  letter-spacing: -0.05em;
+}
+
+.arcade-card h3 {
+  font-size: 18px;
+}
+
+.arcade-card > p {
+  color: #9fa7ad;
+  font-size: 11px;
+}
+
+.arcade-card dt,
+.arcade-card dd {
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.architecture-stack {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.architecture-node {
+  min-height: 98px;
+  border-radius: 10px;
+  background: var(--panel-raised);
+}
+
+.architecture-node > span,
+.architecture-node > i {
+  font-size: 9px;
+}
+
+.architecture-node:first-child > i {
+  color: var(--success);
+}
+
+.architecture-node strong {
+  font-size: 13px;
+}
+
+.architecture-node p {
+  font-size: 10px;
+}
+
+.social-grid {
+  border: 0;
+  gap: 10px;
+}
+
+.social-grid a {
+  min-height: 58px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
 }
 
 @media (max-width: 1200px) {
