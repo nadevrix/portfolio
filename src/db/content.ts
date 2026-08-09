@@ -123,7 +123,13 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
 
   try {
     const databaseProjects = await getCachedDatabaseProjects();
-    return databaseProjects.length > 0
+    const hasCompleteBaseline = staticProjects.every((staticProject) =>
+      databaseProjects.some(
+        (databaseProject) => databaseProject.id === staticProject.id,
+      ),
+    );
+
+    return hasCompleteBaseline
       ? { projects: databaseProjects, source: "database" }
       : { projects: staticProjects, source: "static" };
   } catch (error) {

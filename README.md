@@ -36,13 +36,19 @@ attestations. SQL migrations are committed under `drizzle/`.
 
 1. Create a Neon project and copy its pooled connection string.
 2. Copy `.env.example` to `.env.local` and replace the placeholder locally.
-3. Export the same `DATABASE_URL` in the shell that runs migration commands.
-4. Apply the migration only after confirming the target Neon branch:
+3. Confirm that `.env.local` points to the intended Neon branch.
+4. Validate the migration, apply it, and load the reviewed public content:
 
 ```bash
 npm run db:check
 npm run db:migrate
+npm run db:seed
 ```
+
+The seed is idempotent. A project is marked as published only after its links,
+contributions, architecture, and technologies have been written. The application
+keeps using the complete reviewed static catalog if the database is unavailable
+or contains only a partial baseline.
 
 Never expose the connection string with a `NEXT_PUBLIC_` prefix and never commit
 an `.env.local` file. Vercel should receive `DATABASE_URL` through Project
