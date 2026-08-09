@@ -7,7 +7,7 @@ import {
   arcadeModes,
   localize,
   projectCategories,
-  projects,
+  projects as staticProjects,
   type Locale,
   type Ownership,
   type Project,
@@ -51,6 +51,7 @@ const copy = {
     portfolioFrontend: "Interfaz del portafolio",
     online: "En línea",
     contentDatabase: "Base de datos de contenido",
+    databaseConnected: "PostgreSQL conectado",
     planned: "Planificada",
     onchainRegistry: "Registro de evidencia on-chain",
     testnetFirst: "Testnet primero",
@@ -135,6 +136,7 @@ const copy = {
     portfolioFrontend: "Portfolio interface",
     online: "Online",
     contentDatabase: "Content database",
+    databaseConnected: "PostgreSQL connected",
     planned: "Planned",
     onchainRegistry: "On-chain evidence registry",
     testnetFirst: "Testnet first",
@@ -449,24 +451,43 @@ export function PortfolioApp({
   locale,
   view,
   projectId,
+  projectList = staticProjects,
+  contentSource = "static",
 }: {
   locale: Locale;
   view: PortfolioView;
   projectId?: string;
+  projectList?: Project[];
+  contentSource?: "database" | "static";
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const t = copy[locale];
   const alternateLocale = locale === "es" ? "en" : "es";
-  const selectedProject = projects.find((project) => project.id === projectId);
+  const selectedProject = projectList.find((project) => project.id === projectId);
   const activeView = view === "project" ? "projects" : view;
+  const databaseActive = contentSource === "database";
+  const projectMetrics = {
+    publicProjects: projectList.length,
+    authoredSystems: projectList.filter(
+      (project) =>
+        project.ownership === "independent" && project.category !== "games",
+    ).length,
+    teamBuilds: projectList.filter((project) => project.ownership === "team")
+      .length,
+    networks: new Set(
+      projectList.flatMap((project) =>
+        project.network?.split("·").map((network) => network.trim()) ?? [],
+      ),
+    ).size,
+  };
 
   const filteredProjects = useMemo(() => {
-    if (filter === "all") return projects;
+    if (filter === "all") return projectList;
     if (filter === "games") {
-      return projects.filter((project) => project.category === "games");
+      return projectList.filter((project) => project.category === "games");
     }
-    return projects.filter((project) => project.ownership === filter);
-  }, [filter]);
+    return projectList.filter((project) => project.ownership === filter);
+  }, [filter, projectList]);
 
   const navigation = [
     ["overview", t.overview, `/${locale}`],
@@ -614,10 +635,22 @@ export function PortfolioApp({
 
             <div className="metric-grid">
               {[
-                ["08", t.publicProjects],
-                ["02", t.authoredSystems],
-                ["05", t.teamBuilds],
-                ["03", t.networks],
+                [
+                  String(projectMetrics.publicProjects).padStart(2, "0"),
+                  t.publicProjects,
+                ],
+                [
+                  String(projectMetrics.authoredSystems).padStart(2, "0"),
+                  t.authoredSystems,
+                ],
+                [
+                  String(projectMetrics.teamBuilds).padStart(2, "0"),
+                  t.teamBuilds,
+                ],
+                [
+                  String(projectMetrics.networks).padStart(2, "0"),
+                  t.networks,
+                ],
               ].map(([value, label]) => (
                 <article className="metric-card" key={label}>
                   <strong>{value}</strong>
@@ -633,7 +666,11 @@ export function PortfolioApp({
               </header>
               {[
                 [t.portfolioFrontend, t.online, "ready"],
-                [t.contentDatabase, t.planned, "planned"],
+                [
+                  t.contentDatabase,
+                  databaseActive ? t.online : t.planned,
+                  databaseActive ? "ready" : "planned",
+                ],
                 [t.onchainRegistry, t.testnetFirst, "planned"],
               ].map(([label, status, state]) => (
                 <div className="status-row" key={label}>
@@ -754,6 +791,7 @@ export function PortfolioApp({
             <p>{t.registryIntro}</p>
             <div className="registry-flags">
               <span>{t.noWallet}</span>
+              {databaseActive ? <span>{t.databaseConnected}</span> : null}
               <span>{t.notDeployed}</span>
             </div>
           </div>

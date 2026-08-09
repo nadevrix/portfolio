@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PortfolioApp } from "@/components/portfolio-app";
 import type { Locale } from "@/data/projects";
+import { getPortfolioContent } from "@/db/content";
 import { getPageMetadata } from "@/lib/site";
 
 export async function generateMetadata({
@@ -18,6 +19,14 @@ export default async function ProjectsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const content = await getPortfolioContent();
 
-  return <PortfolioApp locale={locale as Locale} view="projects" />;
+  return (
+    <PortfolioApp
+      locale={locale as Locale}
+      view="projects"
+      projectList={content.projects}
+      contentSource={content.source}
+    />
+  );
 }

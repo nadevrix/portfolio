@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PortfolioApp } from "@/components/portfolio-app";
-import { localize, projects, type Locale } from "@/data/projects";
+import { localize, projects as staticProjects, type Locale } from "@/data/projects";
+import { getPortfolioProjects } from "@/db/content";
 import { buildLocalizedMetadata, supportedLocales } from "@/lib/site";
 
 type ProjectPageProps = {
@@ -10,7 +11,7 @@ type ProjectPageProps = {
 
 export function generateStaticParams() {
   return supportedLocales.flatMap((locale) =>
-    projects.map((project) => ({ locale, projectId: project.id })),
+    staticProjects.map((project) => ({ locale, projectId: project.id })),
   );
 }
 
@@ -18,7 +19,8 @@ export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { locale, projectId } = await params;
-  const project = projects.find((candidate) => candidate.id === projectId);
+  const projectList = await getPortfolioProjects();
+  const project = projectList.find((candidate) => candidate.id === projectId);
 
   if (!project) return {};
 
@@ -32,7 +34,8 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { locale, projectId } = await params;
-  const project = projects.find((candidate) => candidate.id === projectId);
+  const projectList = await getPortfolioProjects();
+  const project = projectList.find((candidate) => candidate.id === projectId);
 
   if (!project) notFound();
 
@@ -41,6 +44,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       locale={locale as Locale}
       view="project"
       projectId={projectId}
+      projectList={projectList}
     />
   );
 }

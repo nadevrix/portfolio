@@ -8,11 +8,13 @@ around independent work, precise team contributions, and verifiable evidence.
 - Next.js 16 with App Router
 - React 19 and TypeScript
 - Tailwind CSS 4
+- Neon PostgreSQL with Drizzle ORM
 - Vercel-ready deployment
 
-Planned additions are PostgreSQL with Drizzle ORM and a small Stellar/Soroban
-registry for selected project attestations. No database credentials or blockchain
-keys are required for the current static foundation.
+A small Stellar/Soroban registry remains planned for selected project
+attestations. Database credentials are optional: when `DATABASE_URL` is absent,
+empty, or temporarily unavailable, the public application uses its reviewed
+static content automatically.
 
 ## Getting started
 
@@ -26,11 +28,32 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Database
+
+The codebase-first schema covers profiles, social links, localized projects,
+contributors, technologies, evidence, deployments, and future chain
+attestations. SQL migrations are committed under `drizzle/`.
+
+1. Create a Neon project and copy its pooled connection string.
+2. Copy `.env.example` to `.env.local` and replace the placeholder locally.
+3. Export the same `DATABASE_URL` in the shell that runs migration commands.
+4. Apply the migration only after confirming the target Neon branch:
+
+```bash
+npm run db:check
+npm run db:migrate
+```
+
+Never expose the connection string with a `NEXT_PUBLIC_` prefix and never commit
+an `.env.local` file. Vercel should receive `DATABASE_URL` through Project
+Settings → Environment Variables. A redeploy is required after adding it.
+
 ## Quality checks
 
 ```bash
 npm run lint
 npm run build
+npm run db:check
 ```
 
 ## Dependency security

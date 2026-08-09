@@ -44,3 +44,17 @@ overrides until a new audit has been completed.
 the sole dependency declaring a lifecycle script. Its optional native binding is
 already represented in the lockfile, so its script is explicitly denied and all
 dependency lifecycle scripts remain disabled globally.
+
+## Neon and Drizzle review
+
+Added 9 August 2026:
+
+- `@neondatabase/serverless@1.0.2` from `neondatabase/serverless`;
+- `drizzle-orm@1.0.0-rc.4` from `drizzle-team/drizzle-orm`;
+- `drizzle-kit@1.0.0-rc.4` from the same Drizzle repository.
+
+All three versions are exact, carry npm registry signatures, and have no install
+lifecycle script. Both Drizzle packages publish npm provenance attestations.
+`drizzle-orm@0.45.1` was rejected after `npm audit` identified
+`GHSA-gpj5-g38j-94v9`; the selected RC is outside the affected range and the
+resulting tree reports zero known vulnerabilities.
