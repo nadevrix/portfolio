@@ -28,6 +28,10 @@ export type Project = {
   links: ProjectLink[];
   proof?: LocalizedText;
   network?: string;
+  preview?: {
+    src: string;
+    alt: LocalizedText;
+  };
 };
 
 export const projectCategories: Array<{
@@ -108,6 +112,10 @@ export const projects: Project[] = [
     stack: ["Rust", "WebAssembly", "Arbitrum Stylus", "Next.js"],
     links: [
       {
+        label: { es: "Repositorio", en: "Repository" },
+        href: "https://github.com/nadevrix/compute-arcade",
+      },
+      {
         label: { es: "Ver concepto", en: "View concept" },
         href: "#arcade",
       },
@@ -152,6 +160,13 @@ export const projects: Project[] = [
       en: "Top 13 worldwide · The Bridge Accelerator",
     },
     network: "Stellar · Solana",
+    preview: {
+      src: "/projects/pollar.png",
+      alt: {
+        es: "Página principal desplegada de Pollar",
+        en: "Deployed Pollar home page",
+      },
+    },
   },
   {
     id: "hivework",
@@ -184,6 +199,13 @@ export const projects: Project[] = [
       en: "2nd place in Bolivia · Dev3Pack",
     },
     network: "Solana",
+    preview: {
+      src: "/projects/hivework.png",
+      alt: {
+        es: "Demo desplegada de Hivework",
+        en: "Deployed Hivework demo",
+      },
+    },
   },
   {
     id: "orchaix",

@@ -57,6 +57,7 @@ const copy = {
     collaborative: "Equipo",
     role: "Rol",
     evidence: "Evidencia",
+    deployedCapture: "Captura del despliegue",
     arcadeEyebrow: "Juegos · Arbitrum Stylus",
     arcadeTitle: "Compute Arcade",
     arcadeIntro:
@@ -64,6 +65,7 @@ const copy = {
     research: "Arquitectura e investigación",
     noFakeDeploy:
       "Aún no existe un contrato desplegado. Cada motor se probará localmente antes de testnet.",
+    openRepository: "Repositorio open source",
     computation: "Cálculo verificable",
     registryEyebrow: "Arquitectura del portafolio",
     registryTitle: "La aplicación demuestra el stack que describe.",
@@ -122,6 +124,7 @@ const copy = {
     collaborative: "Team",
     role: "Role",
     evidence: "Evidence",
+    deployedCapture: "Deployment capture",
     arcadeEyebrow: "Games · Arbitrum Stylus",
     arcadeTitle: "Compute Arcade",
     arcadeIntro:
@@ -129,6 +132,7 @@ const copy = {
     research: "Architecture & research",
     noFakeDeploy:
       "No contract is deployed yet. Every engine will be tested locally before testnet.",
+    openRepository: "Open-source repository",
     computation: "Verifiable compute",
     registryEyebrow: "Portfolio architecture",
     registryTitle: "The application proves the stack it describes.",
@@ -200,6 +204,25 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
         </div>
         <span className="status-badge">{localize(project.stage, locale)}</span>
       </div>
+
+      {project.preview ? (
+        <a
+          className="project-preview"
+          href={project.links[0].href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${t.open}: ${project.name}`}
+        >
+          <Image
+            src={project.preview.src}
+            alt={localize(project.preview.alt, locale)}
+            width={1440}
+            height={900}
+            sizes="(max-width: 900px) 100vw, 50vw"
+          />
+          <span>{t.deployedCapture}</span>
+        </a>
+      ) : null}
 
       <div className="project-meta-row">
         <span>{category ? localize(category.label, locale) : project.category}</span>
@@ -275,8 +298,8 @@ export function PortfolioApp({
 
   const navigation = [
     ["overview", t.overview, `/${locale}`],
-    ["projects", t.projects, `/${locale}/projects`],
     ["arcade", t.arcade, `/${locale}/arcade`],
+    ["projects", t.projects, `/${locale}/projects`],
     ["registry", t.registry, `/${locale}/registry`],
     ["contact", t.contact, `/${locale}/contact`],
   ] as const;
@@ -454,7 +477,7 @@ export function PortfolioApp({
             <div>
               <div className="console-label">
                 <span>WORK.EXPLORER</span>
-                <small>02 / 05</small>
+                <small>03 / 05</small>
               </div>
               <h2>{t.explorerTitle}</h2>
               <p>{t.explorerIntro}</p>
@@ -492,7 +515,7 @@ export function PortfolioApp({
             <div>
               <div className="console-label">
                 <span>LAB.ARBITRUM_STYLUS</span>
-                <small>03 / 05</small>
+                <small>02 / 05</small>
               </div>
               <p className="eyebrow">{t.arcadeEyebrow}</p>
               <h2>{t.arcadeTitle}</h2>
@@ -503,6 +526,14 @@ export function PortfolioApp({
               <div>
                 <strong>{t.research}</strong>
                 <p>{t.noFakeDeploy}</p>
+                <a
+                  className="arcade-repo-link"
+                  href="https://github.com/nadevrix/compute-arcade"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.openRepository} <ArrowIcon />
+                </a>
               </div>
             </div>
           </div>
