@@ -202,6 +202,13 @@ export const projects: Project[] = [
       es: "Labyrinth v0.1 · 6 pruebas Rust · Wasm 4.5 KB · cero imports externos",
       en: "Labyrinth v0.1 · 6 Rust tests · 4.5 KB Wasm · zero external imports",
     },
+    preview: {
+      src: "/projects/compute-arcade.png",
+      alt: {
+        es: "Interfaz local de Labyrinth ejecutando el motor Rust WebAssembly",
+        en: "Local Labyrinth interface running the Rust WebAssembly engine",
+      },
+    },
     network: "Arbitrum",
     caseStudy: {
       context: {
