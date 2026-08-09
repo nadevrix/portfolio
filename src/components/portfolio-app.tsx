@@ -72,11 +72,11 @@ const copy = {
     arcadeTitle: "Compute Arcade",
     arcadeIntro:
       "Labyrinth ya ejecuta y valida rutas con Rust/Wasm; cuatro experimentos siguen planificados y Stylus llegará después de estabilizar el motor.",
-    research: "Prototipo local e investigación",
+    research: "Demo pública e investigación",
     noFakeDeploy:
-      "Labyrinth ya tiene código ejecutable. El leaderboard, la demo pública y el contrato todavía no están desplegados.",
+      "Labyrinth ya puede jugarse en Vercel. El leaderboard y el contrato todavía no están desplegados.",
     openRepository: "Repositorio open source",
-    viewSource: "Ver motor",
+    viewSource: "Jugar Labyrinth",
     computation: "Cálculo verificable",
     registryEyebrow: "Arquitectura del portafolio",
     registryTitle: "La aplicación demuestra el stack que describe.",
@@ -158,11 +158,11 @@ const copy = {
     arcadeTitle: "Compute Arcade",
     arcadeIntro:
       "Labyrinth now runs and validates routes with Rust/Wasm; four experiments remain planned, with Stylus following engine stabilization.",
-    research: "Local prototype & research",
+    research: "Public demo & research",
     noFakeDeploy:
-      "Labyrinth now has executable code. The leaderboard, public demo, and contract are not deployed yet.",
+      "Labyrinth is now playable on Vercel. The leaderboard and contract are not deployed yet.",
     openRepository: "Open-source repository",
-    viewSource: "View engine",
+    viewSource: "Play Labyrinth",
     computation: "Verifiable compute",
     registryEyebrow: "Portfolio architecture",
     registryTitle: "The application proves the stack it describes.",

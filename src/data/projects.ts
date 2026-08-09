@@ -190,9 +190,13 @@ export const projects: Project[] = [
       en: "Open-source lab with a first playable deterministic game running on Rust and WebAssembly, designed for selective Arbitrum Stylus verification.",
     },
     role: { es: "Constructor independiente", en: "Independent builder" },
-    stage: { es: "Prototipo local", en: "Local prototype" },
+    stage: { es: "Demo pública", en: "Public demo" },
     stack: ["Rust", "WebAssembly", "JavaScript", "Arbitrum Stylus"],
     links: [
+      {
+        label: { es: "Jugar Labyrinth", en: "Play Labyrinth" },
+        href: "https://compute-arcade.vercel.app/",
+      },
       {
         label: { es: "Repositorio", en: "Repository" },
         href: "https://github.com/nadevrix/compute-arcade",
@@ -244,8 +248,8 @@ export const projects: Project[] = [
         },
       ],
       statusNote: {
-        es: "Labyrinth está publicado como prototipo local reproducible. El leaderboard, la demo pública y el contrato Stylus todavía no están desplegados.",
-        en: "Labyrinth is published as a reproducible local prototype. The leaderboard, public demo, and Stylus contract are not deployed yet.",
+        es: "Labyrinth está desplegado como demo pública reproducible. El leaderboard y el contrato Stylus todavía no están desplegados.",
+        en: "Labyrinth is deployed as a reproducible public demo. The leaderboard and Stylus contract are not deployed yet.",
       },
     },
   },
@@ -609,9 +613,9 @@ export const arcadeModes: Array<{
       es: "Generación, pathfinding y validación de recorridos",
       en: "Generation, pathfinding, and run validation",
     },
-    stage: { es: "Prototipo local", en: "Local prototype" },
+    stage: { es: "Demo pública", en: "Public demo" },
     available: true,
-    href: "https://github.com/nadevrix/compute-arcade/tree/main/games/labyrinth",
+    href: "https://compute-arcade.vercel.app/",
   },
   {
     name: "RayLab",
