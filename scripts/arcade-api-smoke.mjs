@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { neon } from "@neondatabase/serverless";
 
 const apiBase = process.env.ARCADE_TEST_API ?? "http://127.0.0.1:3000/api/arcade";
-const origin = "http://127.0.0.1:4173";
+const origin = process.env.ARCADE_TEST_ORIGIN ?? "http://127.0.0.1:4173";
 const connectionString = process.env.DATABASE_URL;
 assert.ok(connectionString, "DATABASE_URL is required for smoke-test cleanup");
 const sql = neon(connectionString);

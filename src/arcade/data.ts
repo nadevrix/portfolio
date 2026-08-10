@@ -39,6 +39,51 @@ export async function saveVerifiedArcadeRun(
   return stored ?? null;
 }
 
+export async function getArcadeRunForPlayer(runId: string, playerId: string) {
+  const [run] = await getDatabase()
+    .select({
+      game: arcadeRuns.game,
+      id: arcadeRuns.id,
+      playerId: arcadeRuns.playerId,
+      proof: arcadeRuns.proof,
+      proofHash: arcadeRuns.proofHash,
+      score: arcadeRuns.score,
+      seed: arcadeRuns.seed,
+    })
+    .from(arcadeRuns)
+    .where(and(eq(arcadeRuns.id, runId), eq(arcadeRuns.playerId, playerId)))
+    .limit(1);
+  return run ?? null;
+}
+
+export async function saveArcadeChainEvidence(input: {
+  runId: string;
+  contractAddress: string;
+  transactionHash: string;
+  blockNumber: number;
+}) {
+  const [stored] = await getDatabase()
+    .insert(arcadeChainEvidence)
+    .values({
+      attestedAt: new Date(),
+      blockNumber: input.blockNumber,
+      chainId: 421614,
+      contractAddress: input.contractAddress,
+      network: "Arbitrum Sepolia",
+      runId: input.runId,
+      status: "verified",
+      transactionHash: input.transactionHash,
+    })
+    .onConflictDoNothing({ target: arcadeChainEvidence.transactionHash })
+    .returning({
+      blockNumber: arcadeChainEvidence.blockNumber,
+      chainId: arcadeChainEvidence.chainId,
+      contractAddress: arcadeChainEvidence.contractAddress,
+      transactionHash: arcadeChainEvidence.transactionHash,
+    });
+  return stored ?? null;
+}
+
 export async function getArcadeLeaderboard(options: {
   game: ArcadeGame;
   period: "week" | "all";

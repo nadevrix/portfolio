@@ -203,8 +203,8 @@ export const projects: Project[] = [
       },
     ],
     proof: {
-      es: "5 demos · 17 pruebas Rust · Wasm 10 KB · cero imports externos",
-      en: "5 demos · 17 Rust tests · 10 KB Wasm · zero external imports",
+      es: "5 demos · 20 pruebas Rust · leaderboard Neon · verificador Stylus 9,7 KB",
+      en: "5 demos · 20 Rust tests · Neon leaderboard · 9.7 KB Stylus verifier",
     },
     preview: {
       src: "/projects/compute-arcade.png",
@@ -243,13 +243,13 @@ export const projects: Project[] = [
           en: "One WebAssembly module validates simulation and scoring across all five games.",
         },
         {
-          es: "Stylus reservado para verificar resultados seleccionados.",
-          en: "Stylus reserved for verifying selected results.",
+          es: "Contrato Stylus de HashRush con protección anti-replay y evidencia EVM opcional.",
+          en: "HashRush Stylus contract with replay protection and optional EVM evidence.",
         },
       ],
       statusNote: {
-        es: "Los cinco juegos están desplegados como demos públicas reproducibles. El leaderboard y los contratos Stylus todavía no están desplegados.",
-        en: "All five games are deployed as reproducible public demos. The leaderboard and Stylus contracts are not deployed yet.",
+        es: "Cinco juegos y leaderboard verificado activos. El contrato Stylus supera pruebas y validación de Arbitrum; falta registrar su despliegue Sepolia.",
+        en: "Five games and the verified leaderboard are live. The Stylus contract passes tests and Arbitrum validation; its Sepolia deployment remains to be recorded.",
       },
     },
   },

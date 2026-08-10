@@ -9,5 +9,12 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#0b0d10",
     theme_color: "#ff3b30",
+    icons: [
+      {
+        src: "/nadevrix-logo.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
   };
 }

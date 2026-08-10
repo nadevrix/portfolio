@@ -74,20 +74,20 @@ const copy = {
       "Cinco juegos públicos comparten motores deterministas en Rust/Wasm; cada simulación y puntuación aceptada se valida fuera de JavaScript.",
     research: "Cinco demos públicas",
     noFakeDeploy:
-      "Los cinco juegos ya pueden jugarse en Vercel. El leaderboard y los contratos todavía no están desplegados.",
+      "Los cinco juegos y el leaderboard verificado ya están en producción. El contrato Stylus superó la validación previa y espera su dirección pública de testnet.",
     openRepository: "Repositorio open source",
     viewSource: "Jugar",
     computation: "Cálculo verificable",
     registryEyebrow: "Arquitectura del portafolio",
     registryTitle: "La aplicación demuestra el stack que describe.",
     registryIntro:
-      "La interfaz funciona sin wallet ni blockchain. PostgreSQL añadirá contenido administrable y Soroban anclará únicamente hitos que valga la pena verificar.",
+      "La interfaz funciona sin wallet ni blockchain. PostgreSQL conserva perfiles y resultados; Arbitrum Stylus ancla únicamente pruebas que el usuario decida publicar.",
     publicLayer: "Capa pública",
     publicLayerText: "Next.js en Vercel · rápida, indexable y accesible.",
     dataLayer: "Capa de datos",
     dataLayerText: "PostgreSQL + Drizzle · proyectos, roles y evidencias.",
     proofLayer: "Capa de prueba",
-    proofLayerText: "Soroban testnet · hashes y registros seleccionados.",
+    proofLayerText: "Arbitrum Stylus · pruebas HashRush seleccionadas en testnet.",
     noWallet: "No se requiere wallet para explorar",
     notDeployed: "Registro todavía no desplegado",
     contactTitle: "¿Construimos algo verificable?",
@@ -160,20 +160,20 @@ const copy = {
       "Five public games share deterministic Rust/Wasm engines; every accepted simulation and score is validated outside JavaScript.",
     research: "Five public demos",
     noFakeDeploy:
-      "All five games are playable on Vercel. The leaderboard and contracts are not deployed yet.",
+      "All five games and the verified leaderboard are live. The Stylus contract passed predeployment validation and is awaiting its public testnet address.",
     openRepository: "Open-source repository",
     viewSource: "Play",
     computation: "Verifiable compute",
     registryEyebrow: "Portfolio architecture",
     registryTitle: "The application proves the stack it describes.",
     registryIntro:
-      "The interface works without a wallet or blockchain. PostgreSQL will add managed content, while Soroban will anchor only milestones worth verifying.",
+      "The interface works without a wallet or blockchain. PostgreSQL stores profiles and results; Arbitrum Stylus anchors only proofs a player chooses to publish.",
     publicLayer: "Public layer",
     publicLayerText: "Next.js on Vercel · fast, indexable, and accessible.",
     dataLayer: "Data layer",
     dataLayerText: "PostgreSQL + Drizzle · projects, roles, and evidence.",
     proofLayer: "Proof layer",
-    proofLayerText: "Soroban testnet · selected hashes and records.",
+    proofLayerText: "Arbitrum Stylus · selected HashRush proofs on testnet.",
     noWallet: "No wallet required to explore",
     notDeployed: "Registry not deployed yet",
     contactTitle: "Shall we build something verifiable?",
@@ -520,7 +520,14 @@ export function PortfolioApp({
     <div className="portfolio-app">
       <aside className="app-sidebar">
         <Link className="brand" href={`/${locale}`} aria-label="Nadevrix">
-          N<span>/</span>R
+          <Image
+            className="brand-logo"
+            src="/nadevrix-logo.png"
+            width={48}
+            height={48}
+            alt=""
+            priority
+          />
         </Link>
 
         <div className="sidebar-identity">

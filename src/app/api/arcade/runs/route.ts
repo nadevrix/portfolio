@@ -1,3 +1,4 @@
+import { makeArcadeAnchorPayload } from "@/arcade/chain";
 import { saveVerifiedArcadeRun } from "@/arcade/data";
 import { ArcadeProofError, verifyArcadeSubmission } from "@/arcade/engine";
 import { ArcadeHttpError, arcadeError, arcadeJson, arcadeOptions, getArcadeOrigin, readArcadeJson } from "@/arcade/http";
@@ -40,6 +41,7 @@ export async function POST(request: Request) {
         ok: true,
         run: {
           alias: player.alias,
+          anchor: makeArcadeAnchorPayload(stored.id, verified),
           game: verified.game,
           id: stored.id,
           proofHash: verified.proofHash,

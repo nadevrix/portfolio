@@ -85,8 +85,12 @@ button {
   letter-spacing: -0.09em;
 }
 
-.brand span {
-  color: var(--accent);
+.brand-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  object-fit: cover;
 }
 
 .sidebar-identity {
