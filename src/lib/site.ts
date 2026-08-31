@@ -17,27 +17,27 @@ const pageMetadata: Record<
 > = {
   overview: {
     es: {
-      title: "Rodrigo Ricaldez Martínez — Desarrollador Full-stack Web3",
+      title: "Rodrigo Ricaldez Martinez — Desarrollador Full-stack Web3",
       description:
-        "Portafolio de Rodrigo Ricaldez Martínez: productos full-stack, contratos inteligentes, backend, datos e infraestructura Web3.",
+        "Portafolio de Rodrigo Ricaldez Martinez: productos full-stack, contratos inteligentes, backend, datos e infraestructura Web3.",
       path: "",
     },
     en: {
-      title: "Rodrigo Ricaldez Martínez — Full-stack Web3 Developer",
+      title: "Rodrigo Ricaldez Martinez — Full-stack Web3 Developer",
       description:
-        "Portfolio of Rodrigo Ricaldez Martínez: full-stack products, smart contracts, backend systems, data, and Web3 infrastructure.",
+        "Portfolio of Rodrigo Ricaldez Martinez: full-stack products, smart contracts, backend systems, data, and Web3 infrastructure.",
       path: "",
     },
   },
   projects: {
     es: {
-      title: "Proyectos — Rodrigo Ricaldez Martínez",
+      title: "Proyectos — Rodrigo Ricaldez Martinez",
       description:
         "Casos de estudio individuales y en equipo, con rol, arquitectura, estado y evidencia pública.",
       path: "/projects",
     },
     en: {
-      title: "Projects — Rodrigo Ricaldez Martínez",
+      title: "Projects — Rodrigo Ricaldez Martinez",
       description:
         "Independent and team case studies with role, architecture, current status, and public evidence.",
       path: "/projects",
@@ -73,15 +73,15 @@ const pageMetadata: Record<
   },
   contact: {
     es: {
-      title: "Contacto — Rodrigo Ricaldez Martínez",
+      title: "Contacto — Rodrigo Ricaldez Martinez",
       description:
-        "Canales públicos para contactar a Rodrigo Ricaldez Martínez y revisar su trabajo Full-stack Web3.",
+        "Canales públicos para contactar a Rodrigo Ricaldez Martinez y revisar su trabajo Full-stack Web3.",
       path: "/contact",
     },
     en: {
-      title: "Contact — Rodrigo Ricaldez Martínez",
+      title: "Contact — Rodrigo Ricaldez Martinez",
       description:
-        "Public channels to reach Rodrigo Ricaldez Martínez and review his Full-stack Web3 work.",
+        "Public channels to reach Rodrigo Ricaldez Martinez and review his Full-stack Web3 work.",
       path: "/contact",
     },
   },
@@ -118,7 +118,7 @@ export function buildLocalizedMetadata(
       url: canonical,
       title: data.title,
       description: data.description,
-      siteName: "Nadevrix — Rodrigo Ricaldez Martínez",
+      siteName: "Nadevrix — Rodrigo Ricaldez Martinez",
       locale: locale === "es" ? "es_BO" : "en_US",
       alternateLocale: locale === "es" ? ["en_US"] : ["es_BO"],
       images: [
@@ -126,7 +126,7 @@ export function buildLocalizedMetadata(
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: "Rodrigo Ricaldez Martínez — Full-stack Web3",
+          alt: "Rodrigo Ricaldez Martinez — Full-stack Web3",
         },
       ],
     },

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Nadevrix — Rodrigo Ricaldez Martínez",
+    name: "Nadevrix — Rodrigo Ricaldez Martinez",
     short_name: "Nadevrix",
     description: "Full-stack Web3 portfolio and public project case studies.",
     start_url: "/es",

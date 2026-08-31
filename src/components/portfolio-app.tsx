@@ -39,9 +39,10 @@ const copy = {
     contactChannels: "Canales de contacto",
     results: "proyectos",
     available: "Disponible para construir",
-    title: "Full-stack Web3, de la interfaz al contrato.",
+    heroEyebrow: "Rodrigo Ricaldez · Ingeniero de producto · Bolivia",
+    title: "Construyo sistemas completos. Del primer píxel a la última prueba.",
     intro:
-      "Soy Rodrigo Ricaldez Martínez. Diseño productos completos con contratos inteligentes, backend, datos, interfaces e infraestructura de producción.",
+      "Soy Nadevrix: diseño y construyo productos, protocolos y experiencias digitales de punta a punta — interfaz, backend, datos, IA, contratos e infraestructura.",
     explore: "Explorar proyectos",
     architecture: "Ver arquitectura",
     publicProjects: "proyectos públicos",
@@ -109,6 +110,20 @@ const copy = {
     technology: "Tecnologías",
     navLabel: "Navegación principal",
     language: "Idioma",
+    bodyOfWork: "Una trayectoria, no una plantilla",
+    bodyTitle: "Mucho más que una lista de repositorios.",
+    bodyIntro:
+      "Cada imagen abre un sistema real: productos propios, contribuciones en equipo, juegos experimentales y protocolos públicos con su contexto y evidencia.",
+    authored: "Autoría y rol visibles",
+    evidenceFirst: "Evidencia pública",
+    builtAcross: "Producto · IA · Web3 · Juegos",
+    conceptualVisual: "Visual conceptual",
+    deployedVisual: "Captura real",
+    seeAllWork: "Ver archivo completo",
+    personalStatement: "Diseño, código y criterio técnico bajo una sola firma.",
+    statementText:
+      "Me muevo entre producto e infraestructura porque los sistemas difíciles rara vez respetan las fronteras de un cargo.",
+    startConversation: "Iniciar una conversación",
   },
   en: {
     overview: "Overview",
@@ -125,9 +140,10 @@ const copy = {
     contactChannels: "Contact channels",
     results: "projects",
     available: "Available to build",
-    title: "Full-stack Web3, from interface to contract.",
+    heroEyebrow: "Rodrigo Ricaldez · Product engineer · Bolivia",
+    title: "I build complete systems. From first pixel to final test.",
     intro:
-      "I’m Rodrigo Ricaldez Martínez. I design complete products across smart contracts, backend systems, data, interfaces, and production infrastructure.",
+      "I’m Nadevrix: I design and build products, protocols, and digital experiences end to end — interface, backend, data, AI, contracts, and infrastructure.",
     explore: "Explore projects",
     architecture: "View architecture",
     publicProjects: "public projects",
@@ -194,6 +210,20 @@ const copy = {
     technology: "Technologies",
     navLabel: "Primary navigation",
     language: "Language",
+    bodyOfWork: "A body of work, not a template",
+    bodyTitle: "Much more than a repository list.",
+    bodyIntro:
+      "Every image opens a real system: authored products, team contributions, experimental games, and public protocols with their context and evidence.",
+    authored: "Authorship and role visible",
+    evidenceFirst: "Public evidence",
+    builtAcross: "Product · AI · Web3 · Games",
+    conceptualVisual: "Concept visual",
+    deployedVisual: "Live capture",
+    seeAllWork: "View complete archive",
+    personalStatement: "Design, code, and technical judgment under one signature.",
+    statementText:
+      "I move between product and infrastructure because difficult systems rarely respect the boundaries of a job title.",
+    startConversation: "Start a conversation",
   },
 } as const;
 
@@ -204,6 +234,26 @@ const socialLinks = [
   ["Telegram", "https://t.me/nadevrix"],
   ["DoraHacks", "https://dorahacks.io/hacker/nadevrix"],
 ] as const;
+
+const conceptVisuals: Record<
+  string,
+  { src: string; alt: Record<Locale, string> }
+> = {
+  orquevrix: {
+    src: "/orquevrix-concept.webp",
+    alt: {
+      es: "Visual conceptual del sistema de orquestación verificable Orquevrix",
+      en: "Conceptual visual of the Orquevrix verifiable orchestration system",
+    },
+  },
+  "vaim-1": {
+    src: "/vaim-concept.webp",
+    alt: {
+      es: "Visual conceptual de medición y recibos verificables para VAIM-1",
+      en: "Conceptual visual of verifiable metering and receipts for VAIM-1",
+    },
+  },
+};
 
 function ArrowIcon() {
   return (
@@ -234,6 +284,13 @@ function GridIcon() {
 function ProjectCard({ project, locale }: { project: Project; locale: Locale }) {
   const t = copy[locale];
   const category = projectCategories.find((item) => item.id === project.category);
+  const conceptVisual = conceptVisuals[project.id];
+  const previewSource = conceptVisual?.src ?? project.preview?.src;
+  const previewAlt = conceptVisual
+    ? conceptVisual.alt[locale]
+    : project.preview
+      ? localize(project.preview.alt, locale)
+      : project.name;
 
   return (
     <article className="project-card">
@@ -245,24 +302,22 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
         <span className="status-badge">{localize(project.stage, locale)}</span>
       </div>
 
-      {project.preview ? (
-        <a
+      {previewSource ? (
+        <Link
           className="project-preview"
-          href={project.links[0].href}
-          target="_blank"
-          rel="noreferrer"
+          href={`/${locale}/projects/${project.id}`}
           aria-label={`${t.open}: ${project.name}`}
         >
           <Image
-            src={project.preview.src}
-            alt={localize(project.preview.alt, locale)}
+            src={previewSource}
+            alt={previewAlt}
             width={1440}
             height={900}
             loading="eager"
             sizes="(max-width: 900px) 100vw, 50vw"
           />
-          <span>{t.deployedCapture}</span>
-        </a>
+          <span>{conceptVisual ? t.conceptualVisual : t.deployedCapture}</span>
+        </Link>
       ) : null}
 
       <div className="project-meta-row">
@@ -325,6 +380,13 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
 function ProjectDetail({ project, locale }: { project: Project; locale: Locale }) {
   const t = copy[locale];
   const category = projectCategories.find((item) => item.id === project.category);
+  const conceptVisual = conceptVisuals[project.id];
+  const previewSource = conceptVisual?.src ?? project.preview?.src;
+  const previewAlt = conceptVisual
+    ? conceptVisual.alt[locale]
+    : project.preview
+      ? localize(project.preview.alt, locale)
+      : project.name;
 
   return (
     <section className="app-section project-detail-section">
@@ -362,17 +424,17 @@ function ProjectDetail({ project, locale }: { project: Project; locale: Locale }
         </dl>
       </header>
 
-      {project.preview ? (
+      {previewSource ? (
         <div className="detail-preview">
           <Image
-            src={project.preview.src}
-            alt={localize(project.preview.alt, locale)}
+            src={previewSource}
+            alt={previewAlt}
             width={1440}
             height={900}
             priority
             sizes="(max-width: 900px) 100vw, 75vw"
           />
-          <span>{t.deployedCapture}</span>
+          <span>{conceptVisual ? t.conceptualVisual : t.deployedCapture}</span>
         </div>
       ) : null}
 
@@ -485,6 +547,16 @@ export function PortfolioApp({
       ),
     ).size,
   };
+  const featuredProjectIds = [
+    "orquevrix",
+    "compute-arcade",
+    "vaim-1",
+    "pollar",
+    "hivework",
+  ];
+  const featuredProjects = featuredProjectIds
+    .map((id) => projectList.find((project) => project.id === id))
+    .filter((project): project is Project => Boolean(project));
 
   const filteredProjects = useMemo(() => {
     if (filter === "all") return projectList;
@@ -528,11 +600,15 @@ export function PortfolioApp({
             alt=""
             priority
           />
+          <span className="brand-copy">
+            <strong>NADEVRIX</strong>
+            <small>Rodrigo Ricaldez</small>
+          </span>
         </Link>
 
         <div className="sidebar-identity">
-          <span>RODRIGO RICALDEZ</span>
-          <strong>FULL-STACK WEB3</strong>
+          <span>INDEPENDENT BUILDER</span>
+          <strong>FULL-STACK · AI · WEB3</strong>
         </div>
 
         <nav aria-label={t.navLabel}>
@@ -596,104 +672,171 @@ export function PortfolioApp({
         </div>
 
         {view === "overview" ? (
-        <section id="overview" className="app-section overview-section">
-          <div className="console-label">
-            <span>{t.professionalProfile}</span>
-            <small>01 / 05</small>
-          </div>
+          <section id="overview" className="app-section overview-section">
+            <div className="personal-hero">
+              <Image
+                className="personal-hero-background"
+                src="/portfolio-universe.webp"
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+              />
+              <div className="personal-hero-shade" aria-hidden="true" />
 
-          <div className="overview-grid">
-            <article className="identity-panel">
-              <div className="identity-copy">
-                <div className="availability">
-                  <span /> {t.available}
-                </div>
+              <div className="personal-hero-copy">
+                <p className="personal-eyebrow"><span />{t.heroEyebrow}</p>
                 <h1>{t.title}</h1>
                 <p>{t.intro}</p>
-                <div className="action-row">
-                  <Link className="action-primary" href={`/${locale}/projects`}>
-                    {t.explore} <span>→</span>
+                <div className="personal-actions">
+                  <Link className="personal-primary" href={`/${locale}/projects`}>
+                    {t.explore} <ArrowIcon />
                   </Link>
-                  <Link className="action-secondary" href={`/${locale}/registry`}>
-                    {t.architecture}
+                  <Link className="personal-secondary" href={`/${locale}/contact`}>
+                    {t.startConversation}
                   </Link>
                 </div>
+                <ul className="personal-credentials" aria-label={t.professionalProfile}>
+                  <li>{t.authored}</li>
+                  <li>{t.evidenceFirst}</li>
+                  <li>{t.builtAcross}</li>
+                </ul>
               </div>
 
-              <div className="profile-module">
-                <div className="profile-image-wrap">
+              <aside className="portrait-card">
+                <div className="portrait-frame">
                   <Image
                     src="/rodrigo-ricaldez.jpg"
-                    alt="Rodrigo Ricaldez Martínez"
-                    width={240}
-                    height={240}
+                    alt="Rodrigo Ricaldez Martinez"
+                    width={480}
+                    height={480}
                     priority
-                    className="profile-image"
+                    className="portrait-image"
                   />
-                  <span className="scan-line" aria-hidden="true" />
                 </div>
-                <dl>
-                  <div>
-                    <dt>{t.location}</dt>
-                    <dd>17.7833° S / 63.1821° W</dd>
-                  </div>
-                  <div>
-                    <dt>{t.currentFocus}</dt>
-                    <dd>{t.focusValue}</dd>
-                  </div>
-                </dl>
-              </div>
-            </article>
+                <div className="portrait-card-copy">
+                  <span><i />{t.available}</span>
+                  <strong>Rodrigo Ricaldez</strong>
+                  <small>NADEVRIX / FULL-STACK BUILDER</small>
+                </div>
+              </aside>
 
-            <div className="metric-grid">
+              <span className="personal-hero-index">N / 01</span>
+            </div>
+
+            <div className="portfolio-metrics" aria-label={t.systemState}>
               {[
-                [
-                  String(projectMetrics.publicProjects).padStart(2, "0"),
-                  t.publicProjects,
-                ],
-                [
-                  String(projectMetrics.authoredSystems).padStart(2, "0"),
-                  t.authoredSystems,
-                ],
-                [
-                  String(projectMetrics.teamBuilds).padStart(2, "0"),
-                  t.teamBuilds,
-                ],
-                [
-                  String(projectMetrics.networks).padStart(2, "0"),
-                  t.networks,
-                ],
+                [String(projectMetrics.publicProjects).padStart(2, "0"), t.publicProjects],
+                [String(projectMetrics.authoredSystems).padStart(2, "0"), t.authoredSystems],
+                [String(projectMetrics.teamBuilds).padStart(2, "0"), t.teamBuilds],
+                [String(projectMetrics.networks).padStart(2, "0"), t.networks],
               ].map(([value, label]) => (
-                <article className="metric-card" key={label}>
+                <div key={label}>
                   <strong>{value}</strong>
                   <span>{label}</span>
-                </article>
+                </div>
               ))}
             </div>
 
-            <article className="system-status-panel">
-              <header>
-                <span>{t.systemState}</span>
-                <small>v0.2.0</small>
-              </header>
-              {[
-                [t.portfolioFrontend, t.online, "ready"],
-                [
-                  t.contentDatabase,
-                  databaseActive ? t.online : t.planned,
-                  databaseActive ? "ready" : "planned",
-                ],
-                [t.onchainRegistry, t.testnetFirst, "planned"],
-              ].map(([label, status, state]) => (
-                <div className="status-row" key={label}>
-                  <span className={`status-light ${state}`} />
-                  <p>{label}</p>
-                  <strong>{status}</strong>
+            <section className="home-work-showcase" id="work">
+              <header className="home-section-heading">
+                <div>
+                  <p className="personal-eyebrow"><span />{t.bodyOfWork}</p>
+                  <h2>{t.bodyTitle}</h2>
                 </div>
-              ))}
-            </article>
-          </div>
-        </section>
+                <p>{t.bodyIntro}</p>
+              </header>
+
+              <div className="featured-project-grid">
+                {featuredProjects.map((project, index) => {
+                  const concept = conceptVisuals[project.id];
+                  const imageSource = concept?.src ?? project.preview?.src;
+                  const imageAlt = concept
+                    ? concept.alt[locale]
+                    : project.preview
+                      ? localize(project.preview.alt, locale)
+                      : project.name;
+
+                  return (
+                    <article
+                      className={`featured-project featured-project-${index + 1}`}
+                      key={project.id}
+                    >
+                      <Link href={`/${locale}/projects/${project.id}`}>
+                        <figure>
+                          {imageSource ? (
+                            <Image
+                              src={imageSource}
+                              alt={imageAlt}
+                              fill
+                              sizes="(max-width: 760px) 100vw, (max-width: 1200px) 60vw, 45vw"
+                            />
+                          ) : null}
+                          <span className="featured-media-type">
+                            {concept ? t.conceptualVisual : t.deployedVisual}
+                          </span>
+                        </figure>
+                        <div className="featured-project-copy">
+                          <div>
+                            <span>{project.id.replaceAll("-", " / ")}</span>
+                            <i>{localize(project.stage, locale)}</i>
+                          </div>
+                          <h3>{project.name}</h3>
+                          <p>{localize(project.description, locale)}</p>
+                          <footer>
+                            <span>{localize(project.role, locale)}</span>
+                            <ArrowIcon />
+                          </footer>
+                        </div>
+                      </Link>
+                    </article>
+                  );
+                })}
+              </div>
+
+              <Link className="archive-link" href={`/${locale}/projects`}>
+                <span>{t.seeAllWork}</span>
+                <strong>{String(projectList.length).padStart(2, "0")}</strong>
+                <ArrowIcon />
+              </Link>
+            </section>
+
+            <section className="personal-manifesto">
+              <div className="manifesto-copy">
+                <p className="personal-eyebrow"><span />N / SIGNATURE</p>
+                <h2>{t.personalStatement}</h2>
+                <p>{t.statementText}</p>
+              </div>
+              <div className="manifesto-stack" aria-label={t.technology}>
+                {["TypeScript", "Rust", "Next.js", "PostgreSQL", "Soroban", "Solana", "WebAssembly", "AI / RAG"].map((item, index) => (
+                  <span key={item}><i>{String(index + 1).padStart(2, "0")}</i>{item}</span>
+                ))}
+              </div>
+            </section>
+
+            <section className="arcade-filmstrip" aria-label={t.gameLaboratory}>
+              <header>
+                <span>{t.gameLaboratory}</span>
+                <Link href={`/${locale}/arcade`}>{t.viewSource} <ArrowIcon /></Link>
+              </header>
+              <div>
+                {arcadeModes.map((mode) => (
+                  <Link href={`/${locale}/arcade`} key={mode.name}>
+                    <figure>
+                      {mode.preview ? <Image src={mode.preview} alt="" fill sizes="260px" /> : null}
+                    </figure>
+                    <span>{mode.name}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            <section className="home-contact-cta">
+              <p>{t.location}</p>
+              <h2>{t.contactTitle}</h2>
+              <Link href={`/${locale}/contact`}>{t.startConversation} <ArrowIcon /></Link>
+            </section>
+          </section>
         ) : null}
 
         {view === "projects" ? (

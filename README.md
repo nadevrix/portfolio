@@ -1,6 +1,6 @@
 # Nadevrix portfolio
 
-The new portfolio of Rodrigo Ricaldez Martínez. It is intentionally structured
+The new portfolio of Rodrigo Ricaldez Martinez. It is intentionally structured
 around independent work, precise team contributions, and verifiable evidence.
 
 ## Current stack

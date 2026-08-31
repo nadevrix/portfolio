@@ -5,22 +5,22 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Rodrigo Ricaldez Martínez — Full-stack Web3",
+    default: "Rodrigo Ricaldez Martinez — Full-stack Web3",
     template: "%s — Nadevrix",
   },
   description:
-    "Portfolio of Rodrigo Ricaldez Martínez, a full-stack Web3 developer building smart contracts, backend systems, data infrastructure, and product interfaces.",
+    "Portfolio of Rodrigo Ricaldez Martinez, a full-stack Web3 developer building smart contracts, backend systems, data infrastructure, and product interfaces.",
   keywords: [
-    "Rodrigo Ricaldez Martínez",
+    "Rodrigo Ricaldez Martinez",
     "nadevrix",
     "Full-stack Web3 developer",
     "Stellar",
     "Soroban",
     "smart contracts",
   ],
-  authors: [{ name: "Rodrigo Ricaldez Martínez" }],
-  creator: "Rodrigo Ricaldez Martínez",
-  publisher: "Rodrigo Ricaldez Martínez",
+  authors: [{ name: "Rodrigo Ricaldez Martinez" }],
+  creator: "Rodrigo Ricaldez Martinez",
+  publisher: "Rodrigo Ricaldez Martinez",
   applicationName: "Nadevrix Portfolio",
   category: "technology",
   robots: {
