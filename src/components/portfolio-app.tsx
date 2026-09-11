@@ -548,9 +548,9 @@ export function PortfolioApp({
     ).size,
   };
   const featuredProjectIds = [
+    "stellar-flash",
     "orquevrix",
     "compute-arcade",
-    "vaim-1",
     "pollar",
     "hivework",
   ];

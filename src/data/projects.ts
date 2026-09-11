@@ -60,6 +60,80 @@ export const projectCategories: Array<{
 
 export const projects: Project[] = [
   {
+    id: "stellar-flash",
+    name: "Stellar Flash",
+    ownership: "independent",
+    category: "infrastructure",
+    kind: { es: "Rollup de pagos", en: "Payment rollup" },
+    description: {
+      es: "Rollup de pagos sobre Stellar: mismas llaves y activos, confirmación en milisegundos y liquidación en L1 cuando la red está sana.",
+      en: "A payment rollup on Stellar: same keys and assets, millisecond confirmation, and L1 settlement when the network is healthy.",
+    },
+    role: { es: "Constructor independiente", en: "Independent builder" },
+    stage: { es: "Testnet público", en: "Public testnet" },
+    stack: ["Rust", "Soroban", "TypeScript", "Stellar"],
+    links: [
+      {
+        label: { es: "Demo", en: "Live demo" },
+        href: "https://stellar-flash.onrender.com",
+      },
+      {
+        label: { es: "Repositorio", en: "Repository" },
+        href: "https://github.com/nadevrix/stellar-flash",
+      },
+    ],
+    proof: {
+      es: "Contrato testnet · 11 pruebas Rust · 16 pruebas TypeScript",
+      en: "Testnet contract · 11 Rust tests · 16 TypeScript tests",
+    },
+    network: "Stellar",
+    preview: {
+      src: "/projects/stellar-flash.png",
+      alt: {
+        es: "Página principal desplegada de Stellar Flash",
+        en: "Deployed Stellar Flash home page",
+      },
+    },
+    caseStudy: {
+      context: {
+        es: "Stellar Flash absorbe la latencia y la fragilidad de la RPC de Stellar: las apps confirman pagos en milisegundos con FXLM y el secuenciador liquida lotes en L1.",
+        en: "Stellar Flash absorbs Stellar latency and RPC fragility: apps confirm payments in milliseconds with FXLM, and the sequencer settles batches on L1.",
+      },
+      contributions: [
+        {
+          es: "Arquitectura y desarrollo integral del rollup como constructor independiente.",
+          en: "End-to-end rollup architecture and implementation as an independent builder.",
+        },
+        {
+          es: "Contrato Soroban flash-bridge: depósitos, lotes, retiros Merkle y salida de emergencia.",
+          en: "Soroban flash-bridge contract: deposits, batches, Merkle withdrawals, and an escape hatch.",
+        },
+        {
+          es: "Secuenciador, SDK, firma SEP-53 y aplicación web publicada en testnet.",
+          en: "Sequencer, SDK, SEP-53 signing, and a web app published on testnet.",
+        },
+      ],
+      architecture: [
+        {
+          es: "Contrato puente en Rust/Soroban que custodia fondos y publica raíces de lote.",
+          en: "Rust/Soroban bridge contract that holds funds and publishes batch roots.",
+        },
+        {
+          es: "Secuenciador TypeScript con API HTTP, persistencia y monitor de salud de L1.",
+          en: "TypeScript sequencer with an HTTP API, persistence, and an L1 health monitor.",
+        },
+        {
+          es: "SDK y dapp de bridge, explorer y cuenta sobre las mismas llaves G… de Stellar.",
+          en: "SDK and bridge, explorer, and account dapp using the same Stellar G… keys.",
+        },
+      ],
+      statusNote: {
+        es: "La demo pública opera en Stellar testnet. No se presenta como producto mainnet; pruebas de fraude y ZK quedan para fases posteriores.",
+        en: "The public demo runs on Stellar testnet. It is not presented as a mainnet product; fraud proofs and ZK remain later phases.",
+      },
+    },
+  },
+  {
     id: "orquevrix",
     name: "Orquevrix",
     ownership: "independent",
