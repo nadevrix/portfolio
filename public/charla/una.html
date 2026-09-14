@@ -6,87 +6,167 @@
   <title>Rodrigo Ricaldez Martinez — Full-stack Web3</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; background: #111; color: #f4f1ea; font-family: "Segoe UI", "Helvetica Neue", sans-serif; }
+    html, body {
+      height: 100%;
+      background: #0c0c0c;
+      color: #f6f1ea;
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    }
     .slide {
       min-height: 100%;
-      padding: 6vh 7vw 7vh;
+      padding: 4.5vh 4.5vw 4vh;
+      display: flex;
+      flex-direction: column;
+      gap: 3.2vh;
+    }
+    .top {
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 4vw;
+      grid-template-columns: auto 1fr;
+      gap: 2.2vw;
       align-items: center;
+    }
+    .portrait {
+      width: min(22vw, 220px);
+      height: min(22vw, 220px);
+      object-fit: cover;
+      object-position: 50% 12%;
+      border: 3px solid #c4161c;
     }
     .kicker {
       color: #c4161c;
-      font-size: clamp(12px, 1.3vw, 16px);
+      font-size: clamp(11px, 1.15vw, 14px);
       font-weight: 700;
-      letter-spacing: .18em;
+      letter-spacing: .2em;
       text-transform: uppercase;
-      margin-bottom: 1rem;
     }
     h1 {
-      font-size: clamp(32px, 5.2vw, 68px);
+      margin-top: .35rem;
+      font-size: clamp(28px, 4.6vw, 58px);
       line-height: .95;
       letter-spacing: -.04em;
       font-weight: 800;
     }
     .role {
-      margin-top: 1rem;
-      font-size: clamp(18px, 2vw, 26px);
-      color: #c9c2b8;
+      margin-top: .55rem;
+      font-size: clamp(16px, 1.8vw, 24px);
+      color: #ddd4c8;
     }
-    .where {
+    .meta {
       margin-top: .35rem;
-      font-size: clamp(15px, 1.5vw, 19px);
       color: #8f877e;
+      font-size: clamp(13px, 1.25vw, 16px);
     }
-    .portrait {
-      width: 100%;
-      max-height: 62vh;
-      object-fit: cover;
-      object-position: 50% 18%;
-      border: 1px solid #2d2d2d;
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: .9rem;
     }
-    .grid {
+    .chip {
+      border: 1px solid #3a3a3a;
+      padding: .28rem .65rem;
+      font-size: clamp(11px, 1.1vw, 13px);
+      letter-spacing: .04em;
+      color: #d7d0c6;
+    }
+    .work {
+      flex: 1;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .7rem;
-      margin-top: 1.8rem;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 1.1vw;
+      min-height: 0;
     }
-    .card {
-      background: #1b1b1b;
-      border: 1px solid #2d2d2d;
-      padding: .85rem 1rem;
+    .tile {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      background: #151515;
+      display: flex;
+      flex-direction: column;
+      min-height: 42vh;
     }
-    .card b { display: block; font-size: clamp(14px, 1.4vw, 17px); margin-bottom: .25rem; }
-    .card span { color: #9c958c; font-size: clamp(13px, 1.25vw, 15px); line-height: 1.35; }
-    .links { margin-top: 1.3rem; color: #8f877e; font-size: 14px; }
+    .tile img {
+      width: 100%;
+      flex: 1;
+      height: 0;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .tile.pollar { border-top: 6px solid #2f7de1; }
+    .tile.hive { border-top: 6px solid #f0b429; }
+    .tile.flash { border-top: 6px solid #ffd100; }
+    .cap {
+      padding: .85rem 1rem 1rem;
+      background: #141414;
+    }
+    .cap b {
+      display: block;
+      font-size: clamp(15px, 1.5vw, 20px);
+      margin-bottom: .2rem;
+    }
+    .cap span {
+      color: #b7aea3;
+      font-size: clamp(12px, 1.2vw, 15px);
+      line-height: 1.35;
+    }
+    .foot {
+      color: #6f6a64;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
     @media (max-width: 900px) {
-      .slide { grid-template-columns: 1fr; padding: 5vh 6vw; }
-      .portrait { max-height: 36vh; }
-    }
-    @media print {
-      .slide { height: 100vh; page-break-after: avoid; }
+      .top, .work { grid-template-columns: 1fr; }
+      .portrait { width: 140px; height: 140px; }
+      .tile { min-height: 28vh; }
+      .tile img { height: 22vh; flex: none; }
     }
   </style>
 </head>
 <body>
   <div class="slide">
-    <div>
-      <p class="kicker">Santa Cruz de la Sierra · Bolivia</p>
-      <h1>Rodrigo Ricaldez Martinez</h1>
-      <p class="role">Desarrollador full-stack Web3</p>
-      <p class="where">Stellar · Solana · TypeScript · Rust</p>
-      <div class="grid">
-        <div class="card"><b>Pollar</b><span>Uno de los desarrolladores. Wallets y pagos para LATAM.</span></div>
-        <div class="card"><b>Código Alebrije</b><span>Beca a Ciudad de México. Stellar × BAF.</span></div>
-        <div class="card"><b>The Bridge</b><span>Top 13 mundial. Aceleradora Solana de Dev3pack.</span></div>
-        <div class="card"><b>Pulso</b><span>Hackathon Stellar. Beca al Summit en São Paulo.</span></div>
-        <div class="card"><b>Hivework</b><span>Cofounder. 2.º de Bolivia en Dev3pack.</span></div>
-        <div class="card"><b>Stellar Flash</b><span>Founder. Stellar Elite, Bolivia.</span></div>
+    <header class="top">
+      <img class="portrait" src="rodrigo.jpg" alt="Rodrigo Ricaldez Martinez">
+      <div>
+        <p class="kicker">Santa Cruz de la Sierra · Bolivia</p>
+        <h1>Rodrigo Ricaldez Martinez</h1>
+        <p class="role">Desarrollador full-stack Web3</p>
+        <p class="meta">Stellar · Solana · TypeScript · Rust · nadevrix.dpdns.org</p>
+        <div class="chips">
+          <span class="chip">Código Alebrije · México</span>
+          <span class="chip">The Bridge · top 13 mundial</span>
+          <span class="chip">Pulso · Stellar Summit Brasil</span>
+          <span class="chip">Dev3pack · 2.º Bolivia</span>
+          <span class="chip">Stellar Elite</span>
+        </div>
       </div>
-      <p class="links">nadevrix.dpdns.org · github.com/nadevrix</p>
-    </div>
-    <img class="portrait" src="rodrigo.jpg" alt="Rodrigo Ricaldez Martinez">
+    </header>
+
+    <section class="work" aria-label="Proyectos">
+      <article class="tile pollar">
+        <img src="pollar.png" alt="Pollar: wallets y pagos para LATAM">
+        <div class="cap">
+          <b>Pollar</b>
+          <span>Uno de los desarrolladores. SDK de wallets y pagos. Beca Alebrije, The Bridge y Pulso.</span>
+        </div>
+      </article>
+      <article class="tile hive">
+        <img src="hivework.png" alt="Hivework: atribución de marketing en Solana">
+        <div class="cap">
+          <b>Hivework</b>
+          <span>Cofounder. Protocolo de atribución en Solana. 2.º de Bolivia en Dev3pack.</span>
+        </div>
+      </article>
+      <article class="tile flash">
+        <img src="stellar-flash.png" alt="Stellar Flash: rollup de pagos sobre Stellar">
+        <div class="cap">
+          <b>Stellar Flash</b>
+          <span>Founder. Rollup de pagos. Participando en Stellar Elite Bolivia.</span>
+        </div>
+      </article>
+    </section>
+
+    <p class="foot">github.com/nadevrix · pollar.xyz · stellar-flash.onrender.com</p>
   </div>
 </body>
 </html>
