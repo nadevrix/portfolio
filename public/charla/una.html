@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rodrigo Ricaldez Martinez — Full-stack Web3</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #111; color: #f4f1ea; font-family: "Segoe UI", "Helvetica Neue", sans-serif; }
+    .slide {
+      min-height: 100%;
+      padding: 6vh 7vw 7vh;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 4vw;
+      align-items: center;
+    }
+    .kicker {
+      color: #c4161c;
+      font-size: clamp(12px, 1.3vw, 16px);
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(32px, 5.2vw, 68px);
+      line-height: .95;
+      letter-spacing: -.04em;
+      font-weight: 800;
+    }
+    .role {
+      margin-top: 1rem;
+      font-size: clamp(18px, 2vw, 26px);
+      color: #c9c2b8;
+    }
+    .where {
+      margin-top: .35rem;
+      font-size: clamp(15px, 1.5vw, 19px);
+      color: #8f877e;
+    }
+    .portrait {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border: 1px solid #2d2d2d;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .7rem;
+      margin-top: 1.8rem;
+    }
+    .card {
+      background: #1b1b1b;
+      border: 1px solid #2d2d2d;
+      padding: .85rem 1rem;
+    }
+    .card b { display: block; font-size: clamp(14px, 1.4vw, 17px); margin-bottom: .25rem; }
+    .card span { color: #9c958c; font-size: clamp(13px, 1.25vw, 15px); line-height: 1.35; }
+    .links { margin-top: 1.3rem; color: #8f877e; font-size: 14px; }
+    @media (max-width: 900px) {
+      .slide { grid-template-columns: 1fr; padding: 5vh 6vw; }
+      .portrait { max-height: 36vh; }
+    }
+    @media print {
+      .slide { height: 100vh; page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div>
+      <p class="kicker">Santa Cruz de la Sierra · Bolivia</p>
+      <h1>Rodrigo Ricaldez Martinez</h1>
+      <p class="role">Desarrollador full-stack Web3</p>
+      <p class="where">Stellar · Solana · TypeScript · Rust</p>
+      <div class="grid">
+        <div class="card"><b>Pollar</b><span>Uno de los desarrolladores. Wallets y pagos para LATAM.</span></div>
+        <div class="card"><b>Código Alebrije</b><span>Beca a Ciudad de México. Stellar × BAF.</span></div>
+        <div class="card"><b>The Bridge</b><span>Top 13 mundial. Aceleradora Solana de Dev3pack.</span></div>
+        <div class="card"><b>Pulso</b><span>Hackathon Stellar. Beca al Summit en São Paulo.</span></div>
+        <div class="card"><b>Hivework</b><span>Cofounder. 2.º de Bolivia en Dev3pack.</span></div>
+        <div class="card"><b>Stellar Flash</b><span>Founder. Stellar Elite, Bolivia.</span></div>
+      </div>
+      <p class="links">nadevrix.dpdns.org · github.com/nadevrix</p>
+    </div>
+    <img class="portrait" src="rodrigo.jpg" alt="Rodrigo Ricaldez Martinez">
+  </div>
+</body>
+</html>

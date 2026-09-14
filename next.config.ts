@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/charla", destination: "/charla/index.html" },
       { source: "/charla/", destination: "/charla/index.html" },
+      { source: "/charla/una", destination: "/charla/una.html" },
+      { source: "/charla/una/", destination: "/charla/una.html" },
     ];
   },
   async headers() {
