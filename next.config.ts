@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/arcade/runs": ["./src/arcade/engine/arcade_wasm.wasm"],
   },
+  async rewrites() {
+    return [
+      { source: "/charla", destination: "/charla/index.html" },
+      { source: "/charla/", destination: "/charla/index.html" },
+    ];
+  },
   async headers() {
     const privateHeaders = [
       { key: "Cache-Control", value: "private, no-store, max-age=0" },

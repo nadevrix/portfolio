@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rodrigo Ricaldez — experiencia en hackatones</title>
+  <style>
+    :root {
+      --bg: #111111;
+      --panel: #1b1b1b;
+      --ink: #f4f1ea;
+      --muted: #9c958c;
+      --line: #2d2d2d;
+      --accent: #c4161c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: "Segoe UI", "Helvetica Neue", sans-serif; }
+    .deck { height: 100%; overflow: hidden; }
+    .slide {
+      display: none; height: 100%; padding: 7vh 8vw 10vh;
+      flex-direction: column; justify-content: center; position: relative;
+    }
+    .slide.on { display: flex; }
+    .kicker {
+      font-size: clamp(13px, 1.45vw, 17px); font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.25rem;
+    }
+    h1 { font-size: clamp(36px, 6vw, 80px); line-height: .95; letter-spacing: -.04em; font-weight: 800; max-width: 14ch; }
+    h2 { font-size: clamp(28px, 4.2vw, 54px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; max-width: 22ch; }
+    .lead { margin-top: 1.25rem; font-size: clamp(18px, 2vw, 26px); line-height: 1.35; color: var(--muted); max-width: 36ch; }
+    .sub { margin-top: .9rem; font-size: clamp(16px, 1.65vw, 21px); color: var(--muted); max-width: 46ch; line-height: 1.45; }
+    .grid { display: grid; gap: 1rem; margin-top: 1.8rem; }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { background: var(--panel); border: 1px solid var(--line); padding: 1.2rem 1.3rem; }
+    .card b { display: block; font-size: clamp(17px, 1.9vw, 24px); margin-bottom: .4rem; }
+    .card span { color: var(--muted); font-size: clamp(14px, 1.45vw, 18px); line-height: 1.4; }
+    .list { margin-top: 1.6rem; display: grid; gap: .8rem; max-width: 52rem; }
+    .list p { font-size: clamp(18px, 1.95vw, 25px); line-height: 1.35; }
+    .list p i { color: var(--accent); font-style: normal; font-weight: 800; margin-right: .55rem; }
+    .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4vw; align-items: center; width: 100%; }
+    .shot, .portrait {
+      width: 100%; height: min(56vh, 500px); border: 1px solid var(--line); background: #0a0a0a;
+    }
+    .shot { object-fit: contain; }
+    .portrait { object-fit: cover; object-position: 50% 18%; }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+    .tag { border: 1px solid var(--line); color: var(--ink); padding: .4rem .75rem; font-size: clamp(13px, 1.25vw, 16px); }
+    .foot {
+      position: absolute; left: 8vw; right: 8vw; bottom: 3.2vh;
+      display: flex; justify-content: space-between; align-items: center;
+      color: #6d6862; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .progress { width: 120px; height: 2px; background: #2a2a2a; }
+    .progress i { display: block; height: 100%; background: var(--accent); }
+
+    .t-pollar { --bg:#07141f; --panel:#0d2233; --line:#1a3d57; --accent:#3aa0ff; --muted:#9bb8cc; --ink:#eef6ff; }
+    .t-bridge { --bg:#12081a; --panel:#1d102c; --line:#3a2158; --accent:#c084fc; --muted:#c4b5d6; --ink:#f6f0ff; }
+    .t-pulso { --bg:#0c1410; --panel:#15241b; --line:#2a4a36; --accent:#5ee9a0; --muted:#b5cbbd; --ink:#eefaf3; }
+    .t-hive { --bg:#140f08; --panel:#241c10; --line:#4a3a1c; --accent:#f0b429; --muted:#d4c4a0; --ink:#fff8ea; }
+    .t-flash { --bg:#0a0a0a; --panel:#161616; --line:#3a3208; --accent:#ffd100; --muted:#cfc8a8; --ink:#fffce8; }
+    .t-hack { --bg:#101010; --panel:#1c1c1c; --line:#333; --accent:#e8e8e8; --muted:#a3a3a3; --ink:#f5f5f5; }
+
+    .slide { background: var(--bg); color: var(--ink); }
+    .t-pollar, .t-bridge, .t-pulso, .t-hive, .t-flash, .t-hack { background: var(--bg); }
+
+    @media (max-width: 900px) {
+      .split, .grid.three, .grid.two { grid-template-columns: 1fr; }
+      .shot, .portrait { height: 32vh; }
+    }
+    @media print {
+      html, body, .deck { height: auto; overflow: visible; }
+      .slide { display: flex !important; page-break-after: always; height: 100vh; }
+      .foot { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <section class="slide on" data-title="Portada">
+    <div class="split">
+      <div>
+        <p class="kicker">Santa Cruz de la Sierra · Bolivia</p>
+        <h1>Rodrigo Ricaldez Martinez</h1>
+        <p class="lead">Desarrollador full-stack Web3.</p>
+        <p class="sub">Construyo productos de punta a punta: interfaz, backend, contratos e infraestructura. Stellar, Solana, TypeScript y Rust.</p>
+        <div class="tags">
+          <span class="tag">nadevrix.dpdns.org</span>
+          <span class="tag">github.com/nadevrix</span>
+          <span class="tag">linkedin.com/in/nadevrix</span>
+        </div>
+      </div>
+      <img class="portrait" src="rodrigo.jpg" alt="Rodrigo Ricaldez Martinez">
+    </div>
+    <div class="foot"><span>Nadevrix</span><span>01</span></div>
+  </section>
+
+  <section class="slide t-pollar" data-title="Pollar rol">
+    <p class="kicker">Pollar · pollar.xyz</p>
+    <h2>Uno de los desarrolladores de Pollar.</h2>
+    <p class="lead">Equipo principal. Full-stack Web3. Infraestructura de wallets y pagos para apps de LATAM, sobre Stellar y Solana.</p>
+    <p class="sub">Con este proyecto el equipo viajó a construir y pitchear en el ecosistema Stellar. El primer hito: Código Alebrije, en Ciudad de México.</p>
+    <div class="foot"><span>pollar.xyz · github.com/pollar-xyz/pollar</span><span>02</span></div>
+  </section>
+
+  <section class="slide t-pollar" data-title="Pollar producto">
+    <div class="split">
+      <div>
+        <p class="kicker">Qué es Pollar</p>
+        <h2>El usuario paga. No aprende cripto.</h2>
+        <p class="sub">SDK de onboarding y wallets embebidas. Login con Google, GitHub, email o wallet Stellar. Cuentas, trustlines y transacciones sin que la app exponga llaves ni redes.</p>
+        <div class="tags">
+          <span class="tag">Stellar</span>
+          <span class="tag">Solana</span>
+          <span class="tag">TypeScript SDK</span>
+          <span class="tag">Mainnet</span>
+        </div>
+      </div>
+      <img class="shot" src="pollar.png" alt="Sitio de Pollar">
+    </div>
+    <div class="foot"><span>Marca Pollar · azul y oso polar</span><span>03</span></div>
+  </section>
+
+  <section class="slide t-pollar" data-title="Alebrije">
+    <p class="kicker">Código Alebrije · Ciudad de México</p>
+    <h2>Beca a México. Stellar × BAF.</h2>
+    <p class="lead">Código Alebrije es la activación de builders de Stellar en CDMX. Track Scale: 38 becas internacionales para 13 equipos que ya tenían producto.</p>
+    <div class="grid three">
+      <div class="card"><b>3 días</b><span>Hackathon presencial. 190 builders. Residencia para construir en Stellar y Soroban.</span></div>
+      <div class="card"><b>Scale</b><span>Equipos con MVP. Mentorías, arquitectura y camino a funding (SCF).</span></div>
+      <div class="card"><b>Pollar</b><span>Con este proyecto el equipo obtuvo la beca y pitcheó frente a Stellar en CDMX.</span></div>
+    </div>
+    <div class="foot"><span>Fuente: Stellar LATAM y DoraHacks · Hack+ Alebrije 2026</span><span>04</span></div>
+  </section>
+
+  <section class="slide t-bridge" data-title="The Bridge">
+    <p class="kicker">The Bridge Accelerator · Dev3pack × Solana</p>
+    <h2>13 startups. El mundo. Pollar está en la lista.</h2>
+    <p class="lead">Después del Demo Day del 15 de julio de 2026, Dev3pack publicó a las 13 startups seleccionadas para la siguiente etapa, con Solana.</p>
+    <div class="grid two">
+      <div class="card"><b>LATAM</b><span>Compass y Solbreach (Argentina), Gecko (Brasil) y Pollar (Bolivia).</span></div>
+      <div class="card"><b>Qué sigue</b><span>Soporte a founders y preparación para el Investor Demo Day.</span></div>
+    </div>
+    <p class="sub">Fuente: publicación oficial de Dev3pack, 16 de julio de 2026.</p>
+    <div class="foot"><span>linkedin.com/company/dev3pack</span><span>05</span></div>
+  </section>
+
+  <section class="slide t-pulso" data-title="Pulso">
+    <p class="kicker">Stellar PULSO Hackathon 2026</p>
+    <h2>Ganamos Pulso. Beca a Brasil, al Stellar Summit.</h2>
+    <p class="lead">NearX, Stellar Development Foundation y BAF. Los equipos ganadores se llevan el viaje patrocinado a São Paulo: Stellar House SP y la inmersión de 8 días del Stellar Summit.</p>
+    <div class="grid three">
+      <div class="card"><b>Formato</b><span>10 días construyendo en Stellar y Soroban. Entrevistas reales. Deploy en testnet.</span></div>
+      <div class="card"><b>Premio</b><span>Viaje cubierto a São Paulo. 1.º y 2.º también Instawards.</span></div>
+      <div class="card"><b>Pollar</b><span>Con este proyecto: beca al Summit en Brasil.</span></div>
+    </div>
+    <div class="foot"><span>Fuente: DoraHacks · stellar-pulso-hackathon</span><span>06</span></div>
+  </section>
+
+  <section class="slide t-hive" data-title="Hivework rol">
+    <p class="kicker">Hivework</p>
+    <h2>Cofundador e ingeniero full-stack.</h2>
+    <p class="lead">Otro equipo, otra red: Solana. Mismo oficio: construir el protocolo y la app en el tiempo de un hackathon.</p>
+    <p class="sub">Equipo de tres en Bolivia. Rodrigo: Web3 y contratos. Demo pública en Solana Devnet.</p>
+    <div class="foot"><span>github.com/aleregex/hivework</span><span>07</span></div>
+  </section>
+
+  <section class="slide t-hive" data-title="Hivework producto">
+    <div class="split">
+      <div>
+        <p class="kicker">Qué es Hivework</p>
+        <h2>Pagas por la venta, no por la vista.</h2>
+        <p class="sub">Protocolo de atribución de marketing en Solana. La marca deposita USDC. Humanos y agentes de IA aportan. Cuando hay conversión, el contrato reparte on-chain.</p>
+        <div class="tags">
+          <span class="tag">Solana</span>
+          <span class="tag">Anchor</span>
+          <span class="tag">USDC</span>
+          <span class="tag">Next.js</span>
+        </div>
+      </div>
+      <img class="shot" src="hivework.png" alt="Demo de Hivework">
+    </div>
+    <div class="foot"><span>Marca Hivework · ámbar sobre negro</span><span>08</span></div>
+  </section>
+
+  <section class="slide t-hive" data-title="Dev3pack">
+    <p class="kicker">Dev3pack Global Hackathon · Solana</p>
+    <h2>2.º de Bolivia. Entre los 100 mejores del ranking.</h2>
+    <p class="lead">Hackathon global 8–10 de mayo de 2026. Hub presencial en Santa Cruz. Hivework se construyó en ese sprint y quedó segundo en Bolivia.</p>
+    <div class="grid two">
+      <div class="card"><b>Bolivia</b><span>Segundo lugar del país en el leaderboard oficial de Dev3pack.</span></div>
+      <div class="card"><b>Global</b><span>Entre los 100 mejores proyectos del hackathon.</span></div>
+    </div>
+    <div class="foot"><span>hack.dev3pack.xyz/leaderboard</span><span>09</span></div>
+  </section>
+
+  <section class="slide t-flash" data-title="Flash rol">
+    <p class="kicker">Stellar Flash</p>
+    <h2>Founder. Proyecto propio, de punta a punta.</h2>
+    <p class="lead">Hoy construyo Stellar Flash: un rollup de pagos sobre Stellar. Mismas llaves G…, confirmación en milisegundos, liquidación en L1.</p>
+    <p class="sub">Estoy en Stellar Elite, el programa de BAF y Stellar en Bolivia, para formar y elegir a quienes construyen en esta red.</p>
+    <div class="foot"><span>stellar-flash.onrender.com · github.com/nadevrix/stellar-flash</span><span>10</span></div>
+  </section>
+
+  <section class="slide t-flash" data-title="Flash producto">
+    <div class="split">
+      <div>
+        <p class="kicker">Qué es Stellar Flash</p>
+        <h2>Stellar, pero instantáneo.</h2>
+        <p class="sub">Depositas XLM o USDC y operas con FXLM. El secuenciador confirma en milisegundos y publica lotes en Stellar cuando la red está sana. Contrato Soroban con retiros Merkle y salida de emergencia.</p>
+        <div class="tags">
+          <span class="tag">Rust · Soroban</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Testnet público</span>
+        </div>
+      </div>
+      <img class="shot" src="stellar-flash.png" alt="Landing de Stellar Flash">
+    </div>
+    <div class="foot"><span>Marca Flash · negro y amarillo Stellar</span><span>11</span></div>
+  </section>
+
+  <section class="slide t-flash" data-title="Elite">
+    <p class="kicker">Stellar Elite · Bolivia</p>
+    <h2>Elegir a quién construye Stellar en Bolivia.</h2>
+    <p class="lead">Programa de BAF, Stellar Development Foundation y Stellar LATAM. Formación para construir en Stellar, acceder a funding y mostrar lo que cada builder puede hacer.</p>
+    <p class="sub">Ahí presento Stellar Flash. No como un premio cerrado: como el proyecto con el que compito en casa, en la red en la que ya vengo construyendo.</p>
+    <div class="foot"><span>BAF × Stellar LATAM · 2026</span><span>12</span></div>
+  </section>
+
+  <section class="slide t-hack" data-title="Hackathon 1">
+    <p class="kicker">Cómo es un hackathon</p>
+    <h2>Te encierran a construir. Dos o tres días.</h2>
+    <p class="lead">No es una clase. Es un plazo. Dev3pack en Santa Cruz: 8, 9 y 10 de mayo. Código Alebrije en CDMX: tres días, 190 personas, residencia para programar de corrido.</p>
+    <div class="grid three">
+      <div class="card"><b>El reloj</b><span>48 a 72 horas. Idea, código, demo y pitch antes de que se apague el local.</span></div>
+      <div class="card"><b>El equipo</b><span>Dos a cuatro personas. Uno diseña, otro pega APIs, otro defiende el contrato.</span></div>
+      <div class="card"><b>El entregable</b><span>Repo, video, deploy. Si no se puede abrir, no existe.</span></div>
+    </div>
+    <div class="foot"><span>Fuentes: Luma Dev3pack Santa Cruz · DoraHacks Alebrije 2026</span><span>13</span></div>
+  </section>
+
+  <section class="slide t-hack" data-title="Hackathon 2">
+    <p class="kicker">La experiencia</p>
+    <h2>Comida, mentores y casi no se duerme.</h2>
+    <div class="list">
+      <p><i>01</i>Hub presencial: mesas, alargadores, Wi‑Fi y comida. En Santa Cruz el propio evento anunciaba pizza, comunidad y mentores.</p>
+      <p><i>02</i>Alguien te revisa el pitch a las 2 de la mañana. En Alebrije había workshops de Soroban, integraciones y mentores de SDF.</p>
+      <p><i>03</i>El domingo hay demo day. Cinco minutos. Si la app no abre, el discurso no salva.</p>
+      <p><i>04</i>Lo que queda después no es el premio en el chat: es el producto, el equipo y la siguiente puerta (beca, aceleradora, summit).</p>
+    </div>
+    <div class="foot"><span>Así se sienten los que sí se ganan</span><span>14</span></div>
+  </section>
+
+  <section class="slide" data-title="Cierre">
+    <p class="kicker">Cierre</p>
+    <h2>Ese es el oficio.</h2>
+    <p class="lead">Pollar. Alebrije. The Bridge. Pulso. Hivework. Stellar Flash. De un fin de semana a un producto que sigue existiendo cuando se apaga el Discord.</p>
+    <div class="tags">
+      <span class="tag">nadevrix.dpdns.org</span>
+      <span class="tag">github.com/nadevrix</span>
+      <span class="tag">pollar.xyz</span>
+      <span class="tag">stellar-flash.onrender.com</span>
+    </div>
+    <div class="foot"><span>Gracias</span><span>15</span></div>
+  </section>
+
+</div>
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  let i = 0;
+  slides.forEach((slide, idx) => {
+    const foot = slide.querySelector(".foot");
+    if (!foot) return;
+    const bar = document.createElement("span");
+    bar.className = "progress";
+    bar.innerHTML = "<i></i>";
+    bar.querySelector("i").style.width = ((idx + 1) / slides.length * 100) + "%";
+    foot.insertBefore(bar, foot.lastElementChild);
+  });
+  const show = (n) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle("on", idx === i));
+    history.replaceState(null, "", "?s=" + (i + 1));
+  };
+  const start = Number(new URLSearchParams(location.search).get("s") || (location.hash.match(/s(\d+)/) || [])[1] || 1) - 1;
+  show(start);
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") document.documentElement.requestFullscreen?.();
+    else if (e.key === "p" || e.key === "P") print();
+  });
+  addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    show(e.clientX > innerWidth / 2 ? i + 1 : i - 1);
+  });
+</script>
+</body>
+</html>
