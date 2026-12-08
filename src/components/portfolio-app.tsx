@@ -39,7 +39,7 @@ const copy = {
     contactChannels: "Canales de contacto",
     results: "proyectos",
     available: "Disponible para construir",
-    heroEyebrow: "Rodrigo Ricaldez · Ingeniero de producto · Bolivia",
+    heroEyebrow: "Rodrigo Ricaldez · Developer Full Stack Web3 · Bolivia",
     title: "Construyo sistemas completos. Del primer píxel a la última prueba.",
     intro:
       "Soy Nadevrix: diseño y construyo productos, protocolos y experiencias digitales de punta a punta — interfaz, backend, datos, IA, contratos e infraestructura.",
@@ -140,7 +140,7 @@ const copy = {
     contactChannels: "Contact channels",
     results: "projects",
     available: "Available to build",
-    heroEyebrow: "Rodrigo Ricaldez · Product engineer · Bolivia",
+    heroEyebrow: "Rodrigo Ricaldez · Full Stack Web3 Developer · Bolivia",
     title: "I build complete systems. From first pixel to final test.",
     intro:
       "I’m Nadevrix: I design and build products, protocols, and digital experiences end to end — interface, backend, data, AI, contracts, and infrastructure.",
@@ -607,7 +607,7 @@ export function PortfolioApp({
         </Link>
 
         <div className="sidebar-identity">
-          <span>INDEPENDENT BUILDER</span>
+          <span>DEVELOPER FULL STACK WEB3</span>
           <strong>FULL-STACK · AI · WEB3</strong>
         </div>
 
@@ -717,7 +717,7 @@ export function PortfolioApp({
                 <div className="portrait-card-copy">
                   <span><i />{t.available}</span>
                   <strong>Rodrigo Ricaldez</strong>
-                  <small>NADEVRIX / FULL-STACK BUILDER</small>
+                  <small>NADEVRIX / DEVELOPER FULL STACK WEB3</small>
                 </div>
               </aside>
 

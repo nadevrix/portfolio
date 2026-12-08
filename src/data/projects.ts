@@ -418,8 +418,8 @@ export const projects: Project[] = [
       en: "A Solana protocol for conversion-based marketing attribution, where human and AI contributors share on-chain payouts.",
     },
     role: {
-      es: "Cofundador · Ingeniero full-stack",
-      en: "Cofounder · Full-stack engineer",
+      es: "Cofundador · Developer Full Stack Web3",
+      en: "Cofounder · Full Stack Web3 Developer",
     },
     stage: { es: "Devnet", en: "Devnet" },
     stack: ["Solana", "Anchor", "Next.js", "PostgreSQL"],
