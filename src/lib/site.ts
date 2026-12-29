@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/data/projects";
 
-export const SITE_URL = "https://nadevrix.dpdns.org";
+export const SITE_URL = "https://nadevrix.vercel.app";
 export const supportedLocales: Locale[] = ["es", "en"];
 
 export type PageKey =
   | "overview"
+  | "services"
+  | "credits"
   | "projects"
   | "arcade"
   | "registry"
@@ -17,29 +19,56 @@ const pageMetadata: Record<
 > = {
   overview: {
     es: {
-      title: "Rodrigo Ricaldez Martinez — Desarrollador Full-stack Web3",
+      title: "Rodrigo Ricaldez Martinez — Developer Full Stack Web3",
       description:
-        "Portafolio de Rodrigo Ricaldez Martinez: productos full-stack, contratos inteligentes, backend, datos e infraestructura Web3.",
+        "Rodrigo Ricaldez Martinez, Santa Cruz de la Sierra, Bolivia. Hago el producto completo, de la interfaz al contrato: servicios, productos con video y resultados comprobables.",
       path: "",
     },
     en: {
-      title: "Rodrigo Ricaldez Martinez — Full-stack Web3 Developer",
+      title: "Rodrigo Ricaldez Martinez — Full Stack Web3 Developer",
       description:
-        "Portfolio of Rodrigo Ricaldez Martinez: full-stack products, smart contracts, backend systems, data, and Web3 infrastructure.",
+        "Rodrigo Ricaldez Martinez, Santa Cruz de la Sierra, Bolivia. I build the whole product, from the interface to the contract: services, products with video, and results you can check.",
       path: "",
+    },
+  },
+  services: {
+    es: {
+      title: "Servicios — Rodrigo Ricaldez Martinez",
+      description:
+        "Productos web completos, contratos y apps Web3 en Solana y Stellar, apps con React Native, páginas de lanzamiento y videos de demostración.",
+      path: "/services",
+    },
+    en: {
+      title: "Services — Rodrigo Ricaldez Martinez",
+      description:
+        "Complete web products, Web3 contracts and apps on Solana and Stellar, React Native apps, launch pages, and demo videos.",
+      path: "/services",
+    },
+  },
+  credits: {
+    es: {
+      title: "Créditos de las fotos — Rodrigo Ricaldez Martinez",
+      description:
+        "Autor, licencia y origen de cada foto usada en este sitio.",
+      path: "/credits",
+    },
+    en: {
+      title: "Photo credits — Rodrigo Ricaldez Martinez",
+      description: "Author, license, and source of every photo on this site.",
+      path: "/credits",
     },
   },
   projects: {
     es: {
-      title: "Proyectos — Rodrigo Ricaldez Martinez",
+      title: "Productos — Rodrigo Ricaldez Martinez",
       description:
-        "Casos de estudio individuales y en equipo, con rol, arquitectura, estado y evidencia pública.",
+        "Productos terminados, cada uno con su video y su enlace para probarlo, y el archivo de proyectos propios y en equipo.",
       path: "/projects",
     },
     en: {
-      title: "Projects — Rodrigo Ricaldez Martinez",
+      title: "Products — Rodrigo Ricaldez Martinez",
       description:
-        "Independent and team case studies with role, architecture, current status, and public evidence.",
+        "Finished products, each with its video and a link to try it, plus the archive of independent and team projects.",
       path: "/projects",
     },
   },
@@ -101,10 +130,22 @@ export function localizedAlternates(path = "") {
 
 export function buildLocalizedMetadata(
   locale: Locale,
-  data: { title: string; description: string; path?: string },
+  data: {
+    title: string;
+    description: string;
+    path?: string;
+    image?: { url: string; alt: string };
+  },
 ): Metadata {
   const path = data.path ?? "";
   const canonical = localizedPath(locale, path);
+  const image = data.image ?? {
+    url: `/og/portada-${locale}.jpg`,
+    alt:
+      locale === "es"
+        ? "Rodrigo Ricaldez Martinez — Developer Full Stack Web3"
+        : "Rodrigo Ricaldez Martinez — Full Stack Web3 Developer",
+  };
 
   return {
     title: { absolute: data.title },
@@ -121,20 +162,13 @@ export function buildLocalizedMetadata(
       siteName: "Nadevrix — Rodrigo Ricaldez Martinez",
       locale: locale === "es" ? "es_BO" : "en_US",
       alternateLocale: locale === "es" ? ["en_US"] : ["es_BO"],
-      images: [
-        {
-          url: "/opengraph-image",
-          width: 1200,
-          height: 630,
-          alt: "Rodrigo Ricaldez Martinez — Full-stack Web3",
-        },
-      ],
+      images: [{ ...image, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title: data.title,
       description: data.description,
-      images: ["/opengraph-image"],
+      images: [image.url],
     },
   };
 }

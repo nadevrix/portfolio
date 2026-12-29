@@ -2,8 +2,9 @@
 
 import "server-only";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { beginAdminOAuth, endAdminSession } from "@/auth/admin";
+import { ADMIN_URL, beginAdminOAuth, endAdminSession } from "@/auth/admin";
 import {
   deleteAdminInquiry,
   isInquiryStatus,
@@ -21,7 +22,14 @@ function normalizeLocale(value: string) {
 
 export async function startGithubLogin(localeValue: string) {
   const locale = normalizeLocale(localeValue);
+  const host = (await headers()).get("host");
   let authorizeUrl: URL;
+
+  // GitHub vuelve siempre a ADMIN_URL y la cookie de estado no pasa de una
+  // dirección a otra: el ingreso tiene que empezar en la misma donde termina.
+  if (host !== new URL(ADMIN_URL).host) {
+    redirect(`${ADMIN_URL}/${locale}/admin`);
+  }
 
   try {
     authorizeUrl = await beginAdminOAuth(locale);

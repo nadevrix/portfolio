@@ -4,11 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Nadevrix — Rodrigo Ricaldez Martinez",
     short_name: "Nadevrix",
-    description: "Full-stack Web3 portfolio and public project case studies.",
+    description: "Rodrigo Ricaldez Martinez, Full Stack Web3 Developer: services, products and verifiable results.",
     start_url: "/es",
     display: "standalone",
-    background_color: "#0b0d10",
-    theme_color: "#ff3b30",
+    background_color: "#0b0b0d",
+    theme_color: "#0b0b0d",
     icons: [
       {
         src: "/nadevrix-logo.png",

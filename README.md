@@ -1,7 +1,24 @@
 # Nadevrix portfolio
 
-The new portfolio of Rodrigo Ricaldez Martinez. It is intentionally structured
-around independent work, precise team contributions, and verifiable evidence.
+The portfolio of Rodrigo Ricaldez Martinez: services, finished products with
+their video, and results anyone can check. In Spanish and English.
+
+The site is one descent through Bolivia, from the summit of Huayna Potosí
+(6,088 m) to Santa Cruz de la Sierra (416 m). Each section is a real photo of
+that place, and the poster type gets wider as you go down.
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| Services, products and results | `src/data/showcase.ts` (code only, no seed needed) |
+| Project archive | `src/data/projects.ts`, served from the database after `npm run db:seed` |
+| Photos and their credits | `src/data/photos.ts`, files in `public/fotos/` |
+| One page per result, with its own canonical URL | `/es/proof/scf-45`, `/es/proof/the-bridge`, `/es/proof/dev3pack` (and `/en`) |
+| Styles | `src/styles/`, private area in `src/app/[locale]/admin/admin.css` |
+
+After changing a credit, run `node scripts/credits.ts` to rewrite
+`public/creditos/CREDITOS.txt`.
 
 ## Current stack
 
@@ -87,6 +104,12 @@ Create the GitHub OAuth App with:
 - Authorization callback URL:
   `https://nadevrix.dpdns.org/api/auth/github/callback`
 
+The public site lives at `https://nadevrix.vercel.app` (`SITE_URL`), but the
+panel still signs in through `https://nadevrix.dpdns.org`, the address registered
+in the OAuth App. Signing in from the public address first sends you to that one,
+because the session cookies belong to a single host. To move the panel, change
+the callback in the OAuth App and set `ADMIN_URL` to the same origin, together.
+
 Then configure these server-only Vercel Production variables:
 
 - `GITHUB_OAUTH_CLIENT_ID`
@@ -114,13 +137,10 @@ versions were affected by ChainDrop are held to reviewed versions. See
 
 ## Content policy
 
-Awards and rankings require a source from the organizer or competition platform.
-Team roles may use project-owned documentation. Rodrigo's personal social profiles
-are not treated as evidence until they are updated.
-
-InnovaHack and NASA Space Apps are intentionally excluded from this portfolio.
-Orquevrix and VAIM-1 must not be modified while their GrantFox evaluation is in
-progress.
+Results require a source from the organizer or competition platform, and are
+written as participation. Products are shown as something you can try, never as an
+award. Photos must be real, freely licensed and credited; none is AI-generated.
+Team roles may use project-owned documentation.
 
 ## Deployment
 

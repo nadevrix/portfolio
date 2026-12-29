@@ -74,10 +74,6 @@ export const projects: Project[] = [
     stack: ["Rust", "Soroban", "TypeScript", "Stellar"],
     links: [
       {
-        label: { es: "Demo", en: "Live demo" },
-        href: "https://stellar-flash.onrender.com",
-      },
-      {
         label: { es: "Repositorio", en: "Repository" },
         href: "https://github.com/nadevrix/stellar-flash",
       },
@@ -128,8 +124,8 @@ export const projects: Project[] = [
         },
       ],
       statusNote: {
-        es: "La demo pública opera en Stellar testnet. No se presenta como producto mainnet; pruebas de fraude y ZK quedan para fases posteriores.",
-        en: "The public demo runs on Stellar testnet. It is not presented as a mainnet product; fraud proofs and ZK remain later phases.",
+        es: "El contrato está en la red de prueba de Stellar. La demo web está apagada por ahora; el código se puede leer y correr. No es un producto mainnet: pruebas de fraude y ZK quedan para después.",
+        en: "The contract is on the Stellar testnet. The web demo is switched off for now; you can read and run the code. It is not a mainnet product: fraud proofs and ZK come later.",
       },
     },
   },
@@ -341,10 +337,10 @@ export const projects: Project[] = [
       en: "Payment and wallet orchestration infrastructure for LATAM applications across Stellar and Solana.",
     },
     role: {
-      es: "Equipo principal · Full-stack Web3",
-      en: "Core team · Full-stack Web3",
+      es: "Participé en el equipo · 2026",
+      en: "Took part in the team · 2026",
     },
-    stage: { es: "Producción", en: "Production" },
+    stage: { es: "2026", en: "2026" },
     stack: ["Stellar", "Solana", "TypeScript", "SDK"],
     links: [
       {
@@ -352,13 +348,21 @@ export const projects: Project[] = [
         href: "https://www.pollar.xyz/",
       },
       {
-        label: { es: "Repositorio", en: "Repository" },
-        href: "https://github.com/pollar-xyz/pollar",
+        label: { es: "Equipo en SCF #45", en: "Team in SCF #45" },
+        href: "https://communityfund.stellar.org/submissions/recckTHeXmCZhugyM",
+      },
+      {
+        label: { es: "Resultado SCF #45", en: "SCF #45 result" },
+        href: "https://medium.com/stellar-community/scf-45-round-recap-1ecf281821ab",
+      },
+      {
+        label: { es: "Resultado The Bridge", en: "The Bridge result" },
+        href: "https://x.com/dev3pack/status/2077755247263670676",
       },
     ],
     proof: {
-      es: "Top 13 mundial · The Bridge Accelerator",
-      en: "Top 13 worldwide · The Bridge Accelerator",
+      es: "SCF #45: 1 de 8 premiados · The Bridge: 1 de 13",
+      en: "SCF #45: 1 of 8 awarded · The Bridge: 1 of 13",
     },
     network: "Stellar · Solana",
     preview: {
@@ -375,16 +379,12 @@ export const projects: Project[] = [
       },
       contributions: [
         {
-          es: "Participación en el equipo principal como desarrollador Full-stack Web3.",
-          en: "Contribution to the core team as a Full-stack Web3 developer.",
+          es: "Participé en el Stellar Community Fund #45 con Pollar: 1 de 8 proyectos premiados entre los 44 del Open Track.",
+          en: "Took part in Stellar Community Fund #45 with Pollar: 1 of 8 projects awarded among the 44 in the Open Track.",
         },
         {
-          es: "Trabajo sobre superficies de producto e integración de infraestructura multichain.",
-          en: "Work across product surfaces and multichain infrastructure integration.",
-        },
-        {
-          es: "Entrega dentro de un producto que opera públicamente en producción.",
-          en: "Delivery within a product that operates publicly in production.",
+          es: "Participé en The Bridge Accelerator (Dev3pack × Solana) con Pollar: 1 de 13 startups seleccionadas.",
+          en: "Took part in The Bridge Accelerator (Dev3pack × Solana) with Pollar: 1 of 13 startups selected.",
         },
       ],
       architecture: [
@@ -402,8 +402,8 @@ export const projects: Project[] = [
         },
       ],
       statusNote: {
-        es: "Proyecto de equipo en producción; el caso distingue explícitamente mi rol de la autoría total del producto.",
-        en: "Team project in production; this case explicitly separates my role from authorship of the full product.",
+        es: "Proyecto de equipo. Participé durante 2026; el producto y sus resultados son del equipo.",
+        en: "Team project. I took part during 2026; the product and its results belong to the team.",
       },
     },
   },
@@ -418,8 +418,8 @@ export const projects: Project[] = [
       en: "A Solana protocol for conversion-based marketing attribution, where human and AI contributors share on-chain payouts.",
     },
     role: {
-      es: "Developer Full Stack Web3",
-      en: "Full Stack Web3 Developer",
+      es: "Participé como Developer Full Stack Web3",
+      en: "Took part as a Full Stack Web3 Developer",
     },
     stage: { es: "Devnet", en: "Devnet" },
     stack: ["Solana", "Anchor", "Next.js", "PostgreSQL"],
@@ -429,13 +429,17 @@ export const projects: Project[] = [
         href: "https://hivework-two.vercel.app/",
       },
       {
-        label: { es: "Repositorio", en: "Repository" },
-        href: "https://github.com/aleregex/hivework",
+        label: { es: "Equipo en Colosseum", en: "Team on Colosseum" },
+        href: "https://colosseum.com/arena/projects/hivework",
+      },
+      {
+        label: { es: "Resultado (página 4)", en: "Result (page 4)" },
+        href: "https://hack.dev3pack.xyz/leaderboard",
       },
     ],
     proof: {
-      es: "2.º lugar en Bolivia · Dev3Pack",
-      en: "2nd place in Bolivia · Dev3Pack",
+      es: "Puesto 38 de 380+ · 2.º de Bolivia · Dev3pack",
+      en: "#38 of 380+ · 2nd in Bolivia · Dev3pack",
     },
     network: "Solana",
     preview: {
@@ -447,21 +451,17 @@ export const projects: Project[] = [
     },
     caseStudy: {
       context: {
-        es: "Hivework coordina atribución de marketing y pagos por conversión para contribuciones realizadas por personas y agentes de IA.",
-        en: "Hivework coordinates marketing attribution and conversion payouts for contributions made by people and AI agents.",
+        es: "Hivework coordinaba atribución de marketing y pagos por conversión para contribuciones realizadas por personas y agentes de IA.",
+        en: "Hivework coordinated marketing attribution and conversion payouts for contributions made by people and AI agents.",
       },
       contributions: [
         {
-          es: "Desarrollo full-stack del protocolo.",
-          en: "Full-stack protocol development.",
+          es: "Participé en el Dev3pack Global Hackathon con Hivework: puesto 38 entre más de 380 proyectos de 89 países, y 2.º de Bolivia.",
+          en: "Took part in the Dev3pack Global Hackathon with Hivework: #38 of 380+ projects from 89 countries, and 2nd in Bolivia.",
         },
         {
-          es: "Integración de la experiencia web con lógica on-chain en Solana.",
-          en: "Integration of the web experience with on-chain logic on Solana.",
-        },
-        {
-          es: "Persistencia e integración del producto con PostgreSQL.",
-          en: "Product persistence and integration with PostgreSQL.",
+          es: "Proyecto de equipo; participé como developer Full Stack Web3.",
+          en: "Team project; I took part as a Full Stack Web3 developer.",
         },
       ],
       architecture: [
@@ -479,8 +479,8 @@ export const projects: Project[] = [
         },
       ],
       statusNote: {
-        es: "La demo pública opera sobre Solana Devnet y no se presenta como producto mainnet.",
-        en: "The public demo runs on Solana Devnet and is not presented as a mainnet product.",
+        es: "La demo pública se construyó sobre Solana Devnet y no se presentó como producto mainnet.",
+        en: "The public demo was built on Solana Devnet and was not presented as a mainnet product.",
       },
     },
   },

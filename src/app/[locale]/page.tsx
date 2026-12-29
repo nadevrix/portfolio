@@ -1,21 +1,16 @@
-import { PortfolioApp } from "@/components/portfolio-app";
-import type { Locale } from "@/data/projects";
-import { getPortfolioContent } from "@/db/content";
+import { Home } from "@/components/site/home";
+import { isContactConfigured } from "@/db/inquiries";
+import { readLocale } from "@/lib/locale";
 
-type LocalePageProps = {
+export default async function LocalePage({
+  params,
+}: {
   params: Promise<{ locale: string }>;
-};
-
-export default async function LocalePage({ params }: LocalePageProps) {
-  const { locale } = await params;
-  const content = await getPortfolioContent();
-
+}) {
   return (
-    <PortfolioApp
-      locale={locale as Locale}
-      view="overview"
-      projectList={content.projects}
-      contentSource={content.source}
+    <Home
+      locale={await readLocale(params)}
+      contactEnabled={isContactConfigured()}
     />
   );
 }

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projects, type Locale } from "@/data/projects";
+import { products, results } from "@/data/showcase";
 import {
   localizedAlternates,
   localizedPath,
@@ -7,14 +8,22 @@ import {
   supportedLocales,
 } from "@/lib/site";
 
-const staticPaths = ["", "/projects", "/arcade", "/registry", "/contact"];
+const staticPaths = [
+  "",
+  "/services",
+  "/projects",
+  "/contact",
+  "/arcade",
+  "/registry",
+  "/credits",
+];
 
 function entry(locale: Locale, path: string): MetadataRoute.Sitemap[number] {
   return {
     url: `${SITE_URL}${localizedPath(locale, path)}`,
     lastModified: new Date(),
     changeFrequency: path === "" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : path === "/projects" ? 0.9 : 0.7,
+    priority: path === "" ? 1 : path === "/projects" || path === "/services" ? 0.9 : 0.7,
     alternates: {
       languages: Object.fromEntries(
         Object.entries(localizedAlternates(path)).map(([language, href]) => [
@@ -31,8 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     staticPaths.map((path) => entry(locale, path)),
   );
   const projectEntries = supportedLocales.flatMap((locale) =>
-    projects.map((project) => entry(locale, `/projects/${project.id}`)),
+    [...products, ...projects].map(({ id }) => entry(locale, `/projects/${id}`)),
+  );
+  const proofEntries = supportedLocales.flatMap((locale) =>
+    results.map(({ id }) => entry(locale, `/proof/${id}`)),
   );
 
-  return [...baseEntries, ...projectEntries];
+  return [...baseEntries, ...projectEntries, ...proofEntries];
 }

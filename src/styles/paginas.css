@@ -1,0 +1,574 @@
+/* Páginas interiores: la foto del tramo arriba y el texto sobre fondo liso. */
+
+.franja {
+  position: relative;
+  display: grid;
+  min-height: clamp(20rem, 46vw, 34rem);
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.franja > img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.franja::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(var(--noche), transparent 24%),
+    linear-gradient(transparent 30%, rgb(11 11 13 / 0.88) 74%, var(--noche));
+  content: "";
+}
+
+.franja h1 {
+  font-size: clamp(2.6rem, 9vw, 8rem);
+}
+
+.franja p {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.4;
+}
+
+.franja .contenido {
+  padding-bottom: 1rem;
+}
+
+.franja-salar {
+  --ancho: 78%;
+}
+
+.franja-huellas {
+  --ancho: 96%;
+}
+
+.franja-pasarela {
+  --ancho: 118%;
+}
+
+.franja-llano {
+  --ancho: 150%;
+}
+
+.franja-pasarela h1 {
+  font-size: clamp(2.2rem, 8.4vw, 7.5rem);
+}
+
+.franja-llano h1 {
+  font-size: clamp(2rem, 7.4vw, 6.6rem);
+}
+
+.franja-huellas > img {
+  object-position: 80% 30%;
+}
+
+/* ------------------------------------------------------------- servicios */
+.servicios {
+  background: var(--sal);
+  color: var(--noche);
+}
+
+.servicios :focus-visible {
+  outline-color: var(--noche);
+}
+
+.servicio {
+  --ancho: 78%;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1.75rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-bottom: 2px solid var(--noche);
+}
+
+.servicio:last-of-type {
+  border-bottom: 0;
+}
+
+.sitio .servicio h2 {
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
+}
+
+.servicio-linea {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+  line-height: 1.4;
+}
+
+.servicio ul:not(.servicio-mas) {
+  margin: 1.25rem 0 0;
+  padding: 0 0 0 1.1rem;
+  list-style: square;
+}
+
+.servicio li {
+  padding-block: 0.2rem;
+}
+
+.servicio-con {
+  margin: 1.25rem 0 0;
+  color: var(--tinta-suave);
+}
+
+.servicio-prueba .pantalla {
+  box-shadow: none;
+}
+
+.servicio-prueba p {
+  margin: 1rem 0 0.25rem;
+}
+
+.servicio-mas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.servicios .enlace {
+  text-decoration-thickness: 3px;
+}
+
+.servicios .enlace:hover {
+  color: inherit;
+  text-decoration-color: var(--noche);
+}
+
+.cierre {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.cierre p {
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+/* ------------------------------------------------- productos y proyectos */
+.pases-pagina {
+  --ancho: 118%;
+
+  padding-top: clamp(3rem, 7vw, 6rem);
+}
+
+.archivo {
+  --ancho: 118%;
+
+  padding-bottom: 4rem;
+}
+
+.sitio .archivo h2 {
+  font-size: clamp(1.7rem, 4.4vw, 3.6rem);
+}
+
+.archivo > p {
+  max-width: 38rem;
+  margin: 1rem 0 0;
+  color: var(--nieve-suave);
+}
+
+.archivo ul {
+  margin: 1.75rem 0 3.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.archivo li {
+  border-top: 1px solid var(--linea);
+}
+
+.archivo li:last-child {
+  border-bottom: 1px solid var(--linea);
+}
+
+.archivo li a {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 11rem);
+  gap: 0.25rem 2rem;
+  align-items: baseline;
+  padding-block: 1.1rem;
+  text-decoration: none;
+}
+
+.archivo li strong {
+  font-size: 1.25rem;
+}
+
+.archivo li a:hover strong {
+  color: var(--amanecer);
+}
+
+.archivo li span:last-child {
+  color: var(--nieve-suave);
+}
+
+.ficha {
+  padding-block: clamp(2rem, 5vw, 4rem) 3rem;
+}
+
+.ficha > .pase-nombre,
+.ficha > h1 {
+  --ancho: 118%;
+}
+
+.ficha h1.ficha-titulo {
+  font-size: clamp(2.2rem, 7vw, 6rem);
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  padding-block: 0.4rem;
+  color: var(--nieve-suave);
+}
+
+.ficha-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.ficha-cuerpo .entrada {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.sitio .ficha-cuerpo h2 {
+  margin: 2rem 0 0.6rem;
+  font-family: var(--texto);
+  font-size: 1.25rem;
+  font-stretch: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.sitio .ficha-cuerpo > div > h2:first-child {
+  margin-top: 0;
+}
+
+.ficha-cuerpo :is(p, ul, ol) {
+  margin: 0 0 1rem;
+}
+
+.ficha-cuerpo :is(ul, ol):not(.pruebas) {
+  padding-left: 1.2rem;
+  list-style: square;
+}
+
+.ficha-cuerpo ol:not(.pruebas) {
+  list-style: decimal;
+}
+
+.ficha-cuerpo li {
+  padding-block: 0.2rem;
+}
+
+.ficha-cuerpo dl {
+  margin: 0;
+}
+
+.ficha-cuerpo dt {
+  color: var(--nieve-suave);
+}
+
+.ficha-cuerpo dd {
+  margin: 0 0 1rem;
+}
+
+.ficha-foto {
+  width: 100%;
+  height: auto;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 0.5rem;
+}
+
+.nota {
+  color: var(--nieve-suave);
+}
+
+/* --------------------------------------------------------------- pruebas */
+.prueba {
+  padding-block: 1.5rem 4rem;
+}
+
+.prueba .huella-cifra {
+  --ancho: 96%;
+
+  font-size: clamp(3.4rem, 13vw, 13rem);
+  line-height: 0.76;
+}
+
+.prueba-cabeza {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem);
+  isolation: isolate;
+}
+
+.prueba-cabeza > img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 40%;
+}
+
+.prueba-cabeza::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(var(--noche), transparent 30%, transparent 60%, var(--noche)),
+    linear-gradient(90deg, rgb(11 11 13 / 0.9) 38%, transparent 84%);
+  content: "";
+}
+
+.sitio .prueba-cabeza h1 {
+  max-width: 24em;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  font-family: var(--texto);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-stretch: normal;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+  text-transform: none;
+}
+
+.prueba-cabeza .nota {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+}
+
+.pruebas-grandes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.pruebas-grandes a {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.25rem;
+  border-radius: 0.375rem;
+  background: var(--amanecer);
+  color: var(--noche);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pruebas-grandes a:hover {
+  background: var(--amanecer-fuerte);
+  color: var(--noche);
+}
+
+.pruebas-grandes p {
+  margin: 0.75rem 0 0;
+  color: var(--nieve-suave);
+}
+
+.captura {
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+}
+
+.captura > div {
+  position: relative;
+  max-width: 46rem;
+}
+
+.captura img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.captura .marca {
+  position: absolute;
+  right: -0.4rem;
+  left: -0.4rem;
+  border: 3px solid var(--amanecer);
+  border-radius: 0.375rem;
+}
+
+.captura figcaption {
+  margin-top: 0.9rem;
+}
+
+.otras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linea);
+}
+
+/* ------------------------------------------------ contacto, juegos, etc. */
+.contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: start;
+  padding-block: clamp(2rem, 4vw, 3rem) 3rem;
+}
+
+.contacto .carta {
+  margin-top: -4rem;
+}
+
+.lisa {
+  padding-block: clamp(2.5rem, 6vw, 5rem) 3rem;
+}
+
+.lisa > h1 {
+  --ancho: 118%;
+
+  font-size: clamp(2.2rem, 7vw, 6rem);
+}
+
+.lisa > .entrada {
+  max-width: 42rem;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.45;
+}
+
+.juegos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  margin: clamp(2rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.juegos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  object-position: top;
+}
+
+.juegos h2 {
+  --ancho: 100%;
+
+  margin-top: 1rem;
+  font-size: 1.9rem;
+}
+
+.juegos p {
+  margin: 0.6rem 0 0;
+}
+
+.juegos .nota {
+  margin-bottom: 0.4rem;
+}
+
+.capas {
+  margin: clamp(2rem, 5vw, 4rem) 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.capas li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+  gap: 0.25rem 2rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--linea);
+}
+
+.capas strong {
+  font-size: 1.1875rem;
+}
+
+.creditos {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creditos li {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+.creditos li > img {
+  width: 11rem;
+  height: 7rem;
+  border-radius: 0.375rem;
+  object-fit: cover;
+}
+
+.creditos p {
+  margin: 0;
+}
+
+.creditos a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 899px) {
+  .servicio,
+  .ficha-cuerpo,
+  .contacto {
+    grid-template-columns: 1fr;
+  }
+
+  .archivo li a,
+  .capas li {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha .pantalla {
+    margin-inline: calc(var(--lado) * -1);
+  }
+
+  .servicio-prueba .pantalla {
+    margin-inline: 0;
+    border-radius: 0.375rem;
+  }
+
+  .contacto .carta {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .creditos li {
+    grid-template-columns: 1fr;
+  }
+}

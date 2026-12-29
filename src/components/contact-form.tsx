@@ -9,12 +9,8 @@ import type { Locale } from "@/data/projects";
 
 const copy = {
   es: {
-    eyebrow: "Brief de proyecto",
-    title: "Cuéntame lo esencial.",
-    intro:
-      "Los datos se usan únicamente para revisar tu solicitud y responderte.",
-    configured: "Recepción activa",
-    unavailable: "Configura Neon para habilitar",
+    title: "Formulario de contacto",
+    intro: "Uso estos datos solo para leer tu mensaje y responderte.",
     name: "Nombre",
     namePlaceholder: "Tu nombre",
     email: "Correo",
@@ -22,29 +18,26 @@ const copy = {
     organization: "Organización",
     optional: "Opcional",
     organizationPlaceholder: "Empresa, comunidad o equipo",
-    type: "Tipo de conversación",
+    type: "De qué se trata",
     types: {
       product: "Producto o desarrollo",
       collaboration: "Colaboración",
       web3: "Blockchain / Web3",
       other: "Otro",
     },
-    message: "Contexto",
+    message: "Tu mensaje",
     messagePlaceholder:
-      "Qué quieres construir, en qué etapa está y qué resultado necesitas.",
+      "Qué quieres construir, en qué etapa está y qué necesitas.",
     consent:
       "Autorizo el uso de estos datos para recibir una respuesta. Se eliminarán después de 90 días.",
-    submit: "Enviar solicitud",
+    submit: "Enviar mensaje",
     submitting: "Enviando…",
     directFallback:
-      "La recepción privada aún no está configurada. Usa los canales directos de esta página.",
+      "El formulario no está disponible en este momento. Escríbeme por uno de los enlaces de abajo.",
   },
   en: {
-    eyebrow: "Project brief",
-    title: "Share the essentials.",
-    intro: "Your data is used only to review your request and reply.",
-    configured: "Intake active",
-    unavailable: "Configure Neon to enable",
+    title: "Contact form",
+    intro: "I use this data only to read your message and reply.",
     name: "Name",
     namePlaceholder: "Your name",
     email: "Email",
@@ -52,22 +45,22 @@ const copy = {
     organization: "Organization",
     optional: "Optional",
     organizationPlaceholder: "Company, community, or team",
-    type: "Conversation type",
+    type: "What it is about",
     types: {
       product: "Product or development",
       collaboration: "Collaboration",
       web3: "Blockchain / Web3",
       other: "Other",
     },
-    message: "Context",
+    message: "Your message",
     messagePlaceholder:
-      "What you want to build, its current stage, and the outcome you need.",
+      "What you want to build, what stage it is at and what you need.",
     consent:
       "I allow this data to be used so I can receive a reply. It will be deleted after 90 days.",
-    submit: "Send request",
+    submit: "Send message",
     submitting: "Sending…",
     directFallback:
-      "Private intake is not configured yet. Use the direct channels on this page.",
+      "The form is not available right now. Write to me through one of the links below.",
   },
 } as const;
 
@@ -93,17 +86,12 @@ export function ContactForm({
   }, [state.status]);
 
   return (
-    <section className="contact-form-panel" aria-labelledby="contact-form-title">
-      <header>
-        <div>
-          <span>{t.eyebrow}</span>
-          <h3 id="contact-form-title">{t.title}</h3>
-        </div>
-        <span className={`contact-intake-status ${enabled ? "ready" : "planned"}`}>
-          <i /> {enabled ? t.configured : t.unavailable}
-        </span>
-      </header>
-      <p className="contact-form-intro">{t.intro}</p>
+    <section className="contact-form-panel" aria-label={t.title}>
+      {enabled ? (
+        <p className="contact-form-intro">{t.intro}</p>
+      ) : (
+        <p className="contact-form-intro contact-fallback">{t.directFallback}</p>
+      )}
 
       <form ref={formRef} action={formAction} className="contact-form">
         <div className="contact-honeypot" aria-hidden="true">
@@ -242,7 +230,6 @@ export function ContactForm({
           </small>
         ) : null}
 
-        {!enabled ? <p className="contact-fallback">{t.directFallback}</p> : null}
         {state.message ? (
           <p
             className={`contact-response ${state.status}`}
@@ -253,8 +240,12 @@ export function ContactForm({
           </p>
         ) : null}
 
-        <button className="contact-submit" type="submit" disabled={!enabled || pending}>
-          {pending ? t.submitting : t.submit} <span aria-hidden="true">→</span>
+        <button
+          className="boton contact-submit"
+          type="submit"
+          disabled={!enabled || pending}
+        >
+          {pending ? t.submitting : t.submit}
         </button>
       </form>
     </section>

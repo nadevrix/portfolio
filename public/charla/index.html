@@ -44,7 +44,7 @@
       width: 100%; height: min(56vh, 500px); border: 1px solid var(--line); background: #0a0a0a;
     }
     .shot { object-fit: contain; }
-    .portrait { object-fit: cover; object-position: 50% 18%; }
+    .portrait { width: 220px; height: 220px; object-fit: cover; justify-self: center; }
     .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
     .tag { border: 1px solid var(--line); color: var(--ink); padding: .4rem .75rem; font-size: clamp(13px, 1.25vw, 16px); }
     .foot {
@@ -67,7 +67,7 @@
 
     @media (max-width: 900px) {
       .split, .grid.three, .grid.two { grid-template-columns: 1fr; }
-      .shot, .portrait { height: 32vh; }
+      .shot { height: 32vh; }
     }
     @media print {
       html, body, .deck { height: auto; overflow: visible; }
@@ -84,25 +84,25 @@
       <div>
         <p class="kicker">Santa Cruz de la Sierra · Bolivia</p>
         <h1>Rodrigo Ricaldez Martinez</h1>
-        <p class="lead">Desarrollador full-stack Web3.</p>
+        <p class="lead">Developer Full Stack Web3.</p>
         <p class="sub">Construyo productos de punta a punta: interfaz, backend, contratos e infraestructura. Stellar, Solana, TypeScript y Rust.</p>
         <div class="tags">
-          <span class="tag">nadevrix.dpdns.org</span>
+          <span class="tag">nadevrix.vercel.app</span>
           <span class="tag">github.com/nadevrix</span>
           <span class="tag">linkedin.com/in/nadevrix</span>
         </div>
       </div>
-      <img class="portrait" src="rodrigo.jpg" alt="Rodrigo Ricaldez Martinez">
+      <img class="portrait" src="/charla/rodrigo.jpg" alt="Rodrigo Ricaldez Martinez">
     </div>
     <div class="foot"><span>Nadevrix</span><span>01</span></div>
   </section>
 
   <section class="slide t-pollar" data-title="Pollar rol">
     <p class="kicker">Pollar · pollar.xyz</p>
-    <h2>Uno de los desarrolladores de Pollar.</h2>
-    <p class="lead">Equipo principal. Full-stack Web3. Infraestructura de wallets y pagos para apps de LATAM, sobre Stellar y Solana.</p>
-    <p class="sub">Con este proyecto el equipo viajó a construir y pitchear en el ecosistema Stellar. El primer hito: Código Alebrije, en Ciudad de México.</p>
-    <div class="foot"><span>pollar.xyz · github.com/pollar-xyz/pollar</span><span>02</span></div>
+    <h2>Participé en el Stellar Community Fund #45 con Pollar.</h2>
+    <p class="lead">1 de 8 proyectos premiados entre los 44 del Open Track.</p>
+    <p class="sub">Pollar es infraestructura de wallets y pagos para apps de LATAM, sobre Stellar y Solana. El resultado es del equipo.</p>
+    <div class="foot"><span>communityfund.stellar.org/submissions/recckTHeXmCZhugyM</span><span>02</span></div>
   </section>
 
   <section class="slide t-pollar" data-title="Pollar producto">
@@ -118,61 +118,37 @@
           <span class="tag">Mainnet</span>
         </div>
       </div>
-      <img class="shot" src="pollar.png" alt="Sitio de Pollar">
+      <img class="shot" src="/charla/pollar.png" alt="Sitio de Pollar">
     </div>
     <div class="foot"><span>Marca Pollar · azul y oso polar</span><span>03</span></div>
   </section>
 
-  <section class="slide t-pollar" data-title="Alebrije">
-    <p class="kicker">Código Alebrije · Ciudad de México</p>
-    <h2>Beca a México. Stellar × BAF.</h2>
-    <p class="lead">Código Alebrije es la activación de builders de Stellar en CDMX. Track Scale: 38 becas internacionales para 13 equipos que ya tenían producto.</p>
-    <div class="grid three">
-      <div class="card"><b>3 días</b><span>Hackathon presencial. 190 builders. Residencia para construir en Stellar y Soroban.</span></div>
-      <div class="card"><b>Scale</b><span>Equipos con MVP. Mentorías, arquitectura y camino a funding (SCF).</span></div>
-      <div class="card"><b>Pollar</b><span>Con este proyecto el equipo obtuvo la beca y pitcheó frente a Stellar en CDMX.</span></div>
-    </div>
-    <div class="foot"><span>Fuente: Stellar LATAM y DoraHacks · Hack+ Alebrije 2026</span><span>04</span></div>
-  </section>
-
   <section class="slide t-bridge" data-title="The Bridge">
     <p class="kicker">The Bridge Accelerator · Dev3pack × Solana</p>
-    <h2>13 startups. El mundo. Pollar está en la lista.</h2>
+    <h2>Participé en The Bridge con Pollar: 1 de 13 startups seleccionadas.</h2>
     <p class="lead">Después del Demo Day del 15 de julio de 2026, Dev3pack publicó a las 13 startups seleccionadas para la siguiente etapa, con Solana.</p>
     <div class="grid two">
       <div class="card"><b>LATAM</b><span>Compass y Solbreach (Argentina), Gecko (Brasil) y Pollar (Bolivia).</span></div>
-      <div class="card"><b>Qué sigue</b><span>Soporte a founders y preparación para el Investor Demo Day.</span></div>
+      <div class="card"><b>La siguiente etapa</b><span>Soporte a founders y preparación para el Investor Demo Day.</span></div>
     </div>
     <p class="sub">Fuente: publicación oficial de Dev3pack, 16 de julio de 2026.</p>
-    <div class="foot"><span>linkedin.com/company/dev3pack</span><span>05</span></div>
-  </section>
-
-  <section class="slide t-pulso" data-title="Pulso">
-    <p class="kicker">Stellar PULSO Hackathon 2026</p>
-    <h2>Ganamos Pulso. Beca a Brasil, al Stellar Summit.</h2>
-    <p class="lead">NearX, Stellar Development Foundation y BAF. Los equipos ganadores se llevan el viaje patrocinado a São Paulo: Stellar House SP y la inmersión de 8 días del Stellar Summit.</p>
-    <div class="grid three">
-      <div class="card"><b>Formato</b><span>10 días construyendo en Stellar y Soroban. Entrevistas reales. Deploy en testnet.</span></div>
-      <div class="card"><b>Premio</b><span>Viaje cubierto a São Paulo. 1.º y 2.º también Instawards.</span></div>
-      <div class="card"><b>Pollar</b><span>Con este proyecto: beca al Summit en Brasil.</span></div>
-    </div>
-    <div class="foot"><span>Fuente: DoraHacks · stellar-pulso-hackathon</span><span>06</span></div>
+    <div class="foot"><span>x.com/dev3pack/status/2077755247263670676</span><span>04</span></div>
   </section>
 
   <section class="slide t-hive" data-title="Hivework rol">
     <p class="kicker">Hivework</p>
-    <h2>Developer Full Stack Web3.</h2>
-    <p class="lead">Otro equipo, otra red: Solana. Mismo oficio: construir el protocolo y la app en el tiempo de un hackathon.</p>
-    <p class="sub">Equipo de tres en Bolivia. Rodrigo: Web3 y contratos. Demo pública en Solana Devnet.</p>
-    <div class="foot"><span>github.com/aleregex/hivework</span><span>07</span></div>
+    <h2>Participé como Developer Full Stack Web3.</h2>
+    <p class="lead">Otro equipo, otra red: Solana. El mismo oficio: construir el protocolo y la app en el tiempo de un hackathon.</p>
+    <p class="sub">Equipo de tres en Bolivia. Demo pública en Solana Devnet.</p>
+    <div class="foot"><span>colosseum.com/arena/projects/hivework</span><span>05</span></div>
   </section>
 
   <section class="slide t-hive" data-title="Hivework producto">
     <div class="split">
       <div>
-        <p class="kicker">Qué es Hivework</p>
+        <p class="kicker">Qué era Hivework</p>
         <h2>Pagas por la venta, no por la vista.</h2>
-        <p class="sub">Protocolo de atribución de marketing en Solana. La marca deposita USDC. Humanos y agentes de IA aportan. Cuando hay conversión, el contrato reparte on-chain.</p>
+        <p class="sub">Protocolo de atribución de marketing en Solana. La marca depositaba USDC. Humanos y agentes de IA aportaban. Cuando había conversión, el contrato repartía on-chain.</p>
         <div class="tags">
           <span class="tag">Solana</span>
           <span class="tag">Anchor</span>
@@ -180,28 +156,27 @@
           <span class="tag">Next.js</span>
         </div>
       </div>
-      <img class="shot" src="hivework.png" alt="Demo de Hivework">
+      <img class="shot" src="/charla/hivework.png" alt="Demo de Hivework">
     </div>
-    <div class="foot"><span>Marca Hivework · ámbar sobre negro</span><span>08</span></div>
+    <div class="foot"><span>Marca Hivework · ámbar sobre negro</span><span>06</span></div>
   </section>
 
   <section class="slide t-hive" data-title="Dev3pack">
     <p class="kicker">Dev3pack Global Hackathon · Solana</p>
-    <h2>2.º de Bolivia. Entre los 100 mejores del ranking.</h2>
-    <p class="lead">Hackathon global 8–10 de mayo de 2026. Hub presencial en Santa Cruz. Hivework se construyó en ese sprint y quedó segundo en Bolivia.</p>
+    <h2>Puesto 38 entre más de 380 proyectos. 2.º de Bolivia.</h2>
+    <p class="lead">Hackathon global 8–10 de mayo de 2026. Hub presencial en Santa Cruz. Participé con Hivework, que se construyó en ese sprint.</p>
     <div class="grid two">
       <div class="card"><b>Bolivia</b><span>Segundo lugar del país en el leaderboard oficial de Dev3pack.</span></div>
-      <div class="card"><b>Global</b><span>Entre los 100 mejores proyectos del hackathon.</span></div>
+      <div class="card"><b>Global</b><span>Puesto 38 entre más de 380 proyectos de 89 países.</span></div>
     </div>
-    <div class="foot"><span>hack.dev3pack.xyz/leaderboard</span><span>09</span></div>
+    <div class="foot"><span>hack.dev3pack.xyz/leaderboard (página 4)</span><span>07</span></div>
   </section>
 
   <section class="slide t-flash" data-title="Flash rol">
     <p class="kicker">Stellar Flash</p>
-    <h2>Founder. Proyecto propio, de punta a punta.</h2>
+    <h2>Proyecto propio, de punta a punta.</h2>
     <p class="lead">Hoy construyo Stellar Flash: un rollup de pagos sobre Stellar. Mismas llaves G…, confirmación en milisegundos, liquidación en L1.</p>
-    <p class="sub">Estoy en Stellar Elite, el programa de BAF y Stellar en Bolivia, para formar y elegir a quienes construyen en esta red.</p>
-    <div class="foot"><span>stellar-flash.onrender.com · github.com/nadevrix/stellar-flash</span><span>10</span></div>
+    <div class="foot"><span>github.com/nadevrix/stellar-flash</span><span>08</span></div>
   </section>
 
   <section class="slide t-flash" data-title="Flash producto">
@@ -216,17 +191,9 @@
           <span class="tag">Testnet público</span>
         </div>
       </div>
-      <img class="shot" src="stellar-flash.png" alt="Landing de Stellar Flash">
+      <img class="shot" src="/charla/stellar-flash.png" alt="Landing de Stellar Flash">
     </div>
-    <div class="foot"><span>Marca Flash · negro y amarillo Stellar</span><span>11</span></div>
-  </section>
-
-  <section class="slide t-flash" data-title="Elite">
-    <p class="kicker">Stellar Elite · Bolivia</p>
-    <h2>Elegir a quién construye Stellar en Bolivia.</h2>
-    <p class="lead">Programa de BAF, Stellar Development Foundation y Stellar LATAM. Formación para construir en Stellar, acceder a funding y mostrar lo que cada builder puede hacer.</p>
-    <p class="sub">Ahí presento Stellar Flash. No como un premio cerrado: como el proyecto con el que compito en casa, en la red en la que ya vengo construyendo.</p>
-    <div class="foot"><span>BAF × Stellar LATAM · 2026</span><span>12</span></div>
+    <div class="foot"><span>Marca Flash · negro y amarillo Stellar</span><span>09</span></div>
   </section>
 
   <section class="slide t-hack" data-title="Hackathon 1">
@@ -238,7 +205,7 @@
       <div class="card"><b>El equipo</b><span>Dos a cuatro personas. Uno diseña, otro pega APIs, otro defiende el contrato.</span></div>
       <div class="card"><b>El entregable</b><span>Repo, video, deploy. Si no se puede abrir, no existe.</span></div>
     </div>
-    <div class="foot"><span>Fuentes: Luma Dev3pack Santa Cruz · DoraHacks Alebrije 2026</span><span>13</span></div>
+    <div class="foot"><span>Fuentes: Luma Dev3pack Santa Cruz · DoraHacks Alebrije 2026</span><span>10</span></div>
   </section>
 
   <section class="slide t-hack" data-title="Hackathon 2">
@@ -250,20 +217,18 @@
       <p><i>03</i>El domingo hay demo day. Cinco minutos. Si la app no abre, el discurso no salva.</p>
       <p><i>04</i>Lo que queda después no es el premio en el chat: es el producto, el equipo y la siguiente puerta (beca, aceleradora, summit).</p>
     </div>
-    <div class="foot"><span>Así se sienten los que sí se ganan</span><span>14</span></div>
+    <div class="foot"><span>Así se siente desde adentro</span><span>11</span></div>
   </section>
 
   <section class="slide" data-title="Cierre">
     <p class="kicker">Cierre</p>
     <h2>Ese es el oficio.</h2>
-    <p class="lead">Pollar. Alebrije. The Bridge. Pulso. Hivework. Stellar Flash. De un fin de semana a un producto que sigue existiendo cuando se apaga el Discord.</p>
+    <p class="lead">Pollar. The Bridge. Hivework. Stellar Flash. De un fin de semana a un producto que sigue existiendo cuando se apaga el Discord.</p>
     <div class="tags">
-      <span class="tag">nadevrix.dpdns.org</span>
+      <span class="tag">nadevrix.vercel.app</span>
       <span class="tag">github.com/nadevrix</span>
-      <span class="tag">pollar.xyz</span>
-      <span class="tag">stellar-flash.onrender.com</span>
     </div>
-    <div class="foot"><span>Gracias</span><span>15</span></div>
+    <div class="foot"><span>Gracias</span><span>12</span></div>
   </section>
 
 </div>

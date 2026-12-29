@@ -7,6 +7,16 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/arcade/runs": ["./src/arcade/engine/arcade_wasm.wasm"],
   },
+  async redirects() {
+    return [
+      // La imagen para compartir era una ruta propia; ahora hay una por página.
+      {
+        source: "/opengraph-image",
+        destination: "/og/portada-es.jpg",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/charla", destination: "/charla/index.html" },

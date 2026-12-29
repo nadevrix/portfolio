@@ -1,19 +1,38 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Anybody, Instrument_Sans } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
+
+const poster = Anybody({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  display: "swap",
+  variable: "--fuente-cartel",
+});
+
+const text = Instrument_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--fuente-texto",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#0b0b0d",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Rodrigo Ricaldez Martinez — Full-stack Web3",
+    default: "Rodrigo Ricaldez Martinez — Full Stack Web3 Developer",
     template: "%s — Nadevrix",
   },
   description:
-    "Portfolio of Rodrigo Ricaldez Martinez, a full-stack Web3 developer building smart contracts, backend systems, data infrastructure, and product interfaces.",
+    "Portfolio of Rodrigo Ricaldez Martinez, a Full Stack Web3 Developer building smart contracts, backend systems, data infrastructure, and product interfaces.",
   keywords: [
     "Rodrigo Ricaldez Martinez",
     "nadevrix",
-    "Full-stack Web3 developer",
+    "Full Stack Web3 Developer",
     "Stellar",
     "Soroban",
     "smart contracts",
@@ -40,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className="h-full antialiased"
+      className={`${poster.variable} ${text.variable} antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -52,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,0 +1,966 @@
+/* ===================================================== 6.088 m, la cumbre
+ *
+ * Tres capas: la foto, el nombre y otra vez la foto, pero solo del horizonte
+ * para abajo. Así el nombre sale por detrás de Bolivia, como el sol.
+ * `--horizonte` es la altura de esa línea dentro de la sección; el horizonte
+ * de la foto está al 28,4 % de su alto y la foto mide 3:2.
+ */
+.cumbre {
+  --ancho: 50%;
+  --foto: 100vw;
+  --letra: min(calc((100vw - 2 * var(--lado)) / 5.24), 29.5svh);
+  --aire: clamp(1.25rem, 3.4svh, 2.5rem);
+  --horizonte: calc(var(--aire) + var(--letra) * 1.385);
+
+  position: relative;
+  min-height: max(36rem, calc(100svh - var(--cabecera)));
+  overflow: hidden;
+  background: var(--noche);
+}
+
+.cumbre-foto {
+  position: absolute;
+  top: calc(var(--horizonte) - var(--foto) * 0.1893);
+  left: 50%;
+  width: var(--foto);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.cumbre-frente {
+  z-index: 2;
+}
+
+.cumbre::after {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 42%;
+  background: linear-gradient(transparent, rgb(11 11 13 / 0.86) 62%, var(--noche) 92%);
+  content: "";
+  pointer-events: none;
+}
+
+.cumbre h1 {
+  position: absolute;
+  z-index: 1;
+  top: var(--aire);
+  left: var(--lado);
+  font-size: var(--letra);
+  letter-spacing: 0.004em;
+  line-height: 0.73;
+  padding-top: 0.045em;
+  text-wrap: nowrap;
+}
+
+.cumbre h1 span:first-child {
+  display: block;
+}
+
+.cumbre-texto {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--aire) + var(--letra) * 0.02);
+  right: var(--lado);
+  left: calc(var(--lado) + var(--letra) * 2.62);
+}
+
+.cumbre-texto p {
+  margin: 0 0 clamp(0.75rem, calc(var(--letra) * 0.062), 1.5rem);
+  font-size: clamp(1.0625rem, calc(var(--letra) * 0.08), 1.5rem);
+  line-height: 1.3;
+}
+
+.cumbre-texto .cumbre-rol {
+  margin-bottom: 0.2rem;
+  font-size: clamp(1.25rem, calc(var(--letra) * 0.13), 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.cumbre-texto .boton {
+  min-height: 3rem;
+}
+
+.cumbre-lugar {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(1.25rem, 4svh, 2.5rem);
+  left: var(--lado);
+  max-width: 34rem;
+  margin: 0;
+}
+
+@media (max-width: 899px) {
+  .cumbre {
+    --foto: max(190vw, 46rem);
+    --letra: min(calc((100vw - 2 * var(--lado)) / 2.74), 18.5svh);
+    --aire: 0.75rem;
+    --horizonte: calc(var(--aire) + var(--letra) * 2.17);
+
+    display: flex;
+    min-height: max(40rem, calc(100svh - var(--cabecera)));
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--horizonte) + 9rem) var(--lado) 1.75rem;
+  }
+
+  .cumbre-foto {
+    left: 43%;
+  }
+
+  .cumbre::after {
+    height: 54%;
+    background: linear-gradient(transparent, rgb(11 11 13 / 0.94) 40%, var(--noche) 58%);
+  }
+
+  .cumbre h1 span {
+    display: block;
+  }
+
+  .cumbre-texto,
+  .cumbre-lugar {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+  }
+
+  .cumbre-lugar {
+    margin-top: 1.25rem;
+    color: var(--nieve-suave);
+    font-size: 0.9375rem;
+  }
+}
+
+/* =================================================== 3.656 m, el salar
+ * De noche a día en una sola foto. El título está parado sobre la línea del
+ * horizonte y la lista se lee sobre sal limpia.
+ */
+.salar {
+  --ancho: 78%;
+  --pared: max(7.5rem, 12vw);
+  --alto-foto: max(75vw, 30rem);
+  --horizonte: calc(var(--alto-foto) * 0.3725);
+
+  position: relative;
+  padding-bottom: calc(var(--pared) + clamp(3rem, 6vw, 6rem));
+  background: var(--sal);
+  color: var(--noche);
+}
+
+/* La foto entera, 4:3. Más abajo queda apenas la costra, bajo la lista. */
+.salar-horizonte {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--alto-foto);
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(#000 46%, rgb(0 0 0 / 0.4) 70%, transparent);
+  mask-image: linear-gradient(#000 46%, rgb(0 0 0 / 0.4) 70%, transparent);
+}
+
+.salar::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: calc(var(--horizonte) * 0.62);
+  background: linear-gradient(var(--noche), rgb(11 11 13 / 0.72) 30%, transparent);
+  content: "";
+}
+
+.salar .contenido {
+  position: relative;
+  z-index: 2;
+}
+
+.salar-titulo h2 {
+  display: flex;
+  height: calc(var(--horizonte) + 0.5px);
+  align-items: flex-end;
+  color: var(--nieve);
+  font-size: calc((100vw - 2 * var(--lado)) / 5.5);
+  line-height: 0.715;
+  white-space: nowrap;
+  /* Apoyado en el horizonte: lo que cuelga queda detrás de la sal. */
+  clip-path: inset(0 0 0.074em);
+  transform: translateY(0.074em);
+}
+
+.salar-titulo p {
+  max-width: 34rem;
+  margin: 0;
+  padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(4rem, 9vw, 9rem);
+  font-size: clamp(1.1875rem, 1.9vw, 1.625rem);
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.oficios {
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+  padding: 0;
+  list-style: none;
+}
+
+.oficios li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  padding-block: clamp(1.5rem, 2.8vw, 2.25rem);
+  border-top: 2px solid var(--noche);
+}
+
+.oficio-texto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0.75rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.oficios h3 {
+  font-size: clamp(2rem, 3.7vw, 3.35rem);
+  line-height: 0.9;
+}
+
+.oficios h3 a {
+  text-decoration: none;
+}
+
+.oficios h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--amanecer);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.12em;
+}
+
+.oficios p {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+.oficio-prueba {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.oficio-prueba img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.375rem;
+  outline: 3px solid transparent;
+  transition: outline-color 160ms ease;
+}
+
+.oficio-prueba:hover img {
+  outline-color: var(--amanecer);
+}
+
+.salar .boton-oscuro,
+.salar > .contenido > .boton {
+  border-color: var(--noche);
+  background: var(--noche);
+  color: var(--nieve);
+}
+
+.salar > .contenido > .boton:hover {
+  border-color: var(--amanecer);
+  background: var(--amanecer);
+  color: var(--noche);
+}
+
+.salar :focus-visible {
+  outline-color: var(--noche);
+}
+
+@media (max-width: 899px) {
+  .salar-horizonte {
+    object-position: 62% 0;
+  }
+
+  .oficio-texto {
+    grid-template-columns: 1fr;
+  }
+
+  .oficios li {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .oficios li {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .oficios h3 {
+    font-size: 2.35rem;
+  }
+
+  .oficio-prueba {
+    grid-template-columns: 7rem 1fr;
+    align-items: center;
+    gap: 0.9rem;
+  }
+}
+
+/* ================================================= 2.790 m, las huellas
+ * La pared entra recortada por su propio borde, sobre la sal. Las huellas
+ * suben por la derecha y el texto va a la izquierda, sobre sombra.
+ */
+.huellas {
+  --ancho: 96%;
+
+  position: relative;
+  margin-top: calc(max(7.5rem, 12vw) * -1);
+  padding-block: calc(max(7.5rem, 12vw) + clamp(2rem, 4vw, 4rem)) clamp(5rem, 10vw, 9rem);
+  isolation: isolate;
+}
+
+.huellas-pared {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 0;
+}
+
+.huellas::before {
+  position: absolute;
+  z-index: -1;
+  inset: max(5rem, 8vw) 0 0;
+  background:
+    linear-gradient(transparent 82%, var(--noche)),
+    linear-gradient(
+      90deg,
+      rgb(11 11 13 / 0.93) 0,
+      rgb(11 11 13 / 0.9) 46%,
+      rgb(11 11 13 / 0.45) 63%,
+      transparent 80%
+    );
+  -webkit-mask-image: linear-gradient(transparent, #000 9rem);
+  mask-image: linear-gradient(transparent, #000 9rem);
+  content: "";
+}
+
+.huellas .contenido > * {
+  max-width: 39rem;
+}
+
+.huellas h2 {
+  font-size: clamp(3.1rem, 10.4vw, 10rem);
+  white-space: nowrap;
+}
+
+.huellas header p {
+  max-width: 33rem;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.4;
+}
+
+.huella {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.huella-cifra {
+  font-size: clamp(3.4rem, 7vw, 6rem);
+}
+
+.huella h3 {
+  margin: 0.9rem 0 0.6rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.pruebas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.huella > .enlace {
+  color: var(--nieve-suave);
+  font-weight: 500;
+}
+
+.huellas .lugar {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+@media (max-width: 899px) {
+  .huellas-pared {
+    object-position: 74% 0;
+  }
+
+  .huellas::before {
+    inset: 11rem 0 0;
+    background:
+      linear-gradient(transparent 88%, var(--noche)),
+      linear-gradient(90deg, rgb(11 11 13 / 0.92), rgb(11 11 13 / 0.86));
+  }
+}
+
+/* ========================================= 1.500 a 450 m, la pasarela
+ * La montaña queda fija y a oscuras; los productos pasan por delante. Cada
+ * nombre sale por detrás de su pantalla, igual que el de la portada.
+ */
+.pasarela {
+  --ancho: 118%;
+
+  position: relative;
+  background: var(--noche);
+}
+
+.pasarela-fondo {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
+  overflow: hidden;
+}
+
+.pasarela-fondo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+.pasarela-fondo::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--noche), transparent 26%, transparent 74%, var(--noche)),
+    rgb(11 11 13 / 0.76);
+  content: "";
+}
+
+.pasarela-entrada,
+.pasarela-pases,
+.pasarela-salida {
+  position: relative;
+  padding-inline: var(--lado);
+}
+
+.pasarela-entrada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  gap: clamp(1.5rem, 4.5vw, 4.5rem);
+  align-items: end;
+  padding-block: clamp(4rem, 9vw, 8rem) clamp(4rem, 9vw, 9rem);
+}
+
+.pasarela-entrada > div {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 2rem;
+}
+
+.pasarela-entrada h2 {
+  font-size: calc((100vw - 2 * var(--lado) - 25rem - 4.5vw) / 6.75);
+  line-height: 0.84;
+}
+
+.pasarela-entrada p {
+  max-width: 30rem;
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.125rem, 1.7vw, 1.4375rem);
+  line-height: 1.4;
+}
+
+.pasarela-entrada figure {
+  margin: 0;
+}
+
+.pasarela-entrada img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.pasarela .lugar {
+  max-width: none;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+}
+
+.pase {
+  margin-bottom: clamp(5rem, 13vw, 11rem);
+  scroll-margin-top: calc(var(--cabecera) + 1rem);
+}
+
+.pase-nombre {
+  position: relative;
+  margin: 0 0 -0.1em 0.02em;
+  font-size: min(8.75rem, calc((100vw - 2 * var(--lado)) / var(--letras) * 1.13));
+  line-height: 0.74;
+  white-space: nowrap;
+}
+
+.pantalla {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5rem;
+  background: var(--noche);
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / 0.55);
+}
+
+.pantalla :is(img, iframe) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.pantalla-boton {
+  position: absolute;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.25rem 0.5rem 0.9rem;
+  border-radius: 0.375rem;
+  background: var(--amanecer);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45);
+  color: var(--noche);
+  font-weight: 650;
+  transition: background-color 160ms ease;
+}
+
+.pantalla:hover .pantalla-boton {
+  background: var(--amanecer-fuerte);
+}
+
+.pantalla-boton svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.pantalla-tiempo {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* En celular el botón deja ver el cartel: queda el triángulo y la duración. */
+@media (max-width: 620px) {
+  .pantalla-boton {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem 0.4rem 0.6rem;
+  }
+
+  .pantalla-boton > span:not(.pantalla-tiempo) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.pase-datos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.25rem, 2.6vw, 2rem) 0 0;
+}
+
+.pase-datos p {
+  margin: 0;
+}
+
+.pase-linea {
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.pase-hecho span {
+  color: var(--nieve-suave);
+}
+
+.pase-datos .pase-nota {
+  margin-top: 0.5rem;
+  color: var(--nieve-suave);
+  font-size: 0.9375rem;
+}
+
+.pase-datos .acciones {
+  flex-direction: column;
+}
+
+.pase-datos .enlace {
+  margin-top: 0.4rem;
+}
+
+.pasarela-salida {
+  margin-block: 0;
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pase-nombre {
+      animation: pasar linear both;
+      animation-range: entry 0% cover 42%;
+      animation-timeline: view();
+    }
+
+    @keyframes pasar {
+      from {
+        transform: translateX(14vw);
+      }
+
+      to {
+        transform: none;
+      }
+    }
+
+    .pasarela {
+      overflow-x: clip;
+    }
+  }
+}
+
+@media (max-width: 899px) {
+  .pasarela-entrada {
+    grid-template-columns: 1fr;
+  }
+
+  .pasarela-entrada > div {
+    padding-bottom: 0;
+  }
+
+  .pasarela-entrada h2 {
+    font-size: calc((100vw - 2 * var(--lado)) / 6.75);
+  }
+
+  .pasarela-entrada img {
+    max-height: 24rem;
+    object-fit: cover;
+    object-position: 60% 55%;
+  }
+
+  .pase-datos {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .pase-datos .acciones {
+    flex-direction: row;
+  }
+
+  .pase-datos .acciones .boton {
+    flex: 1 1 11rem;
+  }
+
+  .pantalla {
+    margin-inline: calc(var(--lado) * -1);
+    border-radius: 0;
+  }
+}
+
+/* ===================================================== 416 m, el llano */
+.llano {
+  --ancho: 150%;
+
+  position: relative;
+  background: var(--noche);
+}
+
+.llano-puente {
+  position: relative;
+  margin: 0;
+}
+
+.llano-puente img {
+  width: 100%;
+  height: clamp(22rem, 58vw, 50rem);
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+
+.llano-puente::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--noche), transparent 28%, transparent 66%, var(--noche));
+  content: "";
+}
+
+.llano-puente .lugar {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-inline: var(--lado);
+}
+
+.llano-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  padding-block: clamp(3rem, 6vw, 5rem) 3rem;
+}
+
+.llano h2 {
+  margin-bottom: clamp(1.75rem, 3.4vw, 3rem);
+  font-size: clamp(2rem, 4.1vw, 3.6rem);
+}
+
+.quien {
+  display: grid;
+  grid-template-columns: clamp(7rem, 13vw, 11.5rem) minmax(0, 1fr);
+  gap: 1.1rem 1.5rem;
+}
+
+.quien img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.quien p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--nieve-suave);
+}
+
+.quien .quien-texto {
+  grid-column: 2;
+  align-self: center;
+  color: var(--nieve);
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.45;
+}
+
+@media (max-width: 899px) {
+  .llano-cuerpo {
+    grid-template-columns: 1fr;
+  }
+
+  .llano h2 {
+    font-size: min(9.6vw, 3.6rem);
+  }
+}
+
+/* ------------------------------------------------ la carta y el perezoso */
+.carta {
+  position: relative;
+  padding-top: 7.5rem;
+}
+
+.llano .carta {
+  margin-top: -3.25rem;
+}
+
+.carta-perezoso {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  width: 13rem;
+  height: auto;
+  transform: translateY(1.5rem);
+  transition: transform 6s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+/* Alguien empezó a escribir: el perezoso se estira para leer. Con calma. */
+.carta:focus-within .carta-perezoso {
+  transform: translateY(-2.5rem);
+}
+
+.carta-hoja {
+  position: relative;
+  color-scheme: light;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 0.5rem;
+  background: var(--sal);
+  color: var(--noche);
+}
+
+.carta-hoja :focus-visible {
+  outline-color: var(--noche);
+}
+
+.carta-directo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  margin: 1.25rem 0 0;
+}
+
+.carta-directo a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--amanecer);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+.carta-chiste {
+  margin: 0.9rem 0 0;
+  color: var(--nieve-suave);
+  text-align: right;
+}
+
+.contact-form,
+.contact-field {
+  display: grid;
+}
+
+.contact-form {
+  position: relative;
+  gap: 1.1rem;
+}
+
+.contact-form-intro {
+  margin: 0 0 1.25rem;
+  color: var(--tinta-suave);
+}
+
+.contact-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.contact-field {
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.contact-field > span {
+  font-weight: 600;
+}
+
+.contact-field > span i {
+  color: var(--tinta-suave);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.contact-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid #8a8a85;
+  border-radius: 0.375rem;
+  background: #fff;
+  color: var(--noche);
+  font: inherit;
+}
+
+.contact-field textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.contact-field :is(input, textarea)::placeholder {
+  color: #6b6b67;
+}
+
+.contact-field :is(input, select, textarea):focus {
+  border-color: var(--noche);
+  outline: 3px solid var(--amanecer);
+  outline-offset: 0;
+}
+
+.contact-field [aria-invalid="true"] {
+  border-color: #a3201a;
+}
+
+.contact-field small,
+.contact-consent-error,
+.contact-response.error {
+  color: #a3201a;
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+
+.contact-consent {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.7rem;
+  align-items: start;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.contact-consent input {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  accent-color: var(--noche);
+}
+
+.contact-fallback,
+.contact-response {
+  margin: 0;
+  font-weight: 550;
+}
+
+.contact-response.success {
+  color: #1c5a2a;
+}
+
+.contact-submit {
+  justify-self: start;
+}
+
+.contact-submit:disabled,
+.contact-field :disabled {
+  cursor: not-allowed;
+}
+
+.contact-submit:disabled {
+  border-color: #b9b8b2;
+  background: #b9b8b2;
+}
+
+.contact-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .contact-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carta-perezoso {
+    width: 11rem;
+  }
+
+  .contact-submit {
+    width: 100%;
+  }
+}

@@ -1,0 +1,511 @@
+/*
+ * Bolivia de arriba abajo.
+ *
+ * Un trabajo por color:
+ *   noche     fondo y tinta. Es el negro del logo.
+ *   nieve     texto sobre noche y fondo donde se lee. Es el blanco del logo.
+ *   amanecer  solo lo que se toca. Sale de la franja de sol de la portada.
+ *
+ * Una regla para la letra de cartel: cuanto más abajo está el tramo, más ancha
+ * es. `--ancho` va de 50% en la cumbre a 150% en el llano.
+ */
+:root {
+  --noche: #0b0b0d;
+  --noche-2: #17171a;
+  --nieve: #f5f5f2;
+  --sal: #ecebe6;
+  --amanecer: #ffb35c;
+  --amanecer-fuerte: #ffc885;
+  --tinta-suave: #4a4a48;
+  --nieve-suave: #c3c3be;
+  --linea: rgb(245 245 242 / 0.18);
+  --linea-tinta: rgb(11 11 13 / 0.18);
+
+  --cartel: var(--fuente-cartel), "Arial Narrow", sans-serif;
+  --texto: var(--fuente-texto), system-ui, sans-serif;
+
+  --cabecera: 4.5rem;
+  --margen: clamp(1.25rem, 4.7vw, 4rem);
+  --tope: 84rem;
+  /* Distancia real al borde: la misma para cabecera, portada y contenido. */
+  --lado: max(var(--margen), calc((100vw - var(--tope)) / 2));
+}
+
+@media (max-width: 899px) {
+  :root {
+    --cabecera: 3.75rem;
+  }
+}
+
+html {
+  /* En pantallas muy grandes crece todo junto. */
+  font-size: clamp(1rem, 0.55vw + 0.53rem, 1.3125rem);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--cabecera);
+  background: var(--noche);
+}
+
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--nieve);
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--amanecer);
+  color: var(--noche);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amanecer);
+  outline-offset: 3px;
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- letra */
+
+.sitio :is(h1, h2),
+.pase-nombre,
+.oficios h3,
+.huella-cifra,
+.cabecera-altura {
+  margin: 0;
+  font-family: var(--cartel);
+  font-stretch: var(--ancho, 100%);
+  font-weight: 850;
+  letter-spacing: 0.005em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.lugar {
+  margin: 0;
+  color: var(--nieve-suave);
+  font-size: 0.875rem;
+}
+
+/* ------------------------------------------------------- lo que se toca */
+
+.boton {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.5rem;
+  border: 2px solid var(--amanecer);
+  border-radius: 0.375rem;
+  background: var(--amanecer);
+  color: var(--noche);
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.boton:hover {
+  border-color: var(--amanecer-fuerte);
+  background: var(--amanecer-fuerte);
+}
+
+.boton-segundo {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.boton-segundo:hover {
+  border-color: var(--amanecer);
+  background: var(--amanecer);
+  color: var(--noche);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.enlace,
+.pruebas a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--amanecer);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.enlace:hover,
+.pruebas a:hover {
+  color: var(--amanecer);
+}
+
+/* --------------------------------------------------------------- armazón */
+
+.contenido {
+  width: 100%;
+  padding-inline: var(--lado);
+}
+
+.saltar {
+  position: fixed;
+  z-index: 60;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--amanecer);
+  color: var(--noche);
+  font-weight: 650;
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+.cabecera {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  display: flex;
+  height: var(--cabecera);
+  align-items: center;
+  gap: 1.5rem;
+  padding-inline: var(--lado);
+  background: var(--noche);
+}
+
+.cabecera a {
+  text-decoration: none;
+}
+
+.cabecera-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1875rem;
+  font-weight: 650;
+}
+
+.cabecera-marca img {
+  width: 3rem;
+  height: 3rem;
+}
+
+.cabecera-altura {
+  --ancho: 50%;
+  min-width: 7.5rem;
+  color: var(--nieve-suave);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.cabecera-enlaces {
+  display: flex;
+  gap: clamp(1rem, 2.2vw, 2rem);
+  margin-left: auto;
+}
+
+.cabecera-enlaces a,
+.cabecera-idioma {
+  padding-block: 0.6rem;
+  border-bottom: 2px solid transparent;
+  font-weight: 550;
+}
+
+.cabecera-enlaces a:hover,
+.cabecera-enlaces a[aria-current="page"],
+.cabecera-idioma:hover {
+  border-color: var(--amanecer);
+}
+
+.cabecera-idioma {
+  color: var(--nieve-suave);
+}
+
+.menu {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .cabecera {
+    gap: 0.75rem;
+  }
+
+  .cabecera-marca span {
+    display: none;
+  }
+
+  .cabecera-marca img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .cabecera-enlaces {
+    display: none;
+  }
+
+  .cabecera-altura {
+    min-width: 6.5rem;
+    font-size: 1.25rem;
+  }
+
+  .cabecera-idioma {
+    margin-left: auto;
+    font-size: 0.9375rem;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .menu > button {
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+    border: 2px solid var(--linea);
+    border-radius: 0.375rem;
+    background: transparent;
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .menu nav:not([hidden]) {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: grid;
+    padding: 0.5rem var(--lado) 1.5rem;
+    background: var(--noche);
+    box-shadow: 0 30px 40px rgb(0 0 0 / 0.5);
+  }
+
+  .menu nav a {
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--linea);
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+
+  .menu nav a[aria-current="page"] {
+    color: var(--amanecer);
+  }
+}
+
+.pie {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 2.5rem;
+  padding: 4rem var(--lado) 4.5rem;
+}
+
+.pie-marca {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.pie-marca p {
+  display: grid;
+  margin: 0;
+}
+
+.pie-marca strong {
+  font-size: 1.1875rem;
+}
+
+.pie-marca span {
+  color: var(--nieve-suave);
+}
+
+.pie nav {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.sitio .pie h2 {
+  margin-bottom: 0.35rem;
+  color: var(--nieve-suave);
+  font-family: var(--texto);
+  font-size: 0.9375rem;
+  font-stretch: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.pie nav a {
+  padding-block: 0.3rem;
+  text-decoration: none;
+}
+
+.pie nav a:hover {
+  color: var(--amanecer);
+}
+
+@media (max-width: 760px) {
+  .pie {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pie-marca {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------------------------- altímetro
+ * Una regla al costado, a escala: arriba 6.088 m, abajo 416 m. Con la cabecera
+ * forma el marco del sitio y se lee igual sobre nieve, sal o selva.
+ */
+.altimetro {
+  display: none;
+}
+
+@media (min-width: 1240px) and (min-height: 560px) {
+  .altimetro {
+    --recorrido: calc(100% - 16vh);
+
+    position: fixed;
+    z-index: 30;
+    top: var(--cabecera);
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: 3.4rem;
+    background: var(--noche);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .altimetro::after {
+    position: absolute;
+    top: 8vh;
+    right: 0;
+    bottom: 8vh;
+    width: 1px;
+    background: var(--linea);
+    content: "";
+  }
+
+  .altimetro ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .altimetro li {
+    position: absolute;
+    top: calc(8vh + var(--altura) * var(--recorrido));
+    right: 0;
+    transform: translateY(-50%);
+  }
+
+  .altimetro a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.5rem 1.05rem 0.5rem 0.25rem;
+    color: var(--nieve-suave);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .altimetro a::after {
+    position: absolute;
+    right: 0;
+    width: 0.45rem;
+    height: 1px;
+    background: currentColor;
+    content: "";
+  }
+
+  .altimetro-lugar {
+    position: absolute;
+    right: 100%;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.375rem 0 0 0.375rem;
+    background: var(--noche);
+    color: var(--nieve);
+    font-size: 0.9375rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease;
+  }
+
+  .altimetro a:is(:hover, :focus-visible) .altimetro-lugar {
+    opacity: 1;
+  }
+
+  .altimetro a:hover {
+    color: var(--amanecer);
+  }
+
+  .altimetro a:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .altimetro a[aria-current] {
+    color: var(--nieve);
+    font-weight: 700;
+  }
+
+  .altimetro-marca {
+    position: absolute;
+    top: calc(8vh + var(--bajada, 0) * var(--recorrido));
+    right: 0;
+    width: 0.8rem;
+    height: 3px;
+    background: var(--nieve);
+    transform: translateY(-50%);
+  }
+
+  .altimetro-marca span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
