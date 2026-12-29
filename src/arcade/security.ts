@@ -19,6 +19,7 @@ function sha256(value: string) {
 
 function getRequestAddress(request: Request) {
   return (
+    request.headers.get("cf-connecting-ip") ??
     request.headers.get("x-real-ip") ??
     request.headers.get("x-forwarded-for")?.split(",", 1)[0]?.trim() ??
     "unknown"

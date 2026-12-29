@@ -150,6 +150,8 @@ export async function createContactInquiry(
   const requestHeaders = await headers();
   const forwardedFor = requestHeaders.get("x-forwarded-for");
   const clientAddress =
+    // Cloudflare sets this header itself; a visitor cannot forge it.
+    requestHeaders.get("cf-connecting-ip") ||
     forwardedFor?.split(",")[0]?.trim() ||
     requestHeaders.get("x-real-ip") ||
     "unknown";

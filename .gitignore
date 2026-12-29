@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Cloudflare
+.open-next/
+.wrangler/
+.wr-out/
+.dev.vars
+pages-front/dist/

@@ -1,0 +1,30 @@
+{
+  // The portfolio runs as a Worker. Visitors reach it through the Pages project
+  // in ./pages-front (nadevrix.pages.dev), which forwards every request here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nadevrix-site",
+  "main": "./custom-worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Daily cleanup of expired contact messages and admin sessions (see custom-worker.ts).
+  "triggers": { "crons": ["20 5 * * *"] },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "nadevrix-site" }],
+  // Rendered pages (ISR/SSG) are kept here between requests.
+  "kv_namespaces": [
+    { "binding": "NEXT_INC_CACHE_KV", "id": "0a4000c4e04b4dfd9c234ad3c3e3ff1e" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "nadevrix-portfolio",
+      "database_id": "71c22af2-0b1a-41e0-9b7e-7290a05e0b58"
+    }
+  ],
+  // Queue that refreshes a cached page in the background once it goes stale.
+  "durable_objects": {
+    "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }]
+}

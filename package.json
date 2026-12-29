@@ -10,6 +10,10 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:front": "node scripts/pages-front.mjs && wrangler pages deploy --cwd pages-front --branch main --commit-dirty=true",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy && npm run cf:front",
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
     "db:check": "drizzle-kit check",
@@ -20,20 +24,22 @@
   "dependencies": {
     "@neondatabase/serverless": "1.0.2",
     "drizzle-orm": "1.0.0-rc.4",
-    "next": "16.3.0",
+    "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.21.2",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "20.19.43",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
     "drizzle-kit": "1.0.0-rc.4",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.3.0",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.176.2"
   },
   "overrides": {
     "file-entry-cache": "8.0.0",

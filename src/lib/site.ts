@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/data/projects";
 
-export const SITE_URL = "https://nadevrix.vercel.app";
+export const SITE_URL = "https://nadevrix.pages.dev";
 export const supportedLocales: Locale[] = ["es", "en"];
 
 export type PageKey =

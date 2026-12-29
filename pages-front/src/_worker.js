@@ -1,0 +1,48 @@
+// nadevrix.pages.dev is the public address of the portfolio.
+//
+// The site itself is the Worker "nadevrix-site" (Next.js built with OpenNext).
+// This entry forwards requests to it over a service binding, so visitors always
+// stay on pages.dev. Images, fonts and scripts never get here: `_routes.json`
+// lets Pages serve them directly as static files.
+const PUBLIC_HOST = "nadevrix.pages.dev";
+
+// Only paths the site can answer go through. Scanners asking for /.env,
+// /wp-admin and the like get a plain 404 without waking the Next.js server.
+const KNOWN_PATH = new RegExp(
+  "^/(?:" +
+    "$|" +
+    "(?:es|en)(?:/|$)|" +
+    "api/|_next/|charla(?:/|$)|" +
+    "fotos/|productos/|pruebas/|og/|creditos/|projects/|" +
+    "opengraph-image$|manifest\\.webmanifest$|robots\\.txt$|sitemap\\.xml$|" +
+    "[\\w-]+\\.(?:svg|png|webp|jpg|ico)$" +
+    ")",
+);
+
+export default {
+  fetch(request, env) {
+    const url = new URL(request.url);
+
+    // Any other domain attached to this project (the old nadevrix.dpdns.org)
+    // sends people to the public address. Preview deployments are left alone.
+    if (url.hostname !== PUBLIC_HOST && !url.hostname.endsWith(`.${PUBLIC_HOST}`)) {
+      url.hostname = PUBLIC_HOST;
+      url.protocol = "https:";
+      url.port = "";
+      return Response.redirect(url.toString(), 301);
+    }
+
+    if (!KNOWN_PATH.test(url.pathname)) {
+      return new Response("Not found", {
+        status: 404,
+        headers: {
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "public, max-age=3600",
+          "x-robots-tag": "noindex",
+        },
+      });
+    }
+
+    return env.SITE.fetch(request);
+  },
+};
