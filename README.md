@@ -112,15 +112,13 @@ authentication dependency is required.
 
 Create the GitHub OAuth App with:
 
-- Homepage URL: `https://nadevrix.dpdns.org`
+- Homepage URL: `https://nadevrix.pages.dev`
 - Authorization callback URL:
-  `https://nadevrix.dpdns.org/api/auth/github/callback`
+  `https://nadevrix.pages.dev/api/auth/github/callback`
 
-The public site lives at `https://nadevrix.pages.dev` (`SITE_URL`), but the
-panel still signs in through `https://nadevrix.dpdns.org`, the address registered
-in the OAuth App. Signing in from the public address first sends you to that one,
-because the session cookies belong to a single host. To move the panel, change
-the callback in the OAuth App and set `ADMIN_URL` to the same origin, together.
+The panel signs in through the site address, `https://nadevrix.pages.dev`
+(`SITE_URL`). To move it, change the callback in the GitHub OAuth App and set
+`ADMIN_URL` to the same address in the same step.
 
 Then configure these as Worker secrets:
 
