@@ -37,6 +37,17 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // The home address picks the language: Spanish for browsers that prefer it,
+    // English for everyone else.
+    if (url.pathname === "/") {
+      const first = (request.headers.get("accept-language") || "").trim().toLowerCase();
+      url.pathname = first.startsWith("es") ? "/es" : "/en";
+      return new Response(null, {
+        status: 302,
+        headers: { location: url.toString(), vary: "accept-language", "cache-control": "no-store" },
+      });
+    }
+
     if (!KNOWN_PATH.test(url.pathname)) {
       return new Response("Not found", {
         status: 404,

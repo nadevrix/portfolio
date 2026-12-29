@@ -124,7 +124,7 @@ export function localizedAlternates(path = "") {
   return {
     es: localizedPath("es", path),
     en: localizedPath("en", path),
-    "x-default": localizedPath("es", path),
+    "x-default": localizedPath("en", path),
   };
 }
 
