@@ -169,3 +169,10 @@ static catalog. Either way the live site reads the real database again as each
 page refreshes, five minutes later at most.
 
 To try a build before publishing it, run `npm run cf:preview`.
+
+## The old Vercel address
+
+The site runs on Cloudflare (`npm run cf:deploy`). The Vercel project that used
+to host it is kept only so `nadevrix.vercel.app` links keep working:
+`vercel.json` skips the build and redirects every path to
+`https://nadevrix.pages.dev`.
