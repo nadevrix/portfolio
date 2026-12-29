@@ -39,7 +39,7 @@ const copy = {
       "El acceso se valida con GitHub y está restringido a la cuenta propietaria.",
     login: "Continuar con GitHub",
     unavailable:
-      "La autenticación todavía no está configurada. Completa las variables OAuth en Vercel.",
+      "La autenticación todavía no está configurada. Completa las variables OAuth en Cloudflare.",
     denied: "GitHub no autorizó esta sesión. Inténtalo nuevamente.",
     back: "Volver al portafolio",
     dashboard: "Bandeja de solicitudes",
@@ -87,7 +87,7 @@ const copy = {
       "Access is verified through GitHub and restricted to the owner account.",
     login: "Continue with GitHub",
     unavailable:
-      "Authentication is not configured yet. Complete the OAuth variables in Vercel.",
+      "Authentication is not configured yet. Complete the OAuth variables in Cloudflare.",
     denied: "GitHub did not authorize this session. Please try again.",
     back: "Back to portfolio",
     dashboard: "Request inbox",
@@ -293,7 +293,7 @@ export default async function AdminPage({
       <section className="admin-arcade-section">
         <header>
           <div>
-            <span className="admin-eyebrow">Rust/Wasm · Neon</span>
+            <span className="admin-eyebrow">Rust/Wasm · D1</span>
             <h2>{t.arcadeDashboard}</h2>
             <p>{t.arcadeDashboardText}</p>
           </div>

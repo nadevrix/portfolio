@@ -7,6 +7,9 @@ if (process.env.NODE_ENV === "development") {
 }
 
 const nextConfig: NextConfig = {
+  // No image-resizing service is attached on Cloudflare, so images are served
+  // as the static files they already are (sized and compressed at build time).
+  images: { unoptimized: true },
   experimental: {
     useTypeScriptCli: false,
   },

@@ -5,7 +5,8 @@
  *
  *   node --env-file=.env.local scripts/migrate-neon-to-d1.ts --remote
  *
- * `.env.local` must still have the old DATABASE_URL. Rows that already exist in
+ * The old Neon DATABASE_URL must be in the env file passed to node (it is kept
+ * outside the repo, in ../neon-respaldo.env, so builds do not bundle it). Rows that already exist in
  * D1 are left alone, so it can run again to pick up what arrived in between.
  * It prints how many rows there are and never what they say: they hold names
  * and emails.

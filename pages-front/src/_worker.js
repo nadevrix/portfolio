@@ -26,6 +26,11 @@ export default {
     // Any other domain attached to this project (the old nadevrix.dpdns.org)
     // sends people to the public address. Preview deployments are left alone.
     if (url.hostname !== PUBLIC_HOST && !url.hostname.endsWith(`.${PUBLIC_HOST}`)) {
+      // The Compute Arcade site still calls the API on the old domain, and a
+      // browser will not follow a redirect on a cross-origin API call.
+      if (url.pathname.startsWith("/api/arcade/")) {
+        return env.SITE.fetch(request);
+      }
       url.hostname = PUBLIC_HOST;
       url.protocol = "https:";
       url.port = "";
@@ -41,6 +46,17 @@ export default {
           "x-robots-tag": "noindex",
         },
       });
+    }
+
+    // A form posted without JavaScript makes the Next.js server spin until the
+    // CPU limit. Server actions sent by the page itself carry `next-action`;
+    // anything else posted to a page is sent back to it with a plain GET.
+    if (
+      request.method === "POST" &&
+      !url.pathname.startsWith("/api/") &&
+      !request.headers.has("next-action")
+    ) {
+      return Response.redirect(url.toString(), 303);
     }
 
     return env.SITE.fetch(request);

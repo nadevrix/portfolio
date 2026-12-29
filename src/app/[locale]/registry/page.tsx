@@ -17,7 +17,7 @@ const copy = {
     fallback: "Con la copia de respaldo",
     planned: "Todavía no desplegada",
     layers: [
-      ["La página", "Next.js en Vercel, en español y en inglés."],
+      ["La página", "Next.js en Cloudflare, en español y en inglés."],
       ["Los datos", "Cloudflare D1 con Drizzle: proyectos, mensajes y puntajes."],
       [
         "La prueba en la red",
@@ -35,7 +35,7 @@ const copy = {
     fallback: "Running on the backup copy",
     planned: "Not deployed yet",
     layers: [
-      ["The page", "Next.js on Vercel, in Spanish and English."],
+      ["The page", "Next.js on Cloudflare, in Spanish and English."],
       ["The data", "Cloudflare D1 with Drizzle: projects, messages and scores."],
       [
         "The on-chain proof",

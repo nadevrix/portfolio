@@ -6,6 +6,7 @@ import { cookies } from "next/headers";
 import type { Locale } from "@/data/projects";
 import { getDatabase, isDatabaseConfigured } from "@/db/client";
 import { adminOauthStates, adminSessions } from "@/db/schema";
+import { SITE_URL } from "@/lib/site";
 
 const ADMIN_SESSION_COOKIE = "__Host-nadevrix_admin_session";
 const OAUTH_STATE_COOKIE = "__Host-nadevrix_admin_oauth";
@@ -14,13 +15,13 @@ const ADMIN_SESSION_TTL_SECONDS = 12 * 60 * 60;
 const GITHUB_API_VERSION = "2022-11-28";
 
 /**
- * Dirección por la que se entra al panel. No es la del sitio (`SITE_URL`): la
- * app de OAuth de GitHub tiene registrada la vuelta a esta, y las cookies de
- * sesión valen para una sola dirección. Para mudar el panel hay que cambiar la
- * vuelta en GitHub y definir `ADMIN_URL` con el mismo valor, a la vez.
+ * Dirección por la que se entra al panel: la del sitio, salvo que `ADMIN_URL`
+ * diga otra. La app de OAuth de GitHub tiene registrada la vuelta a esta, y las
+ * cookies de sesión valen para una sola dirección. Para mudar el panel hay que
+ * cambiar la vuelta en GitHub y esta dirección a la vez.
  */
 export const ADMIN_URL =
-  process.env.ADMIN_URL?.replace(/\/+$/, "") || "https://nadevrix.dpdns.org";
+  process.env.ADMIN_URL?.replace(/\/+$/, "") || SITE_URL;
 const OAUTH_CALLBACK_URL = `${ADMIN_URL}/api/auth/github/callback`;
 
 type AdminAuthConfig = {

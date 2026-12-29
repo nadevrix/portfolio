@@ -273,8 +273,8 @@ export const projects: Project[] = [
       },
     ],
     proof: {
-      es: "5 demos · 20 pruebas Rust · leaderboard Neon · verificador Stylus 9,7 KB",
-      en: "5 demos · 20 Rust tests · Neon leaderboard · 9.7 KB Stylus verifier",
+      es: "5 demos · 20 pruebas Rust · leaderboard D1 · verificador Stylus 9,7 KB",
+      en: "5 demos · 20 Rust tests · D1 leaderboard · 9.7 KB Stylus verifier",
     },
     preview: {
       src: "/projects/compute-arcade.png",
