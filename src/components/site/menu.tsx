@@ -43,10 +43,11 @@ export function Menu({
         {open ? closeLabel : openLabel}
       </button>
       <nav id="menu-celular" aria-label={navLabel} hidden={!open}>
-        {items.map((item) => (
+        {items.map((item, index) => (
           <Link
             href={item.href}
             key={item.href}
+            style={{ "--orden": index } as React.CSSProperties}
             aria-current={item.current ? "page" : undefined}
             onClick={() => setOpen(false)}
           >

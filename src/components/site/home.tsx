@@ -141,6 +141,20 @@ function Summit({ locale }: { locale: Locale }) {
   );
 }
 
+/**
+ * Mar de nubes de los Yungas, en dos capas. Se cruza dos veces: al dejar la
+ * cumbre y al entrar a la selva. No ocupa lugar: flota sobre la unión de dos
+ * tramos.
+ */
+function Clouds() {
+  return (
+    <div className="nubes" aria-hidden="true">
+      <Photo className="nubes-lejos" name="nubes" sizes="150vw" />
+      <Photo className="nubes-cerca" name="nubes" sizes="190vw" />
+    </div>
+  );
+}
+
 function SaltFlat({ locale }: { locale: Locale }) {
   const t = copy[locale];
 
@@ -154,8 +168,10 @@ function SaltFlat({ locale }: { locale: Locale }) {
       <Photo className="salar-horizonte" name="salar" sizes="100vw" />
       <div className="contenido">
         <header className="salar-titulo">
-          <h2>{t.servicesTitle}</h2>
-          <p>{t.servicesIntro}</p>
+          <h2>
+            <span>{t.servicesTitle}</span>
+          </h2>
+          <p data-gesto="baja">{t.servicesIntro}</p>
         </header>
 
         <ul className="oficios">
@@ -164,7 +180,7 @@ function SaltFlat({ locale }: { locale: Locale }) {
             if (!product) return null;
 
             return (
-              <li key={service.id}>
+              <li key={service.id} data-gesto="fila">
                 <div className="oficio-texto">
                   <h3>
                     <Link href={`/${locale}/services#${service.id}`}>
@@ -211,8 +227,8 @@ function Tracks({ locale }: { locale: Locale }) {
       <Photo className="huellas-pared" name="huellas" sizes="100vw" />
       <div className="contenido">
         <header>
-          <h2>{t.resultsTitle}</h2>
-          <p>{t.resultsIntro}</p>
+          <h2 data-gesto="pisa">{t.resultsTitle}</h2>
+          <p data-gesto="baja">{t.resultsIntro}</p>
         </header>
         {results.map((result) => (
           <ResultRow
@@ -245,14 +261,16 @@ function Runway({ locale }: { locale: Locale }) {
       <header className="pasarela-entrada">
         <div>
           <h2>{t.runwayTitle}</h2>
-          <p>{t.runwayIntro}</p>
+          <p data-gesto="baja">{t.runwayIntro}</p>
         </div>
         <figure>
-          <Photo
-            name="takesi"
-            locale={locale}
-            sizes="(max-width: 900px) 100vw, 50vw"
-          />
+          <div className="ventana">
+            <Photo
+              name="takesi"
+              locale={locale}
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+          </div>
           <figcaption className="lugar">{t.runwayCaption}</figcaption>
         </figure>
       </header>
@@ -283,7 +301,7 @@ export function ContactPlate({
   const t = copy[locale];
 
   return (
-    <div className="carta">
+    <div className="carta" data-gesto="carta">
       <Photo className="carta-perezoso" name="perezoso" sizes="260px" />
       <div className="carta-hoja">
         <ContactForm locale={locale} enabled={enabled} />
@@ -310,7 +328,7 @@ export function About({ locale }: { locale: Locale }) {
   const t = copy[locale];
 
   return (
-    <div className="quien">
+    <div className="quien" data-gesto="reparte">
       <Image
         src="/rodrigo.webp"
         alt={t.portrait}
@@ -347,11 +365,11 @@ function Lowlands({
       </figure>
       <div className="contenido llano-cuerpo">
         <div>
-          <h2>{t.aboutTitle}</h2>
+          <h2 data-gesto="abre">{t.aboutTitle}</h2>
           <About locale={locale} />
         </div>
         <div>
-          <h2>{t.contactTitle}</h2>
+          <h2 data-gesto="abre">{t.contactTitle}</h2>
           <ContactPlate locale={locale} enabled={contactEnabled} />
         </div>
       </div>
@@ -376,11 +394,13 @@ export function Home({
   ];
 
   return (
-    <SiteShell locale={locale} path="" metres={6088}>
+    <SiteShell locale={locale} path="">
       <Altimeter locale={locale} stops={stops} label={t.altimeter} />
       <Summit locale={locale} />
+      <Clouds />
       <SaltFlat locale={locale} />
       <Tracks locale={locale} />
+      <Clouds />
       <Runway locale={locale} />
       <Lowlands locale={locale} contactEnabled={contactEnabled} />
     </SiteShell>

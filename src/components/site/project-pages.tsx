@@ -47,7 +47,6 @@ export function ProductPage({
       locale={locale}
       path={`/projects/${product.id}`}
       active="projects"
-      metres={1500}
     >
       <article className="contenido ficha">
         <Link className="volver" href={`/${locale}/projects`}>
@@ -96,7 +95,6 @@ export function ProjectPage({
       locale={locale}
       path={`/projects/${project.id}`}
       active="projects"
-      metres={1500}
     >
       <article className="contenido ficha">
         <Link className="volver" href={`/${locale}/projects`}>

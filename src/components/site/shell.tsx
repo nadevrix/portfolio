@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Locale } from "@/data/projects";
-import { formatMetres, letterWidth } from "@/lib/altitude";
+import { metresOf } from "@/lib/altitude";
+import { Altitude } from "./altitude";
 import { Menu, type MenuItem } from "./menu";
+import { Movement } from "./movement";
 
 export type ActiveSection = "services" | "projects" | "contact" | null;
 
@@ -63,14 +66,11 @@ export function SiteShell({
   locale,
   path,
   active = null,
-  metres,
   children,
 }: {
   locale: Locale;
   path: string;
   active?: ActiveSection;
-  /** Metros que muestra la cabecera. En la portada los mueve el altímetro. */
-  metres: number;
   children: React.ReactNode;
 }) {
   const t = copy[locale];
@@ -95,87 +95,86 @@ export function SiteShell({
   ];
 
   return (
-    <div className="sitio">
-      <a className="saltar" href="#contenido">
-        {t.skip}
-      </a>
+    // Cambiar de página es cambiar de altura: ver "Entre páginas" en
+    // movimiento.css.
+    <ViewTransition enter="viaje" exit="viaje" default="none">
+      <div className="sitio">
+        <Movement />
+        <a className="saltar" href="#contenido">
+          {t.skip}
+        </a>
 
-      <header className="cabecera">
-        <Link className="cabecera-marca" href={`/${locale}`} aria-label={t.home}>
-          <Image src="/logo-nadevrix.svg" alt="" width={48} height={48} unoptimized />
-          <span>nadevrix</span>
-        </Link>
+        <header className="cabecera">
+          <Link className="cabecera-marca" href={`/${locale}`} aria-label={t.home}>
+            <Image src="/logo-nadevrix.svg" alt="" width={48} height={48} unoptimized />
+            <span>nadevrix</span>
+          </Link>
 
-        <span
-          className="cabecera-altura"
-          data-altitude
-          style={{ "--ancho": letterWidth(metres) } as React.CSSProperties}
-        >
-          {formatMetres(metres, locale)} m
-        </span>
+          <Altitude metres={metresOf(path)} locale={locale} />
 
-        <nav className="cabecera-enlaces" aria-label={t.nav}>
-          {items.map((item) => (
-            <Link
-              href={item.href}
-              key={item.href}
-              aria-current={item.current ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+          <nav className="cabecera-enlaces" aria-label={t.nav}>
+            {items.map((item) => (
+              <Link
+                href={item.href}
+                key={item.href}
+                aria-current={item.current ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
-        <Link
-          className="cabecera-idioma"
-          href={`/${other}${path}`}
-          hrefLang={other}
-          lang={other}
-        >
-          {t.other}
-        </Link>
+          <Link
+            className="cabecera-idioma"
+            href={`/${other}${path}`}
+            hrefLang={other}
+            lang={other}
+          >
+            {t.other}
+          </Link>
 
-        <Menu
-          items={items}
-          openLabel={t.open}
-          closeLabel={t.close}
-          navLabel={t.nav}
-        />
-      </header>
+          <Menu
+            items={items}
+            openLabel={t.open}
+            closeLabel={t.close}
+            navLabel={t.nav}
+          />
+        </header>
 
-      <main id="contenido">{children}</main>
+        <main id="contenido">{children}</main>
 
-      <footer className="pie">
-        <div className="pie-marca">
-          <Image src="/logo-nadevrix.svg" alt="" width={96} height={96} unoptimized />
-          <p>
-            <strong>Rodrigo Ricaldez Martinez</strong>
-            <span>{t.role}</span>
-            <span>{t.place}</span>
-          </p>
-        </div>
+        <footer className="pie">
+          <div className="pie-marca">
+            <Image src="/logo-nadevrix.svg" alt="" width={96} height={96} unoptimized />
+            <p>
+              <strong>Rodrigo Ricaldez Martinez</strong>
+              <span>{t.role}</span>
+              <span>{t.place}</span>
+            </p>
+          </div>
 
-        <nav aria-label={t.channels}>
-          <h2>{t.channels}</h2>
-          {channels.map((channel) => (
-            <a
-              href={channel.href}
-              key={channel.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {channel.label}
-            </a>
-          ))}
-        </nav>
+          <nav aria-label={t.channels}>
+            <h2>{t.channels}</h2>
+            {channels.map((channel) => (
+              <a
+                href={channel.href}
+                key={channel.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {channel.label}
+              </a>
+            ))}
+          </nav>
 
-        <nav aria-label={t.more}>
-          <h2>{t.more}</h2>
-          <Link href={`/${locale}/arcade`}>{t.arcade}</Link>
-          <Link href={`/${locale}/registry`}>{t.registry}</Link>
-          <Link href={`/${locale}/credits`}>{t.credits}</Link>
-        </nav>
-      </footer>
-    </div>
+          <nav aria-label={t.more}>
+            <h2>{t.more}</h2>
+            <Link href={`/${locale}/arcade`}>{t.arcade}</Link>
+            <Link href={`/${locale}/registry`}>{t.registry}</Link>
+            <Link href={`/${locale}/credits`}>{t.credits}</Link>
+          </nav>
+        </footer>
+      </div>
+    </ViewTransition>
   );
 }

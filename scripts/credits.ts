@@ -3,7 +3,7 @@
  * la página de créditos y el archivo digan siempre lo mismo.
  */
 import { writeFileSync } from "node:fs";
-import { credits, productCredits } from "../src/data/photos.ts";
+import { clipCredits, credits, productCredits } from "../src/data/photos.ts";
 
 const blocks = credits.map((credit) =>
   [
@@ -28,6 +28,10 @@ ${blocks.join("\n\n")}
 Cartel de Michi Hack
   ${productCredits.text.es}
   ${productCredits.href}
+
+Videos de la pasarela
+  ${clipCredits.text.es}
+  ${clipCredits.href}
 
 Letras: Anybody e Instrument Sans, SIL Open Font License 1.1.
 `;

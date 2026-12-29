@@ -41,17 +41,13 @@ export default async function ArcadePage({ params }: PageProps) {
   const t = copy[locale];
 
   return (
-    <SiteShell
-      locale={locale}
-      path="/arcade"
-      metres={1500}
-    >
+    <SiteShell locale={locale} path="/arcade">
       <div className="contenido lisa">
         <h1>{t.title}</h1>
         <p className="entrada">{t.intro}</p>
         <ul className="juegos">
           {arcadeModes.map((mode, index) => (
-            <li key={mode.name}>
+            <li key={mode.name} data-gesto="baja">
               {mode.preview ? (
                 <Image
                   src={mode.preview}

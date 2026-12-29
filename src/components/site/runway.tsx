@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Locale } from "@/data/projects";
 import { formatDuration, type Product } from "@/data/showcase";
 import { VideoStage } from "./video-stage";
@@ -7,12 +8,16 @@ import { VideoStage } from "./video-stage";
 const copy = {
   es: {
     play: "Ver el video",
+    pause: "Pausar",
+    resume: "Seguir",
     madeWith: "Hecho con",
     code: "Código en GitHub",
     more: "Conocer más",
   },
   en: {
     play: "Watch the video",
+    pause: "Pause",
+    resume: "Resume",
     madeWith: "Built with",
     code: "Code on GitHub",
     more: "Learn more",
@@ -28,23 +33,35 @@ export function ProductVideo({
   locale: Locale;
   eager?: boolean;
 }) {
+  const t = copy[locale];
+
   return (
-    <VideoStage
-      id={product.video.id}
-      title={product.video.title}
-      duration={formatDuration(product.video.seconds)}
-      playLabel={copy[locale].play}
-      poster={
-        <Image
-          src={`/productos/${product.poster.name}.webp`}
-          alt={product.poster.alt[locale]}
-          width={1280}
-          height={720}
-          sizes="(max-width: 1240px) 100vw, 1160px"
-          loading={eager ? "eager" : "lazy"}
-        />
-      }
-    />
+    // La misma pantalla en la pasarela y en la página del producto.
+    <ViewTransition
+      name={`pantalla-${product.id}`}
+      share="pantalla"
+      default="none"
+    >
+      <VideoStage
+        id={product.video.id}
+        title={product.video.title}
+        duration={formatDuration(product.video.seconds)}
+        playLabel={t.play}
+        pauseLabel={t.pause}
+        resumeLabel={t.resume}
+        clip={`/productos/${product.poster.name}.mp4`}
+        poster={
+          <Image
+            src={`/productos/${product.poster.name}.webp`}
+            alt={product.poster.alt[locale]}
+            width={1280}
+            height={720}
+            sizes="(max-width: 1240px) 100vw, 1160px"
+            loading={eager ? "eager" : "lazy"}
+          />
+        }
+      />
+    </ViewTransition>
   );
 }
 
@@ -100,7 +117,7 @@ export function RunwayPass({
         {product.name}
       </Name>
       <ProductVideo product={product} locale={locale} />
-      <div className="pase-datos">
+      <div className="pase-datos" data-gesto="reparte">
         <p className="pase-linea">{product.line[locale]}</p>
         <div>
           <p className="pase-hecho">

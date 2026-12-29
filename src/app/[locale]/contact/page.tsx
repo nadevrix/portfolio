@@ -32,12 +32,7 @@ export default async function ContactPage({ params }: PageProps) {
   const t = copy[locale];
 
   return (
-    <SiteShell
-      locale={locale}
-      path="/contact"
-      active="contact"
-      metres={416}
-    >
+    <SiteShell locale={locale} path="/contact" active="contact">
       <header className="franja franja-llano">
         <Photo name="puente" sizes="100vw" eager />
         <div className="contenido">

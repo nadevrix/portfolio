@@ -45,6 +45,12 @@ const pictures = {
     height: 1600,
     alt: { es: "", en: "" },
   },
+  nubes: {
+    widths: [900, 1600, 2400],
+    width: 2400,
+    height: 575,
+    alt: { es: "", en: "" },
+  },
   salar: {
     widths: [900, 1600, 2400],
     width: 2400,
@@ -133,6 +139,25 @@ export const credits: Credit[] = [
     changes: {
       es: "Oscurecida y separada en dos capas para que el nombre quede detrás del horizonte.",
       en: "Darkened and split in two layers so the name sits behind the horizon.",
+    },
+  },
+  {
+    subject: {
+      es: "Mar de nubes al amanecer en Coroico, Yungas de La Paz",
+      en: "Sea of clouds at dawn in Coroico, Yungas of La Paz",
+    },
+    use: {
+      es: "Portada, al bajar de la cumbre y al entrar a la selva",
+      en: "Home, on the way down from the summit and into the jungle",
+    },
+    title: "Nubes de coroico.jpg",
+    author: "Karmelo777 (Carmelo Calderón)",
+    license: "CC BY-SA 4.0",
+    licenseUrl: BY_SA_4,
+    source: "https://commons.wikimedia.org/wiki/File:Nubes_de_coroico.jpg",
+    changes: {
+      es: "Recortada: quedan solo las nubes, sin los cerros, el cielo ni los árboles, con más contraste.",
+      en: "Cut out: only the clouds remain, without the hills, the sky or the trees, with more contrast.",
     },
   },
   {
@@ -263,5 +288,14 @@ export const productCredits = {
   text: {
     es: "Los gatos del cartel de Michi Hack salen de fotos de Wikimedia Commons, y la nebulosa y la luna, de la NASA. La lista completa, con autores y licencias, está en la página de créditos de Michi Hack.",
     en: "The cats on the Michi Hack poster come from Wikimedia Commons photos, and the nebula and the moon from NASA. The full list, with authors and licenses, is on Michi Hack's credits page.",
+  },
+};
+
+/** Fotos que se ven dentro de los recortes de video de la pasarela. */
+export const clipCredits = {
+  href: "https://hack-box-jungle.pages.dev/credits.txt",
+  text: {
+    es: "Los recortes mudos de la pasarela salen de los videos publicados de cada producto. En el de Hack Box Jungle se ven fotos de animales con licencia libre; la lista, con autores y licencias, está en los créditos de Hack Box Jungle.",
+    en: "The silent clips on the catwalk come from the published video of each product. The one for Hack Box Jungle shows freely licensed animal photos; the list, with authors and licenses, is in the Hack Box Jungle credits.",
   },
 };

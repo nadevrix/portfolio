@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/site/shell";
-import { credits, productCredits } from "@/data/photos";
+import { clipCredits, credits, productCredits } from "@/data/photos";
 import { readLocale } from "@/lib/locale";
 import { getPageMetadata } from "@/lib/site";
 
@@ -15,6 +15,8 @@ const copy = {
     use: "Se usa en",
     changes: "Cambios",
     list: "La lista completa de Michi Hack",
+    clips: "Videos de la pasarela",
+    clipsList: "La lista completa de Hack Box Jungle",
     fonts: "Letras: Anybody e Instrument Sans, SIL Open Font License 1.1.",
     file: "Los mismos créditos en un archivo de texto",
   },
@@ -26,6 +28,8 @@ const copy = {
     use: "Used in",
     changes: "Changes",
     list: "Michi Hack's full list",
+    clips: "Videos on the catwalk",
+    clipsList: "Hack Box Jungle's full list",
     fonts: "Type: Anybody and Instrument Sans, SIL Open Font License 1.1.",
     file: "The same credits as a text file (in Spanish)",
   },
@@ -42,7 +46,7 @@ export default async function CreditsPage({ params }: PageProps) {
   const t = copy[locale];
 
   return (
-    <SiteShell locale={locale} path="/credits" metres={416}>
+    <SiteShell locale={locale} path="/credits">
       <div className="contenido lisa">
         <h1>{t.title}</h1>
         <p className="entrada">{t.intro}</p>
@@ -75,6 +79,17 @@ export default async function CreditsPage({ params }: PageProps) {
               <p>
                 <a href={productCredits.href} target="_blank" rel="noreferrer">
                   {t.list}
+                </a>
+              </p>
+            </div>
+          </li>
+          <li>
+            <strong>{t.clips}</strong>
+            <div>
+              <p>{clipCredits.text[locale]}</p>
+              <p>
+                <a href={clipCredits.href} target="_blank" rel="noreferrer">
+                  {t.clipsList}
                 </a>
               </p>
             </div>

@@ -62,7 +62,7 @@ export default async function RegistryPage({ params }: PageProps) {
   ];
 
   return (
-    <SiteShell locale={locale} path="/registry" metres={416}>
+    <SiteShell locale={locale} path="/registry">
       <div className="contenido lisa">
         <h1>{t.title}</h1>
         <p className="entrada">{t.intro}</p>

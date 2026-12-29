@@ -2,13 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import type { Locale } from "@/data/projects";
-import {
-  descent,
-  formatMetres,
-  letterWidth,
-  LOWLANDS,
-  SUMMIT,
-} from "@/lib/altitude";
+import { descent, formatMetres, LOWLANDS, SUMMIT } from "@/lib/altitude";
+import { createNeedle } from "@/lib/needle";
+import { paintAltitude } from "./altitude";
 
 export type Stop = {
   /** Id de la sección a la que lleva. */
@@ -38,69 +34,103 @@ export function Altimeter({
 
   useEffect(() => {
     const nav = root.current;
-    if (!nav) return;
+    const readout = document.querySelector<HTMLElement>("[data-altitude]");
+    if (!nav || !readout) return;
 
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>("[data-metres-from]"),
     );
-    const readouts = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-altitude]"),
-    );
     const links = Array.from(nav.querySelectorAll<HTMLElement>("[data-stop]"));
+    let stretches: Array<{
+      id: string;
+      top: number;
+      height: number;
+      from: number;
+      to: number;
+    }> = [];
+    let current = "";
     let frame = 0;
+    let signTimer = 0;
+
+    const needle = createNeedle((metres) => {
+      paintAltitude(readout, metres, locale);
+      nav.style.setProperty("--bajada", descent(metres).toFixed(4));
+    });
+
+    // Las medidas se guardan: leerlas en cada cuadro frena el desplazamiento.
+    const measure = () => {
+      stretches = sections.map((section) => ({
+        id: section.id,
+        top: section.getBoundingClientRect().top + window.scrollY,
+        height: Math.max(1, section.offsetHeight),
+        from: Number(section.dataset.metresFrom),
+        to: Number(section.dataset.metresTo),
+      }));
+    };
+
+    const arrive = (id: string) => {
+      const first = current === "";
+      current = id;
+      window.clearTimeout(signTimer);
+      for (const link of links) {
+        const here = link.dataset.stop === id;
+        if (here) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+        // El nombre del lugar se asoma un momento, como un letrero del camino.
+        link.toggleAttribute("data-letrero", here && !first);
+      }
+      signTimer = window.setTimeout(() => {
+        for (const link of links) link.removeAttribute("data-letrero");
+      }, 2200);
+    };
 
     const update = () => {
       frame = 0;
       const line = window.scrollY + window.innerHeight * 0.5;
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 4;
       let metres = SUMMIT;
-      let current = sections[0]?.id;
+      let here = stretches[0]?.id ?? "";
 
-      for (const section of sections) {
-        const top = section.getBoundingClientRect().top + window.scrollY;
-        if (line < top) break;
-        const from = Number(section.dataset.metresFrom);
-        const to = Number(section.dataset.metresTo);
-        const progress = Math.min(
-          1,
-          Math.max(0, (line - top) / Math.max(1, section.offsetHeight)),
-        );
-        metres = from + (to - from) * progress;
-        current = section.id;
+      for (const stretch of stretches) {
+        if (line < stretch.top) break;
+        const progress = Math.min(1, (line - stretch.top) / stretch.height);
+        metres = stretch.from + (stretch.to - stretch.from) * progress;
+        here = stretch.id;
       }
 
-      if (atBottom) metres = LOWLANDS;
+      const bottom = document.documentElement.scrollHeight - 4;
+      if (window.innerHeight + window.scrollY >= bottom) metres = LOWLANDS;
       if (window.scrollY < 8) metres = SUMMIT;
 
-      const text = `${formatMetres(metres, locale)} m`;
-      for (const readout of readouts) {
-        readout.textContent = text;
-        // La cifra también se ensancha al bajar, como los títulos.
-        readout.style.setProperty("--ancho", letterWidth(metres));
-      }
-      nav.style.setProperty("--bajada", String(descent(metres)));
-      for (const link of links) {
-        if (link.dataset.stop === current) {
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      }
+      if (here !== current) arrive(here);
+      needle.aim(metres);
     };
 
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    update();
+    const remeasure = new ResizeObserver(() => {
+      measure();
+      schedule();
+    });
+
+    measure();
+    // Solo al abrir el sitio parado en la cumbre: el tablero se enciende.
+    const opening = !("visto" in document.documentElement.dataset);
+    if (opening && window.scrollY < 8) {
+      needle.sweep();
+      arrive(stretches[0]?.id ?? "");
+    } else {
+      update();
+    }
+    remeasure.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
     return () => {
+      needle.stop();
+      window.clearTimeout(signTimer);
       window.cancelAnimationFrame(frame);
+      remeasure.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
     };
   }, [locale]);
 
@@ -121,9 +151,7 @@ export function Altimeter({
           </li>
         ))}
       </ol>
-      <span className="altimetro-marca" aria-hidden="true">
-        <span data-altitude>{formatMetres(SUMMIT, locale)} m</span>
-      </span>
+      <span className="altimetro-marca" aria-hidden="true" />
     </nav>
   );
 }

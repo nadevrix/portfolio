@@ -48,7 +48,7 @@ function ProjectList({
   return (
     <ul>
       {projects.map((project) => (
-        <li key={project.id}>
+        <li key={project.id} data-gesto="fila">
           <Link href={`/${locale}/projects/${project.id}`}>
             <strong>{project.name}</strong>
             <span>{localize(project.description, locale)}</span>
@@ -71,12 +71,7 @@ export default async function ProjectsPage({ params }: PageProps) {
   const team = projects.filter((item) => item.ownership === "team");
 
   return (
-    <SiteShell
-      locale={locale}
-      path="/projects"
-      active="projects"
-      metres={1500}
-    >
+    <SiteShell locale={locale} path="/projects" active="projects">
       <header className="franja franja-pasarela">
         <Photo name="selva" sizes="100vw" eager />
         <div className="contenido">

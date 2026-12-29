@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Photo } from "@/components/site/photo";
-import { ProofLinks } from "@/components/site/results";
+import { Figure, ProofLinks } from "@/components/site/results";
 import { SiteShell } from "@/components/site/shell";
 import { getResult, results } from "@/data/showcase";
 import { readLocale } from "@/lib/locale";
@@ -67,18 +67,12 @@ export default async function ProofPage({ params }: ProofPageProps) {
   const { capture } = result;
 
   return (
-    <SiteShell
-      locale={locale}
-      path={`/proof/${result.id}`}
-      metres={2790}
-    >
+    <SiteShell locale={locale} path={`/proof/${result.id}`}>
       <article className="prueba">
         <header className="prueba-cabeza">
           <Photo name="huellas" sizes="100vw" eager />
           <div className="contenido">
-            <p className="huella-cifra" aria-hidden="true">
-              {result.figure[locale]}
-            </p>
+            <Figure text={result.figure[locale]} />
             <h1>{result.sentence[locale]}</h1>
             <p className="nota">
               {t.lead} {result.scope[locale]}
@@ -90,7 +84,7 @@ export default async function ProofPage({ params }: ProofPageProps) {
           <ProofLinks result={result} locale={locale} large />
 
           {capture ? (
-            <figure className="captura">
+            <figure className="captura" data-gesto="marca">
               <div style={{ maxWidth: Math.round(capture.width / 1.7) }}>
                 <Image
                   src={capture.src}

@@ -43,12 +43,7 @@ export default async function ServicesPage({ params }: PageProps) {
   const t = copy[locale];
 
   return (
-    <SiteShell
-      locale={locale}
-      path="/services"
-      active="services"
-      metres={3656}
-    >
+    <SiteShell locale={locale} path="/services" active="services">
       <header className="franja franja-salar">
         <Photo name="salar-tarde" sizes="100vw" eager />
         <div className="contenido">
@@ -63,7 +58,12 @@ export default async function ServicesPage({ params }: PageProps) {
             const product = getProduct(service.proof.productId);
 
             return (
-              <section className="servicio" id={service.id} key={service.id}>
+              <section
+                className="servicio"
+                id={service.id}
+                key={service.id}
+                data-gesto="reparte"
+              >
                 <div>
                   <h2>{service.name[locale]}</h2>
                   <p className="servicio-linea">{service.line[locale]}</p>
@@ -109,7 +109,7 @@ export default async function ServicesPage({ params }: PageProps) {
         </div>
       </div>
 
-      <div className="contenido cierre">
+      <div className="contenido cierre" data-gesto="reparte">
         <p>{t.closing}</p>
         <Link className="boton" href={`/${locale}/contact`}>
           {t.write}

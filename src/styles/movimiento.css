@@ -1,0 +1,887 @@
+/*
+ * Movimiento.
+ *
+ * Una regla: el paisaje solo se mueve si alguien baja. La bajada es la que
+ * mueve las capas; nada da vueltas solo, salvo el recorte de video que se está
+ * mirando, y ese tiene su botón de pausa.
+ *
+ * Un gesto por lugar, sacado de su material:
+ *   cumbre    sale por detrás del horizonte, como el sol
+ *   salar     se despega de la línea de sal
+ *   huellas   pisa
+ *   pasarela  cruza de lado
+ *   llano     se abre a lo ancho
+ *
+ * Todo vive dentro de `no-preference`: con "menos movimiento" no hay nada que
+ * apagar. Y todo termina en el estilo normal de cada elemento, así que un
+ * navegador que no entienda algo muestra la página quieta y completa.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --asienta: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ---------------------------------------------------------- los gestos */
+
+  /* Baja y se asienta. Es el gesto de todo lo que no tiene uno propio. */
+  @keyframes baja {
+    from {
+      opacity: 0;
+      transform: translateY(-1.5rem);
+    }
+  }
+
+  /* Sube por detrás de una línea que está en su borde de abajo. */
+  @keyframes asoma {
+    from {
+      clip-path: inset(0 -1rem 92%);
+      transform: translateY(92%);
+    }
+
+    to {
+      clip-path: inset(-0.1em -1rem -0.1em);
+      transform: none;
+    }
+  }
+
+  /* Baja por detrás de una línea que está en su borde de arriba. */
+  @keyframes cuelga {
+    from {
+      clip-path: inset(100% -1rem 0);
+      transform: translateY(-100%);
+    }
+
+    to {
+      clip-path: inset(-0.1em -1rem -0.2em);
+      transform: none;
+    }
+  }
+
+  @keyframes traza {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes despliega {
+    from {
+      clip-path: inset(0 0 100% round 0.375rem);
+    }
+
+    to {
+      clip-path: inset(0 round 0.375rem);
+    }
+  }
+
+  /* Cae, aplasta y queda. */
+  @keyframes pisa {
+    from {
+      opacity: 0;
+      transform: translateY(-0.55em) rotate(var(--giro, 0deg)) scale(1.4);
+      animation-timing-function: cubic-bezier(0.6, 0, 1, 0.5);
+    }
+
+    50% {
+      opacity: 1;
+      transform: translateY(0.035em) scale(1.02, 0.94);
+      animation-timing-function: ease-out;
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes cruza {
+    from {
+      opacity: 0;
+      transform: translateX(16vw);
+    }
+  }
+
+  @keyframes abre {
+    from {
+      opacity: 0;
+      transform: scaleX(0.45);
+    }
+
+    40% {
+      opacity: 1;
+    }
+  }
+
+  /* --------------------------------------------- al entrar en pantalla
+   * `data-estado` lo pone movement.tsx, y solo a lo que está más abajo.
+   */
+  [data-estado="espera"]:not(
+      [data-gesto="reparte"],
+      [data-gesto="fila"],
+      [data-gesto="huella"],
+      [data-gesto="marca"],
+      [data-gesto="carta"]
+    ),
+  [data-estado="espera"]:is([data-gesto="reparte"], [data-gesto="fila"], [data-gesto="huella"])
+    > * {
+    opacity: 0;
+  }
+
+  [data-gesto="baja"][data-estado="llega"],
+  [data-gesto="reparte"][data-estado="llega"] > *,
+  [data-gesto="fila"][data-estado="llega"] > *,
+  [data-gesto="huella"][data-estado="llega"] > * {
+    animation: baja 620ms var(--asienta) backwards;
+    animation-delay: calc(var(--orden, 0) * 90ms + var(--turno, 0) * 80ms);
+  }
+
+  [data-gesto] > :nth-child(2) {
+    --turno: 1;
+  }
+
+  [data-gesto] > :nth-child(3) {
+    --turno: 2;
+  }
+
+  [data-gesto] > :nth-child(n + 4) {
+    --turno: 3;
+  }
+
+  /* Salar: se traza la línea y el oficio cuelga de ella. */
+  .oficios li[data-estado="espera"]::before {
+    transform: scaleX(0);
+  }
+
+  .oficios li[data-estado="llega"]::before {
+    animation: traza 700ms var(--asienta) backwards;
+    animation-delay: calc(var(--orden, 0) * 90ms);
+    transform-origin: 0 50%;
+  }
+
+  .oficios li[data-estado="llega"] > .oficio-texto {
+    animation: none;
+  }
+
+  .oficios li[data-estado="llega"] h3 {
+    animation: cuelga 700ms var(--asienta) backwards;
+    animation-delay: calc(var(--orden, 0) * 90ms + 140ms);
+  }
+
+  .oficios li[data-estado="llega"] .oficio-texto > p {
+    animation: baja 620ms var(--asienta) backwards;
+    animation-delay: calc(var(--orden, 0) * 90ms + 260ms);
+  }
+
+  .oficios li[data-estado="llega"] .oficio-prueba img {
+    animation: despliega 760ms var(--asienta) backwards;
+    animation-delay: calc(var(--orden, 0) * 90ms + 200ms);
+  }
+
+  /* Huellas: la cifra se marca paso a paso y después se lee qué fue. */
+  [data-gesto="pisa"][data-estado="llega"] {
+    animation: pisa 460ms backwards;
+    transform-origin: 20% 100%;
+  }
+
+  .huella-cifra span {
+    --giro: -5deg;
+
+    display: inline-block;
+    transform-origin: 50% 100%;
+  }
+
+  .huella-cifra span:nth-child(even) {
+    --giro: 5deg;
+  }
+
+  [data-gesto="huella"][data-estado="llega"] > .huella-cifra {
+    animation: none;
+  }
+
+  [data-gesto="huella"][data-estado="llega"] .huella-cifra span,
+  .prueba-cabeza .huella-cifra span {
+    animation: pisa 460ms backwards;
+    animation-delay: calc(
+      80ms + var(--orden, 0) * 240ms + var(--paso, 0) * 170ms
+    );
+  }
+
+  [data-gesto="huella"][data-estado="llega"] > :not(.huella-cifra) {
+    animation-delay: calc(
+      420ms + var(--orden, 0) * 240ms + var(--turno, 0) * 80ms
+    );
+  }
+
+  /* La fila con su nombre se resalta de izquierda a derecha. */
+  [data-gesto="marca"][data-estado="espera"] .marca {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  [data-gesto="marca"][data-estado="llega"] .marca {
+    transition: clip-path 900ms var(--asienta) 250ms;
+    clip-path: inset(0);
+  }
+
+  /* Al llegar a un tramo, su letrero se asoma en el altímetro y se guarda. */
+  .altimetro a[data-letrero] .altimetro-lugar {
+    opacity: 1;
+  }
+
+  /* Llano: la letra se abre, como el horizonte. */
+  [data-gesto="abre"][data-estado="llega"] {
+    animation: abre 900ms var(--asienta) backwards;
+    animation-delay: calc(var(--orden, 0) * 120ms);
+    transform-origin: 0 50%;
+  }
+
+  /* ------------------------------------------------- la cumbre amanece
+   * Un segundo y medio, una sola vez: al volver desde otra página ya es de día
+   * (`data-visto`). No depende de JavaScript.
+   */
+  @keyframes amanece {
+    from {
+      transform: none;
+    }
+
+    to {
+      transform: translateY(-101%);
+    }
+  }
+
+  @keyframes aclara {
+    from {
+      filter: brightness(0.14);
+    }
+
+    to {
+      filter: brightness(1);
+    }
+  }
+
+  @keyframes sale {
+    from {
+      transform: translateY(calc(var(--letra) * var(--hondo)));
+    }
+  }
+
+  html:not([data-visto]) .cumbre::before {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 170%;
+    background: linear-gradient(var(--noche) 52%, transparent);
+    content: "";
+    pointer-events: none;
+    transform: translateY(-101%);
+    animation: amanece 1300ms cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  }
+
+  html:not([data-visto]) .cumbre-frente {
+    animation: aclara 1300ms cubic-bezier(0.4, 0, 0.3, 1) backwards;
+  }
+
+  /* Cada nombre parte de detrás del horizonte y sube hasta su lugar. */
+  html:not([data-visto]) .cumbre h1 span {
+    --hondo: 0.8;
+
+    animation: sale 1050ms var(--asienta) 220ms backwards;
+  }
+
+  html:not([data-visto]) .cumbre h1 span:first-child {
+    --hondo: 1.5;
+
+    animation-delay: 60ms;
+  }
+
+  html:not([data-visto]) .cumbre h1 span:last-child {
+    animation-delay: 320ms;
+  }
+
+  html:not([data-visto]) :is(.cumbre-texto > *, .cumbre-lugar) {
+    animation: baja 700ms var(--asienta) 420ms backwards;
+  }
+
+  html:not([data-visto]) .cumbre-texto > :nth-child(2) {
+    animation-delay: 500ms;
+  }
+
+  html:not([data-visto]) .cumbre-texto > :nth-child(3) {
+    animation-delay: 580ms;
+  }
+
+  html:not([data-visto]) .cumbre-lugar {
+    animation-delay: 700ms;
+  }
+
+  /* El puntero separa las capas: el cielo va con él y la arista en contra. */
+  @media (hover: hover) and (pointer: fine) {
+    .cumbre-foto,
+    .cumbre h1 {
+      transition: transform 700ms var(--asienta);
+    }
+
+    .cumbre-foto {
+      transform: translateX(calc(-50% + var(--puntero, 0) * 10px));
+    }
+
+    .cumbre h1 {
+      transform: translateX(calc(var(--puntero, 0) * 4px));
+    }
+
+    .cumbre-frente {
+      transform: translateX(calc(-50% + var(--puntero, 0) * -14px));
+    }
+  }
+
+  /* --------------------------------------------------- páginas interiores
+   * La misma entrada para todas, con el gesto de la altura en que están.
+   */
+  @keyframes acerca {
+    from {
+      transform: scale(1.12);
+    }
+  }
+
+  .franja > img,
+  .prueba-cabeza > img {
+    animation: acerca 1400ms var(--asienta) backwards;
+  }
+
+  .franja h1 {
+    animation: asoma 900ms var(--asienta) 80ms backwards;
+  }
+
+  .franja-pasarela h1,
+  .lisa > h1,
+  .ficha > h1 {
+    animation: cruza 900ms var(--asienta) 80ms backwards;
+  }
+
+  .franja-llano h1 {
+    animation: abre 900ms var(--asienta) 80ms backwards;
+    transform-origin: 0 50%;
+  }
+
+  .franja p,
+  .lisa > .entrada {
+    animation: baja 700ms var(--asienta) 320ms backwards;
+  }
+
+  .prueba-cabeza :is(h1, .nota) {
+    animation: baja 700ms var(--asienta) 520ms backwards;
+  }
+
+  .prueba-cabeza .nota {
+    animation-delay: 620ms;
+  }
+
+  /* ------------------------------------------------------ entre páginas
+   * Cada página está a una altura. Si la nueva queda más abajo, entra desde
+   * abajo; si queda más arriba, desde arriba. `data-rumbo` lo pone
+   * movement.tsx. La cabecera no se mueve: es el instrumento, no el paisaje.
+   */
+  .cabecera {
+    view-transition-name: cabecera;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(cabecera) {
+    z-index: 10;
+    animation: none;
+  }
+
+  ::view-transition-old(cabecera) {
+    display: none;
+  }
+
+  ::view-transition-new(cabecera) {
+    animation: none;
+  }
+
+  @keyframes deja {
+    to {
+      opacity: 0;
+      transform: translateY(calc(var(--rumbo) * -5vh));
+    }
+  }
+
+  @keyframes alcanza {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--rumbo) * 12vh));
+    }
+  }
+
+  ::view-transition-old(.viaje) {
+    --rumbo: 0;
+
+    animation: deja 200ms ease-in both;
+  }
+
+  ::view-transition-new(.viaje) {
+    --rumbo: 0;
+
+    animation: alcanza 560ms var(--asienta) 120ms both;
+  }
+
+  html[data-rumbo="baja"]::view-transition-old(.viaje),
+  html[data-rumbo="baja"]::view-transition-new(.viaje) {
+    --rumbo: 1;
+  }
+
+  html[data-rumbo="sube"]::view-transition-old(.viaje),
+  html[data-rumbo="sube"]::view-transition-new(.viaje) {
+    --rumbo: -1;
+  }
+
+  /* La pantalla de un producto es la misma en la pasarela y en su página. */
+  ::view-transition-group(.pantalla) {
+    z-index: 5;
+    animation-duration: 520ms;
+    animation-timing-function: var(--asienta);
+  }
+
+  /* ------------------------------------------------------ lo que se toca */
+  .boton,
+  .pantalla-pausa,
+  .menu > button {
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease,
+      color 160ms ease,
+      box-shadow 220ms ease,
+      transform 220ms var(--asienta);
+  }
+
+  :is(.boton, .pantalla-pausa, .menu > button):active:not(:disabled) {
+    box-shadow: none;
+    transform: translateY(2px) scale(0.975);
+    transition-duration: 60ms;
+  }
+
+  .oficio-prueba img,
+  .pantalla-enlace img,
+  .pantalla-boton svg,
+  .cabecera-marca img,
+  .oficios h3 a,
+  .archivo li strong {
+    transition:
+      outline-color 160ms ease,
+      color 160ms ease,
+      transform 420ms var(--asienta);
+  }
+
+  .oficios h3 a,
+  .archivo li strong {
+    display: inline-block;
+  }
+
+  @media (hover: hover) {
+    .boton:hover:not(:active, :disabled) {
+      box-shadow: 0 0.7rem 1.1rem -0.6rem rgb(0 0 0 / 0.7);
+      transform: translateY(-3px);
+    }
+
+    .oficio-prueba:hover img {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .oficios h3 a:hover,
+    .archivo li a:hover strong {
+      transform: translateX(0.35rem);
+    }
+
+    .pantalla-enlace:hover img {
+      transform: scale(1.025);
+    }
+
+    .pantalla-enlace:hover .pantalla-boton svg {
+      transform: translateX(3px) scale(1.12);
+    }
+
+    .cabecera-marca:hover img {
+      transform: rotate(-5deg) scale(1.05);
+    }
+  }
+
+  .oficio-prueba:active img,
+  .pantalla-enlace:active img {
+    transform: scale(0.985);
+    transition-duration: 80ms;
+  }
+
+  /* El foco llega de afuera y se cierra sobre lo que señala. */
+  @keyframes enfoca {
+    from {
+      outline-offset: 0.7rem;
+    }
+  }
+
+  .boton:focus-visible,
+  .cabecera a:focus-visible,
+  .pie a:focus-visible,
+  .enlace:focus-visible,
+  .pruebas a:focus-visible,
+  .oficios a:focus-visible {
+    animation: enfoca 200ms ease-out;
+  }
+
+  /* --------------------------------------------------------- menú celular */
+  @media (max-width: 899px) {
+    .menu nav {
+      clip-path: inset(0 0 100%);
+      transition:
+        clip-path 240ms ease-in,
+        display 240ms allow-discrete;
+    }
+
+    .menu nav:not([hidden]) {
+      clip-path: inset(0 0 -4rem);
+      transition:
+        clip-path 380ms var(--asienta),
+        display 380ms allow-discrete;
+    }
+
+    .menu nav:not([hidden]) a {
+      animation: baja 460ms var(--asienta) backwards;
+      animation-delay: calc(60ms + var(--orden, 0) * 55ms);
+    }
+  }
+
+  @starting-style {
+    .menu nav:not([hidden]) {
+      clip-path: inset(0 0 100%);
+    }
+  }
+
+  /* --------------------------------------------------------- el perezoso
+   * Es el único que no tiene apuro. Se asoma cuando llegas, se estira cuando
+   * escribes y tarda todavía más en volver a su sitio.
+   */
+  .carta-perezoso {
+    transition: transform 8s cubic-bezier(0.3, 0, 0.3, 1);
+  }
+
+  .carta[data-estado="espera"] .carta-perezoso {
+    transform: translateY(6.5rem);
+    transition: none;
+  }
+
+  .carta[data-estado="llega"] .carta-perezoso {
+    transition-duration: 5s;
+  }
+
+  .carta:focus-within .carta-perezoso {
+    transform: translateY(-2.5rem) rotate(-4deg);
+    transition-duration: 6s;
+  }
+
+  /* =============================================== la bajada, con el scroll
+   * Las capas van atadas a la página: si se deja de bajar, se detienen. Sin
+   * `animation-timeline` queda la composición quieta.
+   */
+  @supports (animation-timeline: view()) {
+    /* Cumbre: el nombre se pone detrás de la arista y el cielo se atrasa. */
+    .cumbre {
+      view-timeline: --cumbre;
+    }
+
+    @keyframes se-atrasa {
+      to {
+        translate: 0 17svh;
+      }
+    }
+
+    /* El recorte acompaña a la bajada: el corte queda fijo tras la arista. */
+    @keyframes se-pone {
+      to {
+        clip-path: inset(-1em -1em calc(var(--letra) * 1.15));
+        translate: 0 calc(var(--letra) * 1.15);
+      }
+    }
+
+    @keyframes se-acerca {
+      to {
+        scale: 1.09;
+      }
+    }
+
+    .cumbre-foto:not(.cumbre-frente) {
+      animation: se-atrasa linear both;
+      animation-range: exit 0% exit 100%;
+      animation-timeline: --cumbre;
+    }
+
+    .cumbre h1 {
+      animation: se-pone linear both;
+      animation-range: exit 0% exit 80%;
+      animation-timeline: --cumbre;
+    }
+
+    .cumbre-frente,
+    html:not([data-visto]) .cumbre-frente {
+      transform-origin: 50% 28.4%;
+      animation:
+        aclara 1300ms cubic-bezier(0.4, 0, 0.3, 1) backwards,
+        se-acerca linear both;
+      animation-range:
+        normal,
+        exit 0% exit 100%;
+      animation-timeline: auto, --cumbre;
+    }
+
+    html[data-visto] .cumbre-frente {
+      animation-name: none, se-acerca;
+    }
+
+    /* Nubes: la capa cercana pasa mucho más rápido que la lejana. */
+    .nubes {
+      --ancho-nubes: max(150vw, 54rem);
+
+      z-index: 4;
+      view-timeline: --nubes;
+    }
+
+    .nubes-lejos {
+      --ancho-nubes: inherit;
+
+      top: calc(var(--ancho-nubes) * -0.05);
+      opacity: 1;
+    }
+
+    .nubes-cerca {
+      top: calc(var(--ancho-nubes) * -0.02);
+      display: block;
+      width: calc(var(--ancho-nubes) * 1.25);
+      margin-left: calc(var(--ancho-nubes) * -0.7);
+    }
+
+    @keyframes nube-lejos {
+      from {
+        translate: 3vw 12vh;
+      }
+
+      to {
+        translate: -3vw -12vh;
+      }
+    }
+
+    @keyframes nube-cerca {
+      from {
+        translate: -5vw 34vh;
+      }
+
+      to {
+        translate: 5vw -34vh;
+      }
+    }
+
+    .nubes-lejos {
+      animation: nube-lejos linear both;
+      animation-timeline: --nubes;
+    }
+
+    .nubes-cerca {
+      animation: nube-cerca linear both;
+      animation-timeline: --nubes;
+    }
+
+    /* Salar: la noche se recoge hacia arriba y el título sale de la sal. */
+    .salar {
+      view-timeline: --salar;
+    }
+
+    @keyframes se-recoge {
+      from {
+        transform: scaleY(2.3);
+      }
+    }
+
+    @keyframes sale-de-la-sal {
+      from {
+        transform: translateY(100%);
+      }
+    }
+
+    .salar::before {
+      transform-origin: 50% 0;
+      animation: se-recoge linear both;
+      animation-range: entry 20% entry 100%;
+      animation-timeline: --salar;
+    }
+
+    .salar-titulo h2 span {
+      display: block;
+      animation: sale-de-la-sal cubic-bezier(0.3, 0.4, 0.4, 1) both;
+      animation-range: entry 52% entry 90%;
+      animation-timeline: --salar;
+    }
+
+    /* Huellas: la pared se levanta sobre la sal. */
+    .huellas {
+      view-timeline: --huellas;
+    }
+
+    @keyframes se-levanta {
+      from {
+        transform: translateY(7vw);
+      }
+    }
+
+    .huellas-pared,
+    .huellas::before {
+      animation: se-levanta linear both;
+      animation-range: entry 0% entry 100%;
+      animation-timeline: --huellas;
+    }
+
+    /* Pasarela: la montaña pasa entera por detrás, de la nube al valle. */
+    .pasarela {
+      view-timeline: --pasarela;
+    }
+
+    @keyframes recorre {
+      to {
+        transform: translateY(-23.07%);
+      }
+    }
+
+    .pasarela-fondo img {
+      animation: recorre linear both;
+      animation-range: entry 0% exit 0%;
+      animation-timeline: --pasarela;
+    }
+
+    .pasarela-entrada {
+      view-timeline: --entrada;
+    }
+
+    @keyframes de-atras {
+      from {
+        transform: translateX(46vw);
+      }
+    }
+
+    @keyframes camina {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.32);
+      }
+    }
+
+    .pasarela-entrada h2 {
+      animation: de-atras cubic-bezier(0.3, 0.4, 0.4, 1) both;
+      animation-range: entry 46% entry 90%;
+      animation-timeline: --entrada;
+    }
+
+    /* Hacia el punto donde se juntan los tablones: es caminar por ella. */
+    .ventana img {
+      transform-origin: 58% 34%;
+      animation: camina linear both;
+      animation-timeline: --entrada;
+    }
+
+    /* Cada producto viene desde el fondo, se detiene y sigue de largo. */
+    .pase {
+      --lado-pase: 1;
+
+      view-timeline: --pase;
+    }
+
+    .pase:nth-child(even) {
+      --lado-pase: -1;
+    }
+
+    @keyframes pasa-nombre {
+      from {
+        transform: translateX(calc(var(--lado-pase) * 34vw));
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+      }
+
+      36%,
+      66% {
+        transform: none;
+        animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+      }
+
+      to {
+        transform: translateX(calc(var(--lado-pase) * -22vw));
+      }
+    }
+
+    @keyframes pasa-pantalla {
+      from {
+        transform: scale(0.8);
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+      }
+
+      34%,
+      70% {
+        transform: none;
+        animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+      }
+
+      to {
+        transform: scale(0.93);
+      }
+    }
+
+    .pase .pase-nombre {
+      animation: pasa-nombre linear both;
+      animation-timeline: --pase;
+    }
+
+    .pase .pantalla {
+      transform-origin: 50% 80%;
+      animation: pasa-pantalla linear both;
+      animation-timeline: --pase;
+    }
+
+    /* Llano: el último acercamiento se frena. Se llegó. */
+    .llano-puente {
+      view-timeline: --puente;
+    }
+
+    @keyframes se-frena {
+      from {
+        transform: scale(1.3);
+      }
+    }
+
+    .llano-puente img {
+      transform-origin: 50% 78%;
+      animation: se-frena cubic-bezier(0.1, 0.6, 0.4, 1) both;
+      animation-range: entry 0% cover 62%;
+      animation-timeline: --puente;
+    }
+
+    /* Páginas interiores: la foto se queda atrás al bajar. */
+    .franja {
+      view-timeline: --franja;
+    }
+
+    @keyframes se-queda {
+      to {
+        translate: 0 22%;
+      }
+    }
+
+    .franja > img {
+      animation:
+        acerca 1400ms var(--asienta) backwards,
+        se-queda linear both;
+      animation-range:
+        normal,
+        exit 0% exit 100%;
+      animation-timeline: auto, --franja;
+    }
+  }
+}

@@ -12,6 +12,14 @@ Cumbre del Huayna Potosí, con el Illimani al fondo
   Origen: https://commons.wikimedia.org/wiki/File:Gipfel_Huayna_Potosi.jpg
   Cambios: Oscurecida y separada en dos capas para que el nombre quede detrás del horizonte.
 
+Mar de nubes al amanecer en Coroico, Yungas de La Paz
+  Uso: Portada, al bajar de la cumbre y al entrar a la selva
+  Título original: Nubes de coroico.jpg
+  Autor: Karmelo777 (Carmelo Calderón)
+  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Nubes_de_coroico.jpg
+  Cambios: Recortada: quedan solo las nubes, sin los cerros, el cielo ni los árboles, con más contraste.
+
 Salar de Uyuni de día
   Uso: Portada, servicios
   Título original: 20170809 Bolivia 1521 Uyuni sRGB (37926739616).jpg
@@ -79,5 +87,9 @@ Jaguar del cartel de Hack Box Jungle
 Cartel de Michi Hack
   Los gatos del cartel de Michi Hack salen de fotos de Wikimedia Commons, y la nebulosa y la luna, de la NASA. La lista completa, con autores y licencias, está en la página de créditos de Michi Hack.
   https://michi-hack.pages.dev/credits
+
+Videos de la pasarela
+  Los recortes mudos de la pasarela salen de los videos publicados de cada producto. En el de Hack Box Jungle se ven fotos de animales con licencia libre; la lista, con autores y licencias, está en los créditos de Hack Box Jungle.
+  https://hack-box-jungle.pages.dev/credits.txt
 
 Letras: Anybody e Instrument Sans, SIL Open Font License 1.1.

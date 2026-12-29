@@ -54,6 +54,12 @@
   line-height: 0.73;
   padding-top: 0.045em;
   text-wrap: nowrap;
+  /* La capa de adelante solo tapa una franja: lo que baje más, no se ve. */
+  clip-path: inset(-1em -1em 0);
+}
+
+.cumbre h1 span {
+  display: inline-block;
 }
 
 .cumbre h1 span:first-child {
@@ -137,6 +143,39 @@
   }
 }
 
+/* ------------------------------------------------------- mar de nubes
+ * Sin alto propio: flota sobre la unión de dos tramos y no empuja nada. Quieta
+ * es una sola capa, detrás de los textos; con movimiento son dos y pasan por
+ * delante (ver movimiento.css).
+ */
+.nubes {
+  position: relative;
+  z-index: 1;
+  height: 0;
+  pointer-events: none;
+}
+
+.nubes img {
+  position: absolute;
+  left: 50%;
+  max-width: none;
+  height: auto;
+}
+
+.nubes-lejos {
+  --ancho-nubes: max(100vw, 54rem);
+
+  top: 0;
+  width: var(--ancho-nubes);
+  margin-left: calc(var(--ancho-nubes) * -0.5);
+  opacity: 0.75;
+  scale: -1 1;
+}
+
+.nubes-cerca {
+  display: none;
+}
+
 /* =================================================== 3.656 m, el salar
  * De noche a día en una sola foto. El título está parado sobre la línea del
  * horizonte y la lista se lee sobre sal limpia.
@@ -210,12 +249,22 @@
 }
 
 .oficios li {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 15rem;
   gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
   align-items: center;
-  padding-block: clamp(1.5rem, 2.8vw, 2.25rem);
-  border-top: 2px solid var(--noche);
+  padding-block: calc(clamp(1.5rem, 2.8vw, 2.25rem) + 2px) clamp(1.5rem, 2.8vw, 2.25rem);
+}
+
+.oficios li::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--noche);
+  content: "";
 }
 
 .oficio-texto {
@@ -265,16 +314,16 @@
   outline-color: var(--amanecer);
 }
 
-.salar .boton-oscuro,
 .salar > .contenido > .boton {
+  --luz: var(--amanecer);
+
   border-color: var(--noche);
   background: var(--noche);
   color: var(--nieve);
 }
 
-.salar > .contenido > .boton:hover {
-  border-color: var(--amanecer);
-  background: var(--amanecer);
+.salar > .contenido > .boton:is(:hover, :active) {
+  border-color: var(--luz);
   color: var(--noche);
 }
 
@@ -438,9 +487,10 @@
   overflow: hidden;
 }
 
+/* Más alta que la pantalla: el resto de la montaña aparece al bajar. */
 .pasarela-fondo img {
   width: 100%;
-  height: 100%;
+  height: 130%;
   object-fit: cover;
   object-position: 50% 60%;
 }
@@ -487,14 +537,22 @@
   line-height: 1.4;
 }
 
+/* Por delante del título: "La pasarela" sale de detrás de esta foto. */
 .pasarela-entrada figure {
+  position: relative;
+  z-index: 2;
   margin: 0;
 }
 
-.pasarela-entrada img {
+.ventana {
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.ventana img {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: 0.5rem;
 }
 
 .pasarela .lugar {
@@ -526,12 +584,58 @@
   box-shadow: 0 2rem 5rem rgb(0 0 0 / 0.55);
 }
 
+.pantalla-enlace {
+  display: block;
+  height: 100%;
+}
+
+.pantalla-enlace:focus-visible {
+  outline-offset: -3px;
+}
+
 .pantalla :is(img, iframe) {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
   object-fit: cover;
+}
+
+.pantalla-recorte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.pantalla-recorte[data-corre] {
+  opacity: 1;
+}
+
+.pantalla-pausa {
+  position: absolute;
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: rgb(11 11 13 / 0.82);
+  color: var(--nieve);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.pantalla-pausa:hover {
+  background: var(--amanecer);
+  color: var(--noche);
 }
 
 .pantalla-boton {
@@ -551,7 +655,7 @@
   transition: background-color 160ms ease;
 }
 
-.pantalla:hover .pantalla-boton {
+.pantalla-enlace:hover .pantalla-boton {
   background: var(--amanecer-fuerte);
 }
 
@@ -622,30 +726,6 @@
   padding-bottom: clamp(4rem, 9vw, 8rem);
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .pase-nombre {
-      animation: pasar linear both;
-      animation-range: entry 0% cover 42%;
-      animation-timeline: view();
-    }
-
-    @keyframes pasar {
-      from {
-        transform: translateX(14vw);
-      }
-
-      to {
-        transform: none;
-      }
-    }
-
-    .pasarela {
-      overflow-x: clip;
-    }
-  }
-}
-
 @media (max-width: 899px) {
   .pasarela-entrada {
     grid-template-columns: 1fr;
@@ -659,8 +739,8 @@
     font-size: calc((100vw - 2 * var(--lado)) / 6.75);
   }
 
-  .pasarela-entrada img {
-    max-height: 24rem;
+  .ventana img {
+    height: 24rem;
     object-fit: cover;
     object-position: 60% 55%;
   }
@@ -692,8 +772,21 @@
   background: var(--noche);
 }
 
+/* El llano tapa a la montaña de a poco, sin una línea de corte. */
+.llano::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: clamp(4rem, 9vw, 8rem);
+  background: linear-gradient(transparent, var(--noche));
+  content: "";
+  pointer-events: none;
+}
+
 .llano-puente {
   position: relative;
+  overflow: hidden;
   margin: 0;
 }
 
@@ -785,12 +878,6 @@
   width: 13rem;
   height: auto;
   transform: translateY(1.5rem);
-  transition: transform 6s cubic-bezier(0.3, 0, 0.3, 1);
-}
-
-/* Alguien empezó a escribir: el perezoso se estira para leer. Con calma. */
-.carta:focus-within .carta-perezoso {
-  transform: translateY(-2.5rem);
 }
 
 .carta-hoja {
