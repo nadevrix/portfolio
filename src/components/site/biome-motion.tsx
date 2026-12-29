@@ -10,6 +10,7 @@ import { useEffect } from "react";
  * movimiento", la página se lee entera y quieta.
  */
 function watchArrivals() {
+  if (!("IntersectionObserver" in window)) return () => {};
   const waiting = Array.from(
     document.querySelectorAll<HTMLElement>("[data-llega]"),
   ).filter(
@@ -28,12 +29,28 @@ function watchArrivals() {
         order += 1;
       }
     },
-    { rootMargin: "100000px 0px -10% 0px" },
+    { rootMargin: "0px 0px -10% 0px" },
   );
   for (const node of waiting) observer.observe(node);
 
+  // Red de seguridad: si algún navegador no avisa, lo que ya está a la vista o
+  // quedó arriba se muestra igual. Nada puede quedarse invisible.
+  const rescue = () => {
+    for (const node of waiting) {
+      if (node.dataset.llega !== "espera") continue;
+      if (node.getBoundingClientRect().top < window.innerHeight) {
+        observer.unobserve(node);
+        node.dataset.llega = "ya";
+      }
+    }
+  };
+  window.addEventListener("scroll", rescue, { passive: true });
+  const timer = window.setInterval(rescue, 1500);
+
   return () => {
     observer.disconnect();
+    window.removeEventListener("scroll", rescue);
+    window.clearInterval(timer);
     for (const node of waiting) node.dataset.llega = "ya";
   };
 }

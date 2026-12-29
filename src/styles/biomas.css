@@ -269,7 +269,9 @@
 .b-seccion {
   position: relative;
   isolation: isolate;
-  overflow: clip;
+  /* `hidden` y no `clip`: los navegadores viejos de celular ignoran `clip` y
+     las capas que sobresalen ensanchan la página. */
+  overflow: hidden;
   padding: clamp(4.5rem, 9vw, 8rem) var(--b-lado);
   background-color: var(--b-negro);
 }
@@ -329,7 +331,9 @@
   --py: 0;
   position: relative;
   isolation: isolate;
-  overflow: clip;
+  /* `hidden` y no `clip`: los navegadores viejos de celular ignoran `clip` y
+     las capas que sobresalen ensanchan la página. */
+  overflow: hidden;
   display: grid;
   grid-template-rows: 1fr auto;
   gap: clamp(1rem, 2.2vh, 1.8rem);
@@ -1419,9 +1423,14 @@
     order: 5;
     margin-top: 0;
   }
+  /* El lema va al lado de la foto, nunca encima de la cara. */
   .b-lema {
-    top: 16%;
-    right: -52%;
+    top: 34%;
+    right: auto;
+    left: 104%;
+    width: max-content;
+    /* Lo que queda de pantalla a la derecha de la foto. */
+    max-width: calc(94vw - 104% - 2.6rem);
     font-size: 0.86rem;
   }
   .b-lugar,
@@ -1453,6 +1462,180 @@
   }
   .b-buzo {
     right: -1rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Celulares y pantallas raras                                          */
+/* ------------------------------------------------------------------ */
+
+/* Nada puede ensanchar la página, pase lo que pase adentro. */
+body {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* La etiqueta del lugar siempre queda encima del oso. */
+.b-lugar {
+  z-index: 2;
+}
+.b-oso {
+  z-index: 1;
+}
+
+/* Tableta de pie: el contenido va centrado y no pegado arriba. */
+@media (min-width: 761px) {
+  .b-portada-cuerpo {
+    align-self: center;
+  }
+}
+
+/* Menú del celular: tablas de pizarra grandes, fáciles de tocar. */
+@media (max-width: 899px) {
+  .sitio .menu > button {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 0;
+    border-radius: 0.6rem;
+    color: var(--b-crema);
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+    background:
+      linear-gradient(rgb(255 255 255 / 0.16), rgb(0 0 0 / 0.2)),
+      url("/bio/pizarra.webp") center / 14rem;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      inset 0 -2px 3px rgb(0 0 0 / 0.5),
+      0 3px 0 #050506,
+      0 6px 10px rgb(0 0 0 / 0.4);
+  }
+  .sitio .menu > button:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+  .sitio .menu nav:not([hidden]) {
+    gap: 0.6rem;
+    padding: 0.9rem var(--b-lado) 1.4rem;
+    background:
+      linear-gradient(rgb(11 11 13 / 0.82), rgb(11 11 13 / 0.94)),
+      url("/bio/pizarra.webp") center / 22rem;
+    box-shadow: 0 1.6rem 2.4rem rgb(0 0 0 / 0.65);
+  }
+  .sitio .menu nav a {
+    padding: 0.95rem 1.1rem;
+    border: 0;
+    border-radius: 0.7rem;
+    color: var(--b-crema);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+    background:
+      linear-gradient(rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.22)),
+      url("/bio/pizarra.webp") center / 18rem;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      inset 0 -2px 3px rgb(0 0 0 / 0.5),
+      0 4px 0 #050506;
+    animation: b-sube 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+    animation-delay: calc(var(--orden, 0) * 45ms);
+  }
+  .sitio .menu nav a:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+}
+
+/* Celulares bajos (unos 640 px de alto): todo más compacto para que las tres
+   cifras entren sin bajar. */
+@media (max-width: 760px) and (max-height: 720px) {
+  .b-portada {
+    gap: 0.6rem;
+    padding-top: 0.7rem;
+    padding-bottom: 0.9rem;
+  }
+  .b-portada-cuerpo {
+    gap: 0.5rem;
+  }
+  .b-retrato {
+    width: min(40vw, 21vh);
+  }
+  .sitio .b-nombre {
+    font-size: min(13.4vw, 7.6vh);
+    margin-top: -0.7rem;
+  }
+  .b-linea {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+  }
+  .b-acciones .b-btn {
+    min-height: 2.6rem;
+  }
+  .b-placa {
+    padding: 0.4rem 0.4rem;
+  }
+}
+
+/* Celulares muy angostos. */
+@media (max-width: 350px) {
+  .b-cifras {
+    gap: 0.35rem;
+  }
+  .b-placa span {
+    font-size: 0.62rem;
+  }
+  .b-lema {
+    font-size: 0.74rem;
+  }
+  .b-acciones {
+    gap: 0.5rem;
+  }
+  .b-acciones .b-btn {
+    padding-inline: 0.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Celular acostado: dos columnas angostas y las cifras debajo. */
+@media (max-height: 520px) and (min-width: 600px) {
+  .b-portada {
+    min-height: 0;
+  }
+  .b-portada-cuerpo {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
+    align-items: center;
+  }
+  .b-portada-texto {
+    display: block;
+  }
+  .sitio .b-nombre {
+    font-size: min(7vw, 15vh);
+    margin-top: 0;
+  }
+  .b-retrato {
+    width: min(100%, 15rem, 62vh);
+    margin: 0;
+    justify-self: center;
+  }
+  .b-linea {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.98rem;
+  }
+  .b-acciones {
+    margin-top: 0.6rem;
+  }
+  .b-lema {
+    top: -4%;
+    right: -6%;
+  }
+  .b-lugar,
+  .b-oso {
+    display: block;
   }
 }
 
