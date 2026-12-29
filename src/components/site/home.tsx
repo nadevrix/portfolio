@@ -48,7 +48,7 @@ const copy = {
     facts: [
       [
         "Estudio",
-        "Técnico Superior en Electrónica e Ingeniería de Sistemas, en la Escuela Militar de Ingeniería.",
+        "Ingeniería de Sistemas y Técnico Superior en Electrónica, en la Escuela Militar de Ingeniería.",
       ],
       [
         "Trabajo con",
@@ -59,10 +59,6 @@ const copy = {
         "Español (nativo). Inglés: lo leo y lo escribo para trabajar; mi conversación es básica.",
       ],
     ],
-    community: "Comunidad",
-    communityText:
-      "Figuro como host en Luma de dos eventos Web3 en Santa Cruz:",
-    communityAnd: "y",
     chess: "Fuera del código",
     chessText: "Ajedrez. Título Arena Candidate Master de",
     cv: "Descargar mi CV (PDF)",
@@ -106,7 +102,7 @@ const copy = {
     facts: [
       [
         "Studying",
-        "Electronics (Técnico Superior) and Systems Engineering, at Escuela Militar de Ingeniería.",
+        "Systems Engineering and Electronics (Técnico Superior), at Escuela Militar de Ingeniería.",
       ],
       [
         "I work with",
@@ -117,10 +113,6 @@ const copy = {
         "Spanish (native). English: I read and write it for work; my spoken English is basic.",
       ],
     ],
-    community: "Community",
-    communityText:
-      "I'm listed as a host on Luma for two Web3 events in Santa Cruz:",
-    communityAnd: "and",
     chess: "Outside of code",
     chessText: "Chess. Arena Candidate Master title,",
     cv: "Download my CV (PDF)",
@@ -406,20 +398,6 @@ export function About({ locale }: { locale: Locale }) {
             <dd>{text}</dd>
           </div>
         ))}
-        <div data-llega>
-          <dt>{t.community}</dt>
-          <dd>
-            {t.communityText}{" "}
-            <a href="https://luma.com/rnfuh5g6" target="_blank" rel="noreferrer">
-              Stellar Meet Up SCZ
-            </a>{" "}
-            {t.communityAnd}{" "}
-            <a href="https://luma.com/3nab3drv" target="_blank" rel="noreferrer">
-              Aleph Hackathon Santa Cruz #3
-            </a>
-            .
-          </dd>
-        </div>
         <div data-llega>
           <dt>{t.chess}</dt>
           <dd>
