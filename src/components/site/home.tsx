@@ -192,10 +192,10 @@ function Cover({ locale }: { locale: Locale }) {
         <div className="b-retrato">
           <Image
             className="b-retrato-foto"
-            src="/bio/rodrigo.webp"
+            src="/bio/rodrigo-foto.webp"
             alt={t.portrait}
-            width={920}
-            height={891}
+            width={460}
+            height={460}
             priority
             sizes="(max-width: 760px) 56vw, 420px"
           />
