@@ -10,7 +10,7 @@ export default async function LocalePage({
   return (
     <Home
       locale={await readLocale(params)}
-      contactEnabled={isContactConfigured()}
+      contactEnabled={await isContactConfigured()}
     />
   );
 }

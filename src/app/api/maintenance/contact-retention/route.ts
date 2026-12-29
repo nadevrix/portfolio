@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { pruneExpiredAdminAuth } from "@/auth/admin";
+import { getDatabaseErrorReason } from "@/db/errors";
 import { pruneExpiredContactInquiries } from "@/db/inquiries";
 
 export const dynamic = "force-dynamic";
@@ -34,10 +35,7 @@ export async function GET(request: Request) {
     );
   } catch (error) {
     console.error("[contact-retention] Cleanup failed", {
-      code:
-        error && typeof error === "object" && "code" in error
-          ? error.code
-          : "unknown",
+      reason: getDatabaseErrorReason(error),
     });
     return Response.json({ ok: false }, { status: 503 });
   }

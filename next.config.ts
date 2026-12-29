@@ -1,4 +1,10 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
+
+// `next dev` runs outside Workers: this lends it the local D1 of wrangler.jsonc.
+if (process.env.NODE_ENV === "development") {
+  void initOpenNextCloudflareForDev();
+}
 
 const nextConfig: NextConfig = {
   experimental: {

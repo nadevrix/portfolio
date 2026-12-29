@@ -1,6 +1,12 @@
-import { neon } from "@neondatabase/serverless";
-import { eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/neon-http";
+/**
+ * Loads the reviewed projects of src/data/projects.ts into D1. It only touches
+ * the project tables: contact messages and arcade scores are never read here.
+ *
+ *   npm run db:seed:local     the copy used by the build and the preview
+ *   npm run db:seed:remote    the real database
+ */
+import { eq, type Query } from "drizzle-orm";
+import { drizzle, type AnyD1Database } from "drizzle-orm/d1";
 import { projects } from "../src/data/projects.ts";
 import {
   portfolioProjects,
@@ -10,14 +16,30 @@ import {
   projectTechnologies,
   technologies,
 } from "../src/db/schema.ts";
+import {
+  executeStatements,
+  queryRows,
+  readTarget,
+  toLiteral,
+} from "./d1.mjs";
 
-const connectionString = process.env.DATABASE_URL;
+const target = readTarget();
 
-if (!connectionString) {
-  throw new Error("DATABASE_URL is required to seed the portfolio database");
+// A script has no D1 binding. Drizzle only writes the SQL here, and Wrangler
+// runs it in one go, so a failed seed leaves the previous content in place.
+const db = drizzle({} as AnyD1Database);
+const statements: string[] = [];
+
+function add(query: { toSQL(): Query }) {
+  const { sql, params } = query.toSQL();
+  const parts = sql.split("?");
+  if (parts.length !== params.length + 1) {
+    throw new Error("Unexpected placeholder in a generated query");
+  }
+  statements.push(
+    parts.reduce((text, part, index) => text + toLiteral(params[index - 1]) + part),
+  );
 }
-
-const db = drizzle({ client: neon(connectionString) });
 
 function technologyId(label: string) {
   return label
@@ -58,91 +80,110 @@ for (const [projectIndex, project] of projects.entries()) {
     updatedAt: now,
   };
 
-  await db
-    .insert(portfolioProjects)
-    .values(projectValues)
-    .onConflictDoUpdate({
-      target: portfolioProjects.id,
-      set: projectValues,
-    });
+  add(
+    db
+      .insert(portfolioProjects)
+      .values(projectValues)
+      .onConflictDoUpdate({
+        target: portfolioProjects.id,
+        set: projectValues,
+      }),
+  );
 
-  await db.delete(projectLinks).where(eq(projectLinks.projectId, project.id));
-  await db
-    .delete(projectContributions)
-    .where(eq(projectContributions.projectId, project.id));
-  await db
-    .delete(projectArchitecture)
-    .where(eq(projectArchitecture.projectId, project.id));
-  await db
-    .delete(projectTechnologies)
-    .where(eq(projectTechnologies.projectId, project.id));
+  add(db.delete(projectLinks).where(eq(projectLinks.projectId, project.id)));
+  add(
+    db
+      .delete(projectContributions)
+      .where(eq(projectContributions.projectId, project.id)),
+  );
+  add(
+    db
+      .delete(projectArchitecture)
+      .where(eq(projectArchitecture.projectId, project.id)),
+  );
+  add(
+    db
+      .delete(projectTechnologies)
+      .where(eq(projectTechnologies.projectId, project.id)),
+  );
 
   if (project.links.length > 0) {
-    await db.insert(projectLinks).values(
-      project.links.map((link, sortOrder) => ({
-        projectId: project.id,
-        labelEs: link.label.es,
-        labelEn: link.label.en,
-        href: link.href,
-        sortOrder,
-      })),
+    add(
+      db.insert(projectLinks).values(
+        project.links.map((link, sortOrder) => ({
+          projectId: project.id,
+          labelEs: link.label.es,
+          labelEn: link.label.en,
+          href: link.href,
+          sortOrder,
+        })),
+      ),
     );
   }
 
   if (project.caseStudy.contributions.length > 0) {
-    await db.insert(projectContributions).values(
-      project.caseStudy.contributions.map((contribution, sortOrder) => ({
-        projectId: project.id,
-        textEs: contribution.es,
-        textEn: contribution.en,
-        sortOrder,
-      })),
+    add(
+      db.insert(projectContributions).values(
+        project.caseStudy.contributions.map((contribution, sortOrder) => ({
+          projectId: project.id,
+          textEs: contribution.es,
+          textEn: contribution.en,
+          sortOrder,
+        })),
+      ),
     );
   }
 
   if (project.caseStudy.architecture.length > 0) {
-    await db.insert(projectArchitecture).values(
-      project.caseStudy.architecture.map((architecture, sortOrder) => ({
-        projectId: project.id,
-        textEs: architecture.es,
-        textEn: architecture.en,
-        sortOrder,
-      })),
+    add(
+      db.insert(projectArchitecture).values(
+        project.caseStudy.architecture.map((architecture, sortOrder) => ({
+          projectId: project.id,
+          textEs: architecture.es,
+          textEn: architecture.en,
+          sortOrder,
+        })),
+      ),
     );
   }
 
   for (const [sortOrder, label] of project.stack.entries()) {
     const id = technologyId(label);
 
-    await db
-      .insert(technologies)
-      .values({ id, label, updatedAt: now })
-      .onConflictDoUpdate({
-        target: technologies.id,
-        set: { label, updatedAt: now },
-      });
+    add(
+      db
+        .insert(technologies)
+        .values({ id, label, updatedAt: now })
+        .onConflictDoUpdate({
+          target: technologies.id,
+          set: { label, updatedAt: now },
+        }),
+    );
 
-    await db.insert(projectTechnologies).values({
-      projectId: project.id,
-      technologyId: id,
-      sortOrder,
-    });
+    add(
+      db.insert(projectTechnologies).values({
+        projectId: project.id,
+        technologyId: id,
+        sortOrder,
+      }),
+    );
   }
 
-  await db
-    .update(portfolioProjects)
-    .set({ published: true, updatedAt: new Date() })
-    .where(eq(portfolioProjects.id, project.id));
+  add(
+    db
+      .update(portfolioProjects)
+      .set({ published: true, updatedAt: new Date() })
+      .where(eq(portfolioProjects.id, project.id)),
+  );
 }
 
-const publishedProjects = await db
-  .select({ id: portfolioProjects.id })
-  .from(portfolioProjects)
-  .where(eq(portfolioProjects.published, true));
+executeStatements(target, statements);
 
-const missingProjects = projects.filter(
-  (project) => !publishedProjects.some((row) => row.id === project.id),
-);
+const publishedIds = queryRows(
+  target,
+  "SELECT id FROM projects WHERE published = 1",
+).map((row) => row.id);
+const missingProjects = projects.filter(({ id }) => !publishedIds.includes(id));
 
 if (missingProjects.length > 0) {
   throw new Error(
@@ -152,4 +193,6 @@ if (missingProjects.length > 0) {
   );
 }
 
-console.log(`Portfolio seed complete: ${publishedProjects.length} projects.`);
+console.log(
+  `Portfolio seed complete (${target}): ${publishedIds.length} projects.`,
+);

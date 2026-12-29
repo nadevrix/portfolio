@@ -1,13 +1,10 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { neon } from "@neondatabase/serverless";
+import { executeStatements, toLiteral } from "./d1.mjs";
 
 const apiBase = process.env.ARCADE_TEST_API ?? "http://127.0.0.1:3000/api/arcade";
 const origin = process.env.ARCADE_TEST_ORIGIN ?? "http://127.0.0.1:4173";
-const connectionString = process.env.DATABASE_URL;
-assert.ok(connectionString, "DATABASE_URL is required for smoke-test cleanup");
-const sql = neon(connectionString);
 const alias = `test_${randomBytes(5).toString("hex")}`;
 const testAddress = `198.51.100.${1 + (randomBytes(1)[0] % 250)}`;
 let playerId;
@@ -254,7 +251,10 @@ try {
   );
 } finally {
   if (playerId) {
-    await sql`DELETE FROM arcade_runs WHERE player_id = ${playerId}`;
-    await sql`DELETE FROM arcade_players WHERE id = ${playerId}`;
+    // Meant for a local server (dev or preview), which writes to the local D1.
+    executeStatements("local", [
+      `DELETE FROM arcade_runs WHERE player_id = ${toLiteral(playerId)}`,
+      `DELETE FROM arcade_players WHERE id = ${toLiteral(playerId)}`,
+    ]);
   }
 }

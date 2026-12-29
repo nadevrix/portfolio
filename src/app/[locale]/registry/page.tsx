@@ -18,7 +18,7 @@ const copy = {
     planned: "Todavía no desplegada",
     layers: [
       ["La página", "Next.js en Vercel, en español y en inglés."],
-      ["Los datos", "PostgreSQL con Drizzle: proyectos, mensajes y puntajes."],
+      ["Los datos", "Cloudflare D1 con Drizzle: proyectos, mensajes y puntajes."],
       [
         "La prueba en la red",
         "Arbitrum Stylus en red de prueba, solo para los puntajes de HashRush que alguien elija publicar.",
@@ -36,7 +36,7 @@ const copy = {
     planned: "Not deployed yet",
     layers: [
       ["The page", "Next.js on Vercel, in Spanish and English."],
-      ["The data", "PostgreSQL with Drizzle: projects, messages and scores."],
+      ["The data", "Cloudflare D1 with Drizzle: projects, messages and scores."],
       [
         "The on-chain proof",
         "Arbitrum Stylus on a test network, only for the HashRush scores someone chooses to publish.",

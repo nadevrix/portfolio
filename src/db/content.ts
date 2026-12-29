@@ -5,7 +5,8 @@ import {
   type Project,
   type ProjectCategory,
 } from "@/data/projects";
-import { getDatabase, isDatabaseConfigured } from "./client";
+import { getDatabaseAsync } from "./client";
+import { getDatabaseErrorReason } from "./errors";
 import {
   portfolioProjects,
   projectArchitecture,
@@ -16,7 +17,7 @@ import {
 } from "./schema";
 
 async function loadDatabaseProjects(): Promise<Project[]> {
-  const db = getDatabase();
+  const db = await getDatabaseAsync();
   const [projectRows, linkRows, contributionRows, architectureRows, stackRows] =
     await Promise.all([
       db
@@ -117,11 +118,9 @@ export type PortfolioContent = {
 };
 
 export async function getPortfolioContent(): Promise<PortfolioContent> {
-  if (!isDatabaseConfigured()) {
-    return { projects: staticProjects, source: "static" };
-  }
-
   try {
+    // Asked even when there is no database: going through the cache is what makes
+    // a prerendered page expire. Skipping it would freeze the fallback in place.
     const databaseProjects = await getCachedDatabaseProjects();
     const hasCompleteBaseline = staticProjects.every((staticProject) =>
       databaseProjects.some(
@@ -133,8 +132,9 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
       ? { projects: databaseProjects, source: "database" }
       : { projects: staticProjects, source: "static" };
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unknown error";
-    console.error(`[portfolio-db] Static fallback enabled: ${message}`);
+    console.error(
+      `[portfolio-db] Static fallback enabled: ${getDatabaseErrorReason(error)}`,
+    );
     return { projects: staticProjects, source: "static" };
   }
 }

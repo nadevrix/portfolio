@@ -5,6 +5,7 @@ import { and, count, eq, gt, lt } from "drizzle-orm";
 import { ArcadeHttpError } from "@/arcade/http";
 import { getDatabase } from "@/db/client";
 import { arcadeApiEvents, arcadePlayers } from "@/db/schema";
+import { getClientAddress } from "@/lib/client-address";
 
 type ArcadeAction = "profile" | "submit";
 const limits: Record<ArcadeAction, { maximum: number; windowMs: number }> = {
@@ -17,15 +18,6 @@ function sha256(value: string) {
   return createHash("sha256").update(value).digest("hex");
 }
 
-function getRequestAddress(request: Request) {
-  return (
-    request.headers.get("cf-connecting-ip") ??
-    request.headers.get("x-real-ip") ??
-    request.headers.get("x-forwarded-for")?.split(",", 1)[0]?.trim() ??
-    "unknown"
-  );
-}
-
 function getArcadeSalt() {
   const salt = process.env.CONTACT_HASH_SALT;
   if (!salt || salt.length < 32) throw new Error("CONTACT_HASH_SALT is not configured");
@@ -34,7 +26,7 @@ function getArcadeSalt() {
 
 export function arcadeRequestFingerprint(request: Request) {
   return createHmac("sha256", getArcadeSalt())
-    .update(`arcade:v1:${getRequestAddress(request)}`)
+    .update(`arcade:v1:${getClientAddress(request.headers)}`)
     .digest("hex");
 }
 

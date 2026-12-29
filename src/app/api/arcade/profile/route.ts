@@ -5,6 +5,7 @@ import {
   hashArcadeProfileToken,
 } from "@/arcade/security";
 import { getDatabase, isDatabaseConfigured } from "@/db/client";
+import { isUniqueViolation } from "@/db/errors";
 import { arcadePlayers } from "@/db/schema";
 
 export const dynamic = "force-dynamic";
@@ -24,15 +25,6 @@ function normalizeAlias(value: unknown) {
     );
   }
   return { alias, aliasKey: alias.toLocaleLowerCase("en-US") };
-}
-
-function isUniqueViolation(error: unknown) {
-  return Boolean(
-    error &&
-      typeof error === "object" &&
-      "code" in error &&
-      error.code === "23505",
-  );
 }
 
 export function OPTIONS(request: Request) {

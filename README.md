@@ -12,7 +12,7 @@ that place, and the poster type gets wider as you go down.
 | What | Where |
 | --- | --- |
 | Services, products and results | `src/data/showcase.ts` (code only, no seed needed) |
-| Project archive | `src/data/projects.ts`, served from the database after `npm run db:seed` |
+| Project archive | `src/data/projects.ts`, served from the database after `npm run db:seed:remote` |
 | Photos and their credits | `src/data/photos.ts`, files in `public/fotos/` |
 | One page per result, with its own canonical URL | `/es/proof/scf-45`, `/es/proof/the-bridge`, `/es/proof/dev3pack` (and `/en`) |
 | Styles | `src/styles/`, private area in `src/app/[locale]/admin/admin.css` |
@@ -25,13 +25,12 @@ After changing a credit, run `node scripts/credits.ts` to rewrite
 - Next.js 16 with App Router
 - React 19 and TypeScript
 - Tailwind CSS 4
-- Neon PostgreSQL with Drizzle ORM
-- Vercel-ready deployment
+- Cloudflare D1 with Drizzle ORM
+- Cloudflare Workers through OpenNext, behind a Pages project
 
 A small Stellar/Soroban registry remains planned for selected project
-attestations. Database credentials are optional: when `DATABASE_URL` is absent,
-empty, or temporarily unavailable, the public application uses its reviewed
-static content automatically.
+attestations. When the database is missing or temporarily unavailable, the public
+application uses its reviewed static content automatically.
 
 ## Getting started
 
@@ -40,6 +39,8 @@ development server:
 
 ```bash
 npm ci
+npm run db:migrate:local
+npm run db:seed:local
 npm run dev
 ```
 
@@ -47,48 +48,59 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Database
 
-The codebase-first schema covers profiles, social links, localized projects,
-contributors, technologies, evidence, deployments, and future chain
-attestations. SQL migrations are committed under `drizzle/`.
+The data lives in Cloudflare D1 (SQLite), in the database `nadevrix-portfolio`.
+There is no connection string: the Worker gets it as the binding `DB`, declared
+in `wrangler.jsonc`. The schema is `src/db/schema.ts`, its migrations are in
+`drizzle-d1/`, and they are applied by Wrangler, not by Drizzle.
 
-1. Create a Neon project and copy its pooled connection string.
-2. Copy `.env.example` to `.env.local` and replace the placeholder locally.
-3. Confirm that `.env.local` points to the intended Neon branch.
-4. Validate the migration, apply it, and load the reviewed public content:
+| Command | What it does |
+| --- | --- |
+| `npm run db:generate` | Writes a new migration after a change in the schema |
+| `npm run db:migrate:local` / `db:migrate:remote` | Applies the pending migrations |
+| `npm run db:seed:local` / `db:seed:remote` | Loads `src/data/projects.ts` |
 
-```bash
-npm run db:check
-npm run db:migrate
-npm run db:seed
-```
+"Local" is a copy on this computer, under `.wrangler/state`. `npm run dev`, the
+preview and the build use it. "Remote" is the real database and needs a
+Wrangler session (`npx wrangler login`).
 
-The seed is idempotent. A project is marked as published only after its links,
-contributions, architecture, and technologies have been written. The application
-keeps using the complete reviewed static catalog if the database is unavailable
-or contains only a partial baseline.
+Things to know before touching it:
 
-Never expose the connection string with a `NEXT_PUBLIC_` prefix and never commit
-an `.env.local` file. Vercel should receive `DATABASE_URL` through Project
-Settings → Environment Variables. A redeploy is required after adding it.
+- Do not run `drizzle-kit push`. The same database holds the `revalidations`
+  table of OpenNext, which is not in our schema, and `push` would drop it.
+- D1 has no interactive transactions. Writes that must go together use
+  `db.batch([...])`.
+- Use `getDatabase()` in route handlers, server actions and dynamic pages, and
+  `getDatabaseAsync()` in anything a prerendered page can reach. Never keep the
+  client in a global variable; `src/db/client.ts` explains why.
+- Dates are integers in milliseconds. Drizzle converts them to `Date`.
+
+The seed is idempotent and runs all or nothing. The application keeps using the
+complete reviewed static catalog if the database is unavailable or contains only
+a partial baseline.
+
+Until December 2026 this was a Neon (Postgres) database. Its migrations stay in
+`drizzle-postgres-legacy/` as history and are not applied anywhere.
+`scripts/migrate-neon-to-d1.ts` made the copy of the visitors' data and can go
+once the Neon project is closed.
 
 ## Contact intake
 
-The bilingual contact form writes validated requests to Neon through a Server
+The bilingual contact form writes validated requests to D1 through a Server
 Action. It uses a honeypot, HMAC-based rate limiting, hourly deduplication, and
-stores no raw IP address. Requests expire after 90 days; a daily authenticated
-Vercel Cron removes expired rows through the private retention endpoint.
+stores no raw IP address. Requests expire after 90 days; a daily Cron
+Trigger (`custom-worker.ts`) removes expired rows through the private retention
+endpoint.
 
-Set these server-only variables in Vercel Production and Preview:
+Set these two Worker secrets with `npx wrangler secret put <NAME>`, and the same
+names in `.env.local` for the build:
 
-- `DATABASE_URL`: the rotated pooled Neon connection string;
-- `CONTACT_HASH_SALT`: a random secret of at least 32 characters.
+- `CONTACT_HASH_SALT`: a random secret of at least 32 characters;
+- `CRON_SECRET`: a separate random secret of at least 16 characters, sent as a
+  Bearer token by the daily cleanup job.
 
-Set `CRON_SECRET`, a separate random secret of at least 16 characters, in
-Production. Vercel sends it automatically as a Bearer token when invoking the
-daily cleanup job.
-
-The form renders as unavailable unless both the database URL and contact hash
-salt are configured. `CRON_SECRET` authorizes only the scheduled cleanup route.
+The form renders as unavailable unless both the D1 binding and the contact hash
+salt are present. The pages that show it are prerendered, so the salt has to be
+there during the build too. `CRON_SECRET` authorizes only the scheduled cleanup route.
 
 ## Private administration
 
@@ -104,13 +116,13 @@ Create the GitHub OAuth App with:
 - Authorization callback URL:
   `https://nadevrix.dpdns.org/api/auth/github/callback`
 
-The public site lives at `https://nadevrix.vercel.app` (`SITE_URL`), but the
+The public site lives at `https://nadevrix.pages.dev` (`SITE_URL`), but the
 panel still signs in through `https://nadevrix.dpdns.org`, the address registered
 in the OAuth App. Signing in from the public address first sends you to that one,
 because the session cookies belong to a single host. To move the panel, change
 the callback in the OAuth App and set `ADMIN_URL` to the same origin, together.
 
-Then configure these server-only Vercel Production variables:
+Then configure these as Worker secrets:
 
 - `GITHUB_OAUTH_CLIENT_ID`
 - `GITHUB_OAUTH_CLIENT_SECRET`
@@ -144,5 +156,18 @@ Team roles may use project-owned documentation.
 
 ## Deployment
 
-Vercel is the primary deployment target. Render is reserved for a future
-long-running indexer or worker if the on-chain integration needs one.
+```bash
+npm run db:migrate:remote   # only if there are new migrations
+npm run db:seed:remote      # only if src/data/projects.ts changed
+npm run cf:deploy
+```
+
+`cf:deploy` builds the site, publishes the Worker `nadevrix-site` and then the
+Pages project `nadevrix`, which is the public address and forwards to the Worker.
+
+The build cannot reach the real database. `cf:build` first migrates and seeds the
+local D1 and prerenders the pages from it; if that fails, the pages come from the
+static catalog. Either way the live site reads the real database again as each
+page refreshes, five minutes later at most.
+
+To try a build before publishing it, run `npm run cf:preview`.

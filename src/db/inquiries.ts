@@ -4,7 +4,13 @@ import { createHmac } from "node:crypto";
 import { and, count, eq, gte, lt } from "drizzle-orm";
 import { headers } from "next/headers";
 import type { Locale } from "@/data/projects";
-import { getDatabase, isDatabaseConfigured } from "./client";
+import { getClientAddress } from "@/lib/client-address";
+import {
+  getDatabase,
+  isDatabaseConfigured,
+  isDatabaseConfiguredAsync,
+} from "./client";
+import { getDatabaseErrorReason, isUniqueViolation } from "./errors";
 import { contactInquiries } from "./schema";
 
 const inquiryTypes = ["product", "collaboration", "web3", "other"] as const;
@@ -112,16 +118,12 @@ function hmac(value: string, salt: string) {
   return createHmac("sha256", salt).update(value).digest("hex");
 }
 
-function getErrorCode(error: unknown): string | undefined {
-  if (!error || typeof error !== "object" || !("code" in error)) return;
-  return typeof error.code === "string" ? error.code : undefined;
-}
-
-export function isContactConfigured() {
+/** Async because the pages that show the form are prerendered. */
+export async function isContactConfigured() {
   return (
-    isDatabaseConfigured() &&
     typeof process.env.CONTACT_HASH_SALT === "string" &&
-    process.env.CONTACT_HASH_SALT.length >= 32
+    process.env.CONTACT_HASH_SALT.length >= 32 &&
+    (await isDatabaseConfiguredAsync())
   );
 }
 
@@ -147,14 +149,7 @@ export async function createContactInquiry(
     return { status: "error", message: t.unavailable };
   }
 
-  const requestHeaders = await headers();
-  const forwardedFor = requestHeaders.get("x-forwarded-for");
-  const clientAddress =
-    // Cloudflare sets this header itself; a visitor cannot forge it.
-    requestHeaders.get("cf-connecting-ip") ||
-    forwardedFor?.split(",")[0]?.trim() ||
-    requestHeaders.get("x-real-ip") ||
-    "unknown";
+  const clientAddress = getClientAddress(await headers());
   const now = new Date();
   const normalizedEmail = validated.value.email;
   const rateLimitSubject =
@@ -198,12 +193,12 @@ export async function createContactInquiry(
 
     return { status: "success", message: t.success };
   } catch (error) {
-    if (getErrorCode(error) === "23505") {
+    if (isUniqueViolation(error)) {
       return { status: "success", message: t.success };
     }
 
     console.error("[contact] Inquiry write failed", {
-      code: getErrorCode(error) ?? "unknown",
+      reason: getDatabaseErrorReason(error),
     });
     return { status: "error", message: t.unavailable };
   }
@@ -211,7 +206,7 @@ export async function createContactInquiry(
 
 export async function pruneExpiredContactInquiries(now = new Date()) {
   if (!isDatabaseConfigured()) {
-    throw new Error("DATABASE_URL is not configured");
+    throw new Error("The D1 binding DB is not configured");
   }
 
   const deleted = await getDatabase()

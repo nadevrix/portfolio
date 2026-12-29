@@ -47,7 +47,7 @@ export default async function ContactPage({ params }: PageProps) {
       </header>
       <div className="contenido contacto">
         <About locale={locale} />
-        <ContactPlate locale={locale} enabled={isContactConfigured()} />
+        <ContactPlate locale={locale} enabled={await isContactConfigured()} />
       </div>
     </SiteShell>
   );

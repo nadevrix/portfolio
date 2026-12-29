@@ -1,100 +1,110 @@
+import { sql } from "drizzle-orm";
 import {
-  bigint,
-  boolean,
   index,
   integer,
-  jsonb,
-  pgEnum,
-  pgTable,
   primaryKey,
-  serial,
+  sqliteTable,
   text,
-  timestamp,
   uniqueIndex,
-  uuid,
-} from "drizzle-orm/pg-core";
+} from "drizzle-orm/sqlite-core";
 
-export const ownershipEnum = pgEnum("project_ownership", [
+/*
+ * Cloudflare D1 (SQLite) has four storage types, so the richer ones live here:
+ * - dates are integers in milliseconds since 1970 (UTC), and compare as numbers;
+ * - booleans are 0 or 1, JSON is text, and UUIDs are text made by the app;
+ * - each list below is checked by TypeScript, not by the database: validate any
+ *   outside value before writing it.
+ */
+
+export const ownershipValues = [
   "independent",
   "team",
-]);
+] as const;
 
-export const categoryEnum = pgEnum("project_category", [
+export const categoryValues = [
   "products",
   "protocols",
   "games",
   "infrastructure",
   "agents",
   "applications",
-]);
+] as const;
 
-export const evidenceTypeEnum = pgEnum("evidence_type", [
+export const evidenceTypeValues = [
   "repository",
   "deployment",
   "award",
   "documentation",
   "contract",
   "transaction",
-]);
+] as const;
 
-export const deploymentEnvironmentEnum = pgEnum("deployment_environment", [
+export const deploymentEnvironmentValues = [
   "demo",
   "testnet",
   "mainnet_demo",
   "production",
-]);
+] as const;
 
-export const verificationStatusEnum = pgEnum("verification_status", [
+export const verificationStatusValues = [
   "planned",
   "pending",
   "verified",
   "failed",
-]);
+] as const;
 
-export const arcadeGameEnum = pgEnum("arcade_game", [
+export const arcadeGameValues = [
   "labyrinth",
   "raylab",
   "colony",
   "hashrush",
   "pixelforge",
-]);
+] as const;
 
-export const arcadePlayerStatusEnum = pgEnum("arcade_player_status", [
+export const arcadePlayerStatusValues = [
   "active",
   "hidden",
   "banned",
-]);
+] as const;
 
-export const arcadeApiActionEnum = pgEnum("arcade_api_action", [
+export const arcadeApiActionValues = [
   "profile",
   "submit",
-]);
+] as const;
 
-export const contactInquiryTypeEnum = pgEnum("contact_inquiry_type", [
+export const contactInquiryTypeValues = [
   "product",
   "collaboration",
   "web3",
   "other",
-]);
+] as const;
 
-export const contactInquiryStatusEnum = pgEnum("contact_inquiry_status", [
+export const contactInquiryStatusValues = [
   "new",
   "reviewing",
   "replied",
   "archived",
   "spam",
-]);
+] as const;
+
+/** Current time in milliseconds, the same unit Drizzle writes for a `Date`. */
+const nowMs = sql`(cast(unixepoch('subsec') * 1000 as integer))`;
+
+const uuidPrimaryKey = (name: string) =>
+  text(name)
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID());
 
 const timestamps = {
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .defaultNow()
+  createdAt: integer("created_at", { mode: "timestamp_ms" })
+    .default(nowMs)
     .notNull(),
-  updatedAt: timestamp("updated_at", { withTimezone: true })
-    .defaultNow()
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+    .default(nowMs)
     .notNull(),
 };
 
-export const profiles = pgTable(
+export const profiles = sqliteTable(
   "profiles",
   {
     id: text("id").primaryKey(),
@@ -107,35 +117,35 @@ export const profiles = pgTable(
     location: text("location").notNull(),
     currentFocusEs: text("current_focus_es"),
     currentFocusEn: text("current_focus_en"),
-    available: boolean("available").default(true).notNull(),
+    available: integer("available", { mode: "boolean" }).default(true).notNull(),
     ...timestamps,
   },
   (table) => [uniqueIndex("profiles_handle_unique").on(table.handle)],
 );
 
-export const socialLinks = pgTable(
+export const socialLinks = sqliteTable(
   "social_links",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     profileId: text("profile_id")
       .notNull()
       .references(() => profiles.id, { onDelete: "cascade" }),
     label: text("label").notNull(),
     url: text("url").notNull(),
     sortOrder: integer("sort_order").default(0).notNull(),
-    published: boolean("published").default(true).notNull(),
+    published: integer("published", { mode: "boolean" }).default(true).notNull(),
     ...timestamps,
   },
   (table) => [index("social_links_profile_idx").on(table.profileId)],
 );
 
-export const portfolioProjects = pgTable(
+export const portfolioProjects = sqliteTable(
   "projects",
   {
     id: text("id").primaryKey(),
     name: text("name").notNull(),
-    ownership: ownershipEnum("ownership").notNull(),
-    category: categoryEnum("category").notNull(),
+    ownership: text("ownership", { enum: ownershipValues }).notNull(),
+    category: text("category", { enum: categoryValues }).notNull(),
     kindEs: text("kind_es").notNull(),
     kindEn: text("kind_en").notNull(),
     descriptionEs: text("description_es").notNull(),
@@ -155,8 +165,8 @@ export const portfolioProjects = pgTable(
     previewAltEs: text("preview_alt_es"),
     previewAltEn: text("preview_alt_en"),
     sortOrder: integer("sort_order").default(0).notNull(),
-    featured: boolean("featured").default(false).notNull(),
-    published: boolean("published").default(false).notNull(),
+    featured: integer("featured", { mode: "boolean" }).default(false).notNull(),
+    published: integer("published", { mode: "boolean" }).default(false).notNull(),
     ...timestamps,
   },
   (table) => [
@@ -166,10 +176,10 @@ export const portfolioProjects = pgTable(
   ],
 );
 
-export const projectLinks = pgTable(
+export const projectLinks = sqliteTable(
   "project_links",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     projectId: text("project_id")
       .notNull()
       .references(() => portfolioProjects.id, { onDelete: "cascade" }),
@@ -182,10 +192,10 @@ export const projectLinks = pgTable(
   (table) => [index("project_links_project_idx").on(table.projectId)],
 );
 
-export const projectContributions = pgTable(
+export const projectContributions = sqliteTable(
   "project_contributions",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     projectId: text("project_id")
       .notNull()
       .references(() => portfolioProjects.id, { onDelete: "cascade" }),
@@ -197,10 +207,10 @@ export const projectContributions = pgTable(
   (table) => [index("project_contributions_project_idx").on(table.projectId)],
 );
 
-export const projectArchitecture = pgTable(
+export const projectArchitecture = sqliteTable(
   "project_architecture",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     projectId: text("project_id")
       .notNull()
       .references(() => portfolioProjects.id, { onDelete: "cascade" }),
@@ -212,7 +222,7 @@ export const projectArchitecture = pgTable(
   (table) => [index("project_architecture_project_idx").on(table.projectId)],
 );
 
-export const technologies = pgTable("technologies", {
+export const technologies = sqliteTable("technologies", {
   id: text("id").primaryKey(),
   label: text("label").notNull(),
   officialUrl: text("official_url"),
@@ -220,7 +230,7 @@ export const technologies = pgTable("technologies", {
   ...timestamps,
 });
 
-export const projectTechnologies = pgTable(
+export const projectTechnologies = sqliteTable(
   "project_technologies",
   {
     projectId: text("project_id")
@@ -237,7 +247,7 @@ export const projectTechnologies = pgTable(
   ],
 );
 
-export const contributors = pgTable(
+export const contributors = sqliteTable(
   "contributors",
   {
     id: text("id").primaryKey(),
@@ -251,7 +261,7 @@ export const contributors = pgTable(
   ],
 );
 
-export const projectContributors = pgTable(
+export const projectContributors = sqliteTable(
   "project_contributors",
   {
     projectId: text("project_id")
@@ -270,21 +280,21 @@ export const projectContributors = pgTable(
   ],
 );
 
-export const contactInquiries = pgTable(
+export const contactInquiries = sqliteTable(
   "contact_inquiries",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     name: text("name").notNull(),
     email: text("email").notNull(),
     organization: text("organization"),
-    type: contactInquiryTypeEnum("type").notNull(),
+    type: text("type", { enum: contactInquiryTypeValues }).notNull(),
     message: text("message").notNull(),
     locale: text("locale").notNull(),
-    consentAt: timestamp("consent_at", { withTimezone: true }).notNull(),
+    consentAt: integer("consent_at", { mode: "timestamp_ms" }).notNull(),
     fingerprintHash: text("fingerprint_hash").notNull(),
     dedupeHash: text("dedupe_hash").notNull(),
-    status: contactInquiryStatusEnum("status").default("new").notNull(),
-    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    status: text("status", { enum: contactInquiryStatusValues }).default("new").notNull(),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
     ...timestamps,
   },
   (table) => [
@@ -301,29 +311,29 @@ export const contactInquiries = pgTable(
   ],
 );
 
-export const adminOauthStates = pgTable(
+export const adminOauthStates = sqliteTable(
   "admin_oauth_states",
   {
     stateHash: text("state_hash").primaryKey(),
     codeVerifier: text("code_verifier").notNull(),
     locale: text("locale").notNull(),
-    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .defaultNow()
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" })
+      .default(nowMs)
       .notNull(),
   },
   (table) => [index("admin_oauth_states_expires_idx").on(table.expiresAt)],
 );
 
-export const adminSessions = pgTable(
+export const adminSessions = sqliteTable(
   "admin_sessions",
   {
     tokenHash: text("token_hash").primaryKey(),
-    githubUserId: bigint("github_user_id", { mode: "number" }).notNull(),
+    githubUserId: integer("github_user_id").notNull(),
     githubLogin: text("github_login").notNull(),
-    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .defaultNow()
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" })
+      .default(nowMs)
       .notNull(),
   },
   (table) => [
@@ -332,22 +342,22 @@ export const adminSessions = pgTable(
   ],
 );
 
-export const evidence = pgTable(
+export const evidence = sqliteTable(
   "evidence",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     projectId: text("project_id")
       .notNull()
       .references(() => portfolioProjects.id, { onDelete: "cascade" }),
-    type: evidenceTypeEnum("type").notNull(),
+    type: text("type", { enum: evidenceTypeValues }).notNull(),
     titleEs: text("title_es").notNull(),
     titleEn: text("title_en").notNull(),
     sourceName: text("source_name").notNull(),
     url: text("url").notNull(),
     checksum: text("checksum"),
-    observedAt: timestamp("observed_at", { withTimezone: true }),
-    verifiedAt: timestamp("verified_at", { withTimezone: true }),
-    published: boolean("published").default(false).notNull(),
+    observedAt: integer("observed_at", { mode: "timestamp_ms" }),
+    verifiedAt: integer("verified_at", { mode: "timestamp_ms" }),
+    published: integer("published", { mode: "boolean" }).default(false).notNull(),
     ...timestamps,
   },
   (table) => [
@@ -356,29 +366,31 @@ export const evidence = pgTable(
   ],
 );
 
-export const deployments = pgTable(
+export const deployments = sqliteTable(
   "deployments",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     projectId: text("project_id")
       .notNull()
       .references(() => portfolioProjects.id, { onDelete: "cascade" }),
-    environment: deploymentEnvironmentEnum("environment").notNull(),
+    environment: text("environment", { enum: deploymentEnvironmentValues }).notNull(),
     network: text("network"),
     url: text("url"),
     repositoryUrl: text("repository_url"),
     contractAddress: text("contract_address"),
-    status: verificationStatusEnum("status").default("planned").notNull(),
-    deployedAt: timestamp("deployed_at", { withTimezone: true }),
+    status: text("status", { enum: verificationStatusValues })
+      .default("planned")
+      .notNull(),
+    deployedAt: integer("deployed_at", { mode: "timestamp_ms" }),
     ...timestamps,
   },
   (table) => [index("deployments_project_idx").on(table.projectId)],
 );
 
-export const chainAttestations = pgTable(
+export const chainAttestations = sqliteTable(
   "chain_attestations",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     projectId: text("project_id")
       .notNull()
       .references(() => portfolioProjects.id, { onDelete: "cascade" }),
@@ -386,8 +398,10 @@ export const chainAttestations = pgTable(
     contractId: text("contract_id"),
     transactionHash: text("transaction_hash"),
     contentHash: text("content_hash").notNull(),
-    status: verificationStatusEnum("status").default("planned").notNull(),
-    recordedAt: timestamp("recorded_at", { withTimezone: true }),
+    status: text("status", { enum: verificationStatusValues })
+      .default("planned")
+      .notNull(),
+    recordedAt: integer("recorded_at", { mode: "timestamp_ms" }),
     ...timestamps,
   },
   (table) => [
@@ -396,17 +410,17 @@ export const chainAttestations = pgTable(
   ],
 );
 
-export const arcadePlayers = pgTable(
+export const arcadePlayers = sqliteTable(
   "arcade_players",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
+    id: uuidPrimaryKey("id"),
     alias: text("alias").notNull(),
     aliasKey: text("alias_key").notNull(),
     tokenHash: text("token_hash").notNull(),
     locale: text("locale").default("es").notNull(),
-    status: arcadePlayerStatusEnum("status").default("active").notNull(),
-    lastSeenAt: timestamp("last_seen_at", { withTimezone: true })
-      .defaultNow()
+    status: text("status", { enum: arcadePlayerStatusValues }).default("active").notNull(),
+    lastSeenAt: integer("last_seen_at", { mode: "timestamp_ms" })
+      .default(nowMs)
       .notNull(),
     ...timestamps,
   },
@@ -420,25 +434,27 @@ export const arcadePlayers = pgTable(
   ],
 );
 
-export const arcadeRuns = pgTable(
+export const arcadeRuns = sqliteTable(
   "arcade_runs",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
-    playerId: uuid("player_id")
+    id: uuidPrimaryKey("id"),
+    playerId: text("player_id")
       .notNull()
       .references(() => arcadePlayers.id, { onDelete: "restrict" }),
-    game: arcadeGameEnum("game").notNull(),
+    game: text("game", { enum: arcadeGameValues }).notNull(),
     engineVersion: text("engine_version").notNull(),
     seed: text("seed").notNull(),
-    proof: jsonb("proof").$type<Record<string, unknown>>().notNull(),
+    proof: text("proof", { mode: "json" })
+      .$type<Record<string, unknown>>()
+      .notNull(),
     proofHash: text("proof_hash").notNull(),
     score: integer("score").notNull(),
     resultFingerprint: text("result_fingerprint").notNull(),
     requestFingerprintHash: text("request_fingerprint_hash").notNull(),
-    verifiedAt: timestamp("verified_at", { withTimezone: true })
-      .defaultNow()
+    verifiedAt: integer("verified_at", { mode: "timestamp_ms" })
+      .default(nowMs)
       .notNull(),
-    published: boolean("published").default(true).notNull(),
+    published: integer("published", { mode: "boolean" }).default(true).notNull(),
     ...timestamps,
   },
   (table) => [
@@ -462,20 +478,22 @@ export const arcadeRuns = pgTable(
   ],
 );
 
-export const arcadeChainEvidence = pgTable(
+export const arcadeChainEvidence = sqliteTable(
   "arcade_chain_evidence",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
-    runId: uuid("run_id")
+    id: uuidPrimaryKey("id"),
+    runId: text("run_id")
       .notNull()
       .references(() => arcadeRuns.id, { onDelete: "cascade" }),
     network: text("network").notNull(),
     chainId: integer("chain_id").notNull(),
     contractAddress: text("contract_address").notNull(),
     transactionHash: text("transaction_hash").notNull(),
-    blockNumber: bigint("block_number", { mode: "number" }).notNull(),
-    status: verificationStatusEnum("status").default("verified").notNull(),
-    attestedAt: timestamp("attested_at", { withTimezone: true }).notNull(),
+    blockNumber: integer("block_number").notNull(),
+    status: text("status", { enum: verificationStatusValues })
+      .default("verified")
+      .notNull(),
+    attestedAt: integer("attested_at", { mode: "timestamp_ms" }).notNull(),
     ...timestamps,
   },
   (table) => [
@@ -490,15 +508,15 @@ export const arcadeChainEvidence = pgTable(
   ],
 );
 
-export const arcadeApiEvents = pgTable(
+export const arcadeApiEvents = sqliteTable(
   "arcade_api_events",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     fingerprintHash: text("fingerprint_hash").notNull(),
-    action: arcadeApiActionEnum("action").notNull(),
-    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .defaultNow()
+    action: text("action", { enum: arcadeApiActionValues }).notNull(),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" })
+      .default(nowMs)
       .notNull(),
   },
   (table) => [

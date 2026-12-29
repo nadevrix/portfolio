@@ -58,3 +58,8 @@ lifecycle script. Both Drizzle packages publish npm provenance attestations.
 `drizzle-orm@0.45.1` was rejected after `npm audit` identified
 `GHSA-gpj5-g38j-94v9`; the selected RC is outside the affected range and the
 resulting tree reports zero known vulnerabilities.
+
+29 December 2026: the site moved to Cloudflare D1, so
+`@neondatabase/serverless` was removed together with its transitive packages.
+`@cloudflare/workers-types@5.20261217.1`, already installed by Wrangler, is now
+listed as a development dependency because `src/db/client.ts` names its types.

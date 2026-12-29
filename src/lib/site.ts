@@ -90,13 +90,13 @@ const pageMetadata: Record<
     es: {
       title: "Arquitectura — Portafolio Full-stack Web3",
       description:
-        "Arquitectura progresiva del portafolio: Next.js, PostgreSQL y evidencia on-chain sin imponer una wallet al visitante.",
+        "Arquitectura progresiva del portafolio: Next.js, Cloudflare D1 y evidencia on-chain sin imponer una wallet al visitante.",
       path: "/registry",
     },
     en: {
       title: "Architecture — Full-stack Web3 Portfolio",
       description:
-        "Progressive portfolio architecture: Next.js, PostgreSQL, and on-chain evidence without requiring visitors to use a wallet.",
+        "Progressive portfolio architecture: Next.js, Cloudflare D1, and on-chain evidence without requiring visitors to use a wallet.",
       path: "/registry",
     },
   },
@@ -159,7 +159,7 @@ export function buildLocalizedMetadata(
       url: canonical,
       title: data.title,
       description: data.description,
-      siteName: "Nadevrix — Rodrigo Ricaldez Martinez",
+      siteName: "nadevrix.pages.dev",
       locale: locale === "es" ? "es_BO" : "en_US",
       alternateLocale: locale === "es" ? ["en_US"] : ["es_BO"],
       images: [{ ...image, width: 1200, height: 630 }],
