@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Photo } from "@/components/site/photo";
 import { ProductVideo } from "@/components/site/runway";
 import { SiteShell } from "@/components/site/shell";
 import { getProduct, services } from "@/data/showcase";
@@ -45,7 +44,8 @@ export default async function ServicesPage({ params }: PageProps) {
   return (
     <SiteShell locale={locale} path="/services" active="services">
       <header className="franja franja-salar">
-        <Photo name="salar-tarde" sizes="100vw" eager />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/bio/dunas.webp" alt="" />
         <div className="contenido">
           <h1>{t.title}</h1>
           <p>{t.intro}</p>

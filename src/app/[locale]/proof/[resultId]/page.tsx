@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Photo } from "@/components/site/photo";
 import { Figure, ProofLinks } from "@/components/site/results";
 import { SiteShell } from "@/components/site/shell";
 import { getResult, results } from "@/data/showcase";
@@ -70,7 +69,8 @@ export default async function ProofPage({ params }: ProofPageProps) {
     <SiteShell locale={locale} path={`/proof/${result.id}`}>
       <article className="prueba">
         <header className="prueba-cabeza">
-          <Photo name="huellas" sizes="100vw" eager />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/bio/estratos.webp" alt="" />
           <div className="contenido">
             <Figure text={result.figure[locale]} />
             <h1>{result.sentence[locale]}</h1>

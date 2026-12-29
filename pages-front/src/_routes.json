@@ -3,7 +3,8 @@
   "include": ["/*"],
   "exclude": [
     "/_next/static/*",
-    "/fotos/*",
+    "/bio/*",
+    "/cv/*",
     "/productos/*",
     "/pruebas/*",
     "/og/*",

@@ -13,7 +13,7 @@ const KNOWN_PATH = new RegExp(
     "$|" +
     "(?:es|en)(?:/|$)|" +
     "api/|_next/|charla(?:/|$)|" +
-    "fotos/|productos/|pruebas/|og/|creditos/|projects/|" +
+    "bio/|cv/|productos/|pruebas/|og/|creditos/|projects/|" +
     "opengraph-image$|manifest\\.webmanifest$|robots\\.txt$|sitemap\\.xml$|" +
     "[\\w-]+\\.(?:svg|png|webp|jpg|ico)$" +
     ")",

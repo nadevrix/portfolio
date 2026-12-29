@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { Locale } from "@/data/projects";
-import { metresOf } from "@/lib/altitude";
-import { Altitude } from "./altitude";
 import { Menu, type MenuItem } from "./menu";
 import { Movement } from "./movement";
 
@@ -19,8 +17,9 @@ const copy = {
     other: "English",
     home: "Rodrigo Ricaldez Martinez, inicio",
     services: "Servicios",
-    projects: "Productos",
+    projects: "Trabajo",
     results: "Resultados",
+    about: "Sobre mí",
     contact: "Contacto",
     role: "Developer Full Stack Web3",
     place: "Santa Cruz de la Sierra, Bolivia",
@@ -39,8 +38,9 @@ const copy = {
     other: "Español",
     home: "Rodrigo Ricaldez Martinez, home",
     services: "Services",
-    projects: "Products",
+    projects: "Work",
     results: "Results",
+    about: "About",
     contact: "Contact",
     role: "Full Stack Web3 Developer",
     place: "Santa Cruz de la Sierra, Bolivia",
@@ -56,6 +56,7 @@ export const channels = [
   { label: "Telegram", href: "https://t.me/nadevrix" },
   { label: "LinkedIn", href: "https://linkedin.com/in/nadevrix" },
   { label: "GitHub", href: "https://github.com/nadevrix" },
+  { label: "X", href: "https://x.com/nadevrix" },
 ] as const;
 
 /**
@@ -75,30 +76,39 @@ export function SiteShell({
 }) {
   const t = copy[locale];
   const other = locale === "es" ? "en" : "es";
+  // Cada página pertenece a un bioma: de ahí salen sus materiales (biomas.css).
+  const biome = path.startsWith("/services")
+    ? "desierto"
+    : path.startsWith("/projects")
+      ? "selva"
+      : path.startsWith("/proof")
+        ? "roca"
+        : path.startsWith("/contact")
+          ? "mar"
+          : "hielo";
   const items: MenuItem[] = [
+    { href: `/${locale}#resultados`, label: t.results, current: false },
     {
-      href: `/${locale}/services`,
-      label: t.services,
-      current: active === "services",
-    },
-    {
-      href: `/${locale}/projects`,
+      href: `/${locale}#trabajo`,
       label: t.projects,
       current: active === "projects",
     },
-    { href: `/${locale}#huellas`, label: t.results, current: false },
     {
-      href: `/${locale}/contact`,
+      href: `/${locale}#servicios`,
+      label: t.services,
+      current: active === "services",
+    },
+    { href: `/${locale}#sobre-mi`, label: t.about, current: false },
+    {
+      href: `/${locale}#contacto`,
       label: t.contact,
       current: active === "contact",
     },
   ];
 
   return (
-    // Cambiar de página es cambiar de altura: ver "Entre páginas" en
-    // movimiento.css.
     <ViewTransition enter="viaje" exit="viaje" default="none">
-      <div className="sitio">
+      <div className="sitio" data-bioma={biome}>
         <Movement />
         <a className="saltar" href="#contenido">
           {t.skip}
@@ -109,8 +119,6 @@ export function SiteShell({
             <Image src="/logo-nadevrix.svg" alt="" width={48} height={48} unoptimized />
             <span>nadevrix</span>
           </Link>
-
-          <Altitude metres={metresOf(path)} locale={locale} />
 
           <nav className="cabecera-enlaces" aria-label={t.nav}>
             {items.map((item) => (

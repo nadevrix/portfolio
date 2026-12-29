@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { About, ContactPlate } from "@/components/site/home";
-import { Photo } from "@/components/site/photo";
 import { SiteShell } from "@/components/site/shell";
 import { isContactConfigured } from "@/db/inquiries";
 import { readLocale } from "@/lib/locale";
@@ -34,7 +33,8 @@ export default async function ContactPage({ params }: PageProps) {
   return (
     <SiteShell locale={locale} path="/contact" active="contact">
       <header className="franja franja-llano">
-        <Photo name="puente" sizes="100vw" eager />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="b-foto-mar" src="/bio/iceberg.webp" alt="" />
         <div className="contenido">
           <h1>{t.title}</h1>
           <p>{t.intro}</p>

@@ -4,85 +4,157 @@ Todas son fotos reales con licencia libre. Ninguna está generada con IA.
 Quienes las tomaron no respaldan este sitio.
 Las versiones modificadas de fotos CC BY-SA se comparten con la misma licencia.
 
-Cumbre del Huayna Potosí, con el Illimani al fondo
-  Uso: Portada
-  Título original: Gipfel Huayna Potosi.jpg
-  Autor: Manuelsilvanpeter
-  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  Origen: https://commons.wikimedia.org/wiki/File:Gipfel_Huayna_Potosi.jpg
-  Cambios: Oscurecida y separada en dos capas para que el nombre quede detrás del horizonte.
+Témpano en el mar antártico
+  Uso: Portada y contacto
+  Título original: Ice Bridge Antarctic Sea Ice (NASA ID 200910220009HQ)
+  Autor: NASA / Jane Peterson
+  Licencia: Dominio público (NASA) (https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  Origen: https://images.nasa.gov/details/200910220009HQ
+  Cambios: Oscurecida, espejada y recortada.
 
-Mar de nubes al amanecer en Coroico, Yungas de La Paz
-  Uso: Portada, al bajar de la cumbre y al entrar a la selva
-  Título original: Nubes de coroico.jpg
-  Autor: Karmelo777 (Carmelo Calderón)
+Hielo de témpano, de cerca
+  Uso: Letras, botones y placas de hielo; la punta del témpano en contacto
+  Título original: Detalle iceberg 8.jpg y Detalle iceberg 7.jpg
+  Autor: LBM1948
   Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  Origen: https://commons.wikimedia.org/wiki/File:Nubes_de_coroico.jpg
-  Cambios: Recortada: quedan solo las nubes, sin los cerros, el cielo ni los árboles, con más contraste.
+  Origen: https://commons.wikimedia.org/wiki/File:Detalle_iceberg_8.jpg
+  Cambios: Montaje de dos fotos, recortado y repetido como textura.
 
-Salar de Uyuni de día
-  Uso: Portada, servicios
-  Título original: 20170809 Bolivia 1521 Uyuni sRGB (37926739616).jpg
-  Autor: Dan Lundberg
+Oso polar nadando
+  Uso: Portada y contacto
+  Título original: Ursus maritimus -San Diego Zoo, California, USA -swimming-8a.jpg
+  Autor: Brian Snelson
+  Licencia: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Ursus_maritimus_-San_Diego_Zoo,_California,_USA_-swimming-8a.jpg
+  Cambios: Recortada del fondo y teñida.
+
+Tiburón azul
+  Uso: Contacto
+  Título original: Tiburón azul (Prionace glauca), canal Fayal-Pico, islas Azores, Portugal, 2020-07-27, DD 31.jpg
+  Autor: Diego Delso
+  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Tibur%C3%B3n_azul_(Prionace_glauca),_canal_Fayal-Pico,_islas_Azores,_Portugal,_2020-07-27,_DD_31.jpg
+  Cambios: Recortada del fondo y teñida.
+
+Trucha ártica
+  Uso: Contacto
+  Título original: Salvelinus alpinus.JPG
+  Autor: Zouavman Le Zouave
+  Licencia: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Salvelinus_alpinus.JPG
+  Cambios: Recortada del fondo y teñida.
+
+Pizarra, caliza y roca en capas
+  Uso: Cabecera, pie, resultados y páginas de prueba
+  Título original: Texturas dark_rock_02, marble_rock_02 y cliff_side
+  Autor: Poly Haven
+  Licencia: CC0 (https://creativecommons.org/publicdomain/zero/1.0)
+  Origen: https://polyhaven.com
+  Cambios: Usada como textura: recortada y repetida.
+
+Selva cerrada
+  Uso: Fondo de la sección de trabajo
+  Título original: Rainforest at Singapore Botanic Gardens
+  Autor: Daniel Case
   Licencia: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  Origen: https://commons.wikimedia.org/wiki/File:20170809_Bolivia_1521_Uyuni_sRGB_(37926739616).jpg
-  Cambios: Contraste ajustado.
+  Origen: https://www.flickr.com/photos/8272478@N04/54270940061
+  Cambios: Oscurecida y recortada.
 
-Hexágonos de sal al atardecer, Salar de Uyuni
-  Uso: Página de servicios
-  Título original: Bolivia (4038148540).jpg
-  Autor: M M from Switzerland
-  Licencia: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  Origen: https://commons.wikimedia.org/wiki/File:Bolivia_(4038148540).jpg
-  Cambios: Solo cambio de tamaño.
+Selva con cascada
+  Uso: Página de proyectos
+  Título original: Waterfall Green
+  Autor: Skitter Photo
+  Licencia: CC0 (https://creativecommons.org/publicdomain/zero/1.0)
+  Origen: https://stocksnap.io/photo/waterfall-green-ADB384A0E3
+  Cambios: Oscurecida y recortada.
 
-Huellas de saurópodos en la pared de Cal Orck'o, Sucre
-  Uso: Portada, resultados, y páginas de prueba
-  Título original: Huellas de dinosaurios saurópodos en Cal Orcko, Sucre.jpg
-  Autor: Paleoninja
-  Licencia: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
-  Origen: https://commons.wikimedia.org/wiki/File:Huellas_de_dinosaurios_saur%C3%B3podos_en_Cal_Orcko,_Sucre.jpg
-  Cambios: Recortada (sin el cielo ni la persona del original), con menos color y más contraste.
+Corteza, tablones, musgo y papel
+  Uso: Tableros, etiquetas, botones y hojas de lectura
+  Título original: Bark014, Moss002, Paper003 (ambientCG); bark_brown_02 y brown_planks_08 (Poly Haven)
+  Autor: ambientCG y Poly Haven
+  Licencia: CC0 (https://creativecommons.org/publicdomain/zero/1.0)
+  Origen: https://ambientcg.com
+  Cambios: Usada como textura: recortada y repetida.
 
-Camino a los Yungas de La Paz
-  Uso: Fondo de la pasarela y página de productos
-  Título original: 03-Yungas Rd North-nX-12.jpg
-  Autor: PsamatheM
-  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  Origen: https://commons.wikimedia.org/wiki/File:03-Yungas_Rd_North-nX-12.jpg
-  Cambios: Oscurecida.
-
-Puente en la ruta del Takesi, Yungas de La Paz
-  Uso: Entrada de la pasarela
-  Título original: Puente en la ruta Takesi.jpg
-  Autor: Saidalefotografia
-  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  Origen: https://commons.wikimedia.org/wiki/File:Puente_en_la_ruta_Takesi.jpg
-  Cambios: Solo cambio de tamaño.
-
-Puente colgante del Curichi La Madre, Santa Cruz de la Sierra
-  Uso: Llegada y página de contacto
-  Título original: Detalle puente colgante sendero Curichi La Madre.jpg
-  Autor: Alhen
-  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  Origen: https://commons.wikimedia.org/wiki/File:Detalle_puente_colgante_sendero_Curichi_La_Madre.jpg
-  Cambios: Recortada.
-
-Perezoso
-  Uso: Detrás del formulario
-  Título original: Bicho-preguiça (Folivora).jpg
-  Autor: Nortondefeis
-  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  Origen: https://commons.wikimedia.org/wiki/File:Bicho-pregui%C3%A7a_(Folivora).jpg
-  Cambios: Recortado del fondo, con una mancha roja del labio atenuada.
-
-Jaguar del cartel de Hack Box Jungle
-  Uso: Cartel del producto
+Jaguar
+  Uso: Tarjeta de Electrorex
   Título original: Jaguar - Panthera onca, Encontro das Aguas State Park, Brazil, October 26, 2024
   Autor: Judy Gallagher
   Licencia: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
   Origen: https://www.flickr.com/photos/52450054@N04/54116321038
-  Cambios: Recortado y combinado en el cartel.
+  Cambios: Recortada del fondo.
+
+Guacamayos rojos
+  Uso: Tarjeta de Michi Hack
+  Título original: Scarlet Macaw
+  Autor: Michael Gwyther-Jones
+  Licencia: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+  Origen: https://www.flickr.com/photos/12587661@N06/51735460527
+  Cambios: Recortada del fondo.
+
+Tucán toco
+  Uso: Tarjeta de Hack Box Jungle
+  Título original: Toco Toucan - Ramphastos toco, Brazil, November 5, 2024
+  Autor: Judy Gallagher
+  Licencia: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+  Origen: https://www.flickr.com/photos/52450054@N04/54119939048
+  Cambios: Recortada del fondo.
+
+Mariposa morfo azul
+  Uso: Tarjeta de Backlog Pictures
+  Título original: Blue Morpho (Morpho peleides)
+  Autor: Bernard DUPONT
+  Licencia: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  Origen: https://www.flickr.com/photos/65695019@N07/51548741771
+  Cambios: Recortada del fondo.
+
+Rana de ojos rojos
+  Uso: Tarjeta de Ant Scribble
+  Título original: Red-eyed Tree Frog (Agalychnis callidryas)
+  Autor: rawpixel
+  Licencia: CC0 (https://creativecommons.org/publicdomain/zero/1.0)
+  Origen: https://www.rawpixel.com/image/3339343/free-photo-image-frog-tree-public-domain
+  Cambios: Recortada del fondo.
+
+Hoja de monstera
+  Uso: Sección de trabajo
+  Título original: Monstera Deliciosa
+  Autor: Brett Jordan
+  Licencia: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+  Origen: https://www.flickr.com/photos/55497864@N00/52192363573
+  Cambios: Recortada del fondo.
+
+Hoja tropical
+  Uso: Sección de trabajo
+  Título original: 20220323_113042
+  Autor: MaxwellFury
+  Licencia: CC0 (https://creativecommons.org/publicdomain/zero/1.0)
+  Origen: https://www.flickr.com/photos/142802911@N08/52016371717
+  Cambios: Recortada del fondo.
+
+Ondas en la arena
+  Uso: Fondo de servicios
+  Título original: 161 - Sandy Lines (7175397263).jpg
+  Autor: Matthew Dillon
+  Licencia: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  Origen: https://commons.wikimedia.org/wiki/File:161_-_Sandy_Lines_(7175397263).jpg
+  Cambios: Oscurecida y recortada.
+
+Ondas en una duna del Néguev
+  Uso: Letras y botones de arena
+  Título original: Complex Ripples in Sand Dune in Negev Desert.jpg
+  Autor: Hezi Yizhaq
+  Licencia: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Complex_Ripples_in_Sand_Dune_in_Negev_Desert.jpg
+  Cambios: Usada como textura: recortada y repetida.
+
+Césped y tablas de madera
+  Uso: Sección Sobre mí
+  Título original: Grass004 (ambientCG); oak_wood_planks y wood_plank_wall (Poly Haven)
+  Autor: ambientCG y Poly Haven
+  Licencia: CC0 (https://creativecommons.org/publicdomain/zero/1.0)
+  Origen: https://ambientcg.com/view?id=Grass004
+  Cambios: Usada como textura: recortada y repetida.
 
 Cartel de Michi Hack
   Los gatos del cartel de Michi Hack salen de fotos de Wikimedia Commons, y la nebulosa y la luna, de la NASA. La lista completa, con autores y licencias, está en la página de créditos de Michi Hack.

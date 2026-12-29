@@ -7,7 +7,7 @@ import { join } from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 const assets = join(root, ".open-next", "assets");
 const dist = join(root, "pages-front", "dist");
-const staticDirs = ["_next/static", "fotos", "productos", "pruebas", "og", "creditos", "projects"];
+const staticDirs = ["_next/static", "bio", "cv", "productos", "pruebas", "og", "creditos", "projects"];
 
 if (!existsSync(assets)) {
   throw new Error("Run `npm run cf:build` first: .open-next/assets is missing");

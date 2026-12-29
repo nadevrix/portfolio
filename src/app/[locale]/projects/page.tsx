@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Photo } from "@/components/site/photo";
 import { RunwayPass } from "@/components/site/runway";
 import { SiteShell } from "@/components/site/shell";
 import { localize, type Locale, type Project } from "@/data/projects";
@@ -73,7 +72,8 @@ export default async function ProjectsPage({ params }: PageProps) {
   return (
     <SiteShell locale={locale} path="/projects" active="projects">
       <header className="franja franja-pasarela">
-        <Photo name="selva" sizes="100vw" eager />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/bio/selva.webp" alt="" />
         <div className="contenido">
           <h1>{t.title}</h1>
           <p>{t.intro}</p>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { metresOf } from "@/lib/altitude";
 
 /**
  * Lo que está más abajo de la pantalla espera y entra con el gesto de su tramo
@@ -45,77 +44,11 @@ function watchArrivals() {
   };
 }
 
-/** En la cumbre, el cielo, el nombre y la arista se separan con el puntero. */
-function followPointer() {
-  const summit = document.querySelector<HTMLElement>(".cumbre");
-  const precise = window.matchMedia("(hover: hover) and (pointer: fine)");
-  if (!summit || !precise.matches) return () => {};
-
-  let frame = 0;
-  let aim = 0;
-  const paint = () => {
-    frame = 0;
-    summit.style.setProperty("--puntero", aim.toFixed(3));
-  };
-  const schedule = (value: number) => {
-    aim = value;
-    if (!frame) frame = window.requestAnimationFrame(paint);
-  };
-  const move = (event: PointerEvent) =>
-    schedule((event.clientX / window.innerWidth) * 2 - 1);
-  const leave = () => schedule(0);
-
-  summit.addEventListener("pointermove", move);
-  summit.addEventListener("pointerleave", leave);
-  return () => {
-    window.cancelAnimationFrame(frame);
-    summit.removeEventListener("pointermove", move);
-    summit.removeEventListener("pointerleave", leave);
-  };
-}
-
-/**
- * Cada página está a una altura. Antes de cambiar se anota si la nueva queda
- * más arriba o más abajo, y la transición va en esa dirección.
- */
-function markDirection() {
-  const { dataset } = document.documentElement;
-
-  const click = (event: MouseEvent) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) {
-      return;
-    }
-    const link = event.target instanceof Element && event.target.closest("a");
-    if (
-      !link ||
-      link.target ||
-      link.origin !== window.location.origin ||
-      link.pathname === window.location.pathname
-    ) {
-      return;
-    }
-    const drop =
-      metresOf(window.location.pathname) - metresOf(link.pathname);
-    dataset.rumbo = drop > 0 ? "baja" : drop < 0 ? "sube" : "igual";
-    dataset.visto = "";
-  };
-  const back = () => {
-    dataset.visto = "";
-  };
-
-  document.addEventListener("click", click, true);
-  window.addEventListener("popstate", back);
-  return () => {
-    document.removeEventListener("click", click, true);
-    window.removeEventListener("popstate", back);
-  };
-}
-
 /** Pone en marcha el movimiento de una página. No dibuja nada. */
 export function Movement() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const stops = [watchArrivals(), followPointer(), markDirection()];
+    const stops = [watchArrivals()];
     return () => {
       for (const stop of stops) stop();
     };

@@ -1,23 +1,17 @@
 /**
- * Fotos del sitio. Todas son reales y con licencia libre.
+ * Fotos y materiales del sitio. Todos son reales y con licencia libre: ninguno
+ * está generado con IA.
  *
- * Los archivos están en `public/fotos/<nombre>-<ancho>.webp`. El mismo listado
- * alimenta la página de créditos y `public/creditos/CREDITOS.txt`, así que una
- * foto nueva se agrega aquí con su autor, su licencia y su página de origen.
+ * Los archivos están en `public/bio/`. Este listado alimenta la página de
+ * créditos, así que una imagen nueva se agrega aquí con su autor, su licencia
+ * y su página de origen.
  */
 import type { Locale } from "./projects";
 
 type Text = Record<Locale, string>;
 
-export type Photo = {
-  widths: number[];
-  width: number;
-  height: number;
-  alt: Text;
-};
-
 export type Credit = {
-  /** Qué se ve y dónde. */
+  /** Qué se ve. */
   subject: Text;
   /** Dónde se usa dentro del sitio. */
   use: Text;
@@ -29,256 +23,213 @@ export type Credit = {
   changes: Text;
 };
 
-const pictures = {
-  cumbre: {
-    widths: [900, 1600, 2400],
-    width: 2400,
-    height: 1600,
-    alt: {
-      es: "Arista nevada en la cumbre del Huayna Potosí al amanecer, con el Illimani al fondo",
-      en: "Snow ridge on the summit of Huayna Potosí at dawn, with Illimani in the distance",
-    },
-  },
-  "cumbre-frente": {
-    widths: [900, 1600, 2400],
-    width: 2400,
-    height: 1600,
-    alt: { es: "", en: "" },
-  },
-  nubes: {
-    widths: [900, 1600, 2400],
-    width: 2400,
-    height: 575,
-    alt: { es: "", en: "" },
-  },
-  salar: {
-    widths: [900, 1600, 2400],
-    width: 2400,
-    height: 1800,
-    alt: {
-      es: "Costra blanca del Salar de Uyuni hasta el horizonte, bajo un cielo azul",
-      en: "White crust of the Uyuni salt flat reaching the horizon under a blue sky",
-    },
-  },
-  "salar-tarde": {
-    widths: [900, 1600, 2400],
-    width: 2400,
-    height: 1594,
-    alt: {
-      es: "Hexágonos de sal del Salar de Uyuni con la última luz del día",
-      en: "Salt hexagons of the Uyuni salt flat in the last light of the day",
-    },
-  },
-  huellas: {
-    widths: [900, 1400, 1800],
-    width: 1800,
-    height: 1804,
-    alt: {
-      es: "Hileras de huellas de dinosaurio que suben por la pared de roca de Cal Orck'o",
-      en: "Rows of dinosaur tracks climbing the rock wall of Cal Orck'o",
-    },
-  },
-  selva: {
-    widths: [900, 1500],
-    width: 1500,
-    height: 1125,
-    alt: {
-      es: "Camino angosto cortado en una montaña cubierta de selva, en los Yungas",
-      en: "Narrow road cut into a mountain covered in jungle, in the Yungas",
-    },
-  },
-  takesi: {
-    widths: [600, 1100],
-    width: 1100,
-    height: 1375,
-    alt: {
-      es: "Pasarela de tablones que entra en la selva, en la ruta del Takesi",
-      en: "Plank catwalk going into the jungle, on the Takesi trail",
-    },
-  },
-  puente: {
-    widths: [900, 1500, 2000],
-    width: 2000,
-    height: 1239,
-    alt: {
-      es: "Puente colgante de madera entre los árboles del Curichi La Madre, en Santa Cruz de la Sierra",
-      en: "Wooden hanging bridge among the trees of Curichi La Madre, in Santa Cruz de la Sierra",
-    },
-  },
-  perezoso: {
-    widths: [300, 600],
-    width: 600,
-    height: 575,
-    alt: {
-      es: "Un perezoso que se asoma con media sonrisa",
-      en: "A sloth peeking out with half a smile",
-    },
-  },
-} satisfies Record<string, Photo>;
-
-export type PhotoName = keyof typeof pictures;
-export const photos: Record<PhotoName, Photo> = pictures;
-
 const BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0";
+const BY_SA_3 = "https://creativecommons.org/licenses/by-sa/3.0";
 const BY_SA_2 = "https://creativecommons.org/licenses/by-sa/2.0";
-const BY_4 = "https://creativecommons.org/licenses/by/4.0";
+const BY_3 = "https://creativecommons.org/licenses/by/3.0";
 const BY_2 = "https://creativecommons.org/licenses/by/2.0";
+const CC0 = "https://creativecommons.org/publicdomain/zero/1.0";
+const NASA = "https://www.nasa.gov/nasa-brand-center/images-and-media/";
+
+const cut: Text = {
+  es: "Recortada del fondo.",
+  en: "Cut out from its background.",
+};
+const tile: Text = {
+  es: "Usada como textura: recortada y repetida.",
+  en: "Used as a texture: cropped and tiled.",
+};
 
 export const credits: Credit[] = [
   {
-    subject: {
-      es: "Cumbre del Huayna Potosí, con el Illimani al fondo",
-      en: "Summit of Huayna Potosí, with Illimani in the distance",
-    },
-    use: { es: "Portada", en: "Home, first section" },
-    title: "Gipfel Huayna Potosi.jpg",
-    author: "Manuelsilvanpeter",
-    license: "CC BY-SA 4.0",
-    licenseUrl: BY_SA_4,
-    source: "https://commons.wikimedia.org/wiki/File:Gipfel_Huayna_Potosi.jpg",
-    changes: {
-      es: "Oscurecida y separada en dos capas para que el nombre quede detrás del horizonte.",
-      en: "Darkened and split in two layers so the name sits behind the horizon.",
-    },
+    subject: { es: "Témpano en el mar antártico", en: "Iceberg in Antarctic sea ice" },
+    use: { es: "Portada y contacto", en: "Home cover and contact" },
+    title: "Ice Bridge Antarctic Sea Ice (NASA ID 200910220009HQ)",
+    author: "NASA / Jane Peterson",
+    license: "Dominio público (NASA)",
+    licenseUrl: NASA,
+    source: "https://images.nasa.gov/details/200910220009HQ",
+    changes: { es: "Oscurecida, espejada y recortada.", en: "Darkened, mirrored and cropped." },
   },
   {
-    subject: {
-      es: "Mar de nubes al amanecer en Coroico, Yungas de La Paz",
-      en: "Sea of clouds at dawn in Coroico, Yungas of La Paz",
-    },
-    use: {
-      es: "Portada, al bajar de la cumbre y al entrar a la selva",
-      en: "Home, on the way down from the summit and into the jungle",
-    },
-    title: "Nubes de coroico.jpg",
-    author: "Karmelo777 (Carmelo Calderón)",
+    subject: { es: "Hielo de témpano, de cerca", en: "Iceberg ice, close up" },
+    use: { es: "Letras, botones y placas de hielo; la punta del témpano en contacto", en: "Ice letters, buttons and plates; the iceberg tip in the contact section" },
+    title: "Detalle iceberg 8.jpg y Detalle iceberg 7.jpg",
+    author: "LBM1948",
     license: "CC BY-SA 4.0",
     licenseUrl: BY_SA_4,
-    source: "https://commons.wikimedia.org/wiki/File:Nubes_de_coroico.jpg",
-    changes: {
-      es: "Recortada: quedan solo las nubes, sin los cerros, el cielo ni los árboles, con más contraste.",
-      en: "Cut out: only the clouds remain, without the hills, the sky or the trees, with more contrast.",
-    },
+    source: "https://commons.wikimedia.org/wiki/File:Detalle_iceberg_8.jpg",
+    changes: { es: "Montaje de dos fotos, recortado y repetido como textura.", en: "A montage of two photos, cropped and tiled as a texture." },
   },
   {
-    subject: { es: "Salar de Uyuni de día", en: "Uyuni salt flat by day" },
-    use: { es: "Portada, servicios", en: "Home, services" },
-    title: "20170809 Bolivia 1521 Uyuni sRGB (37926739616).jpg",
-    author: "Dan Lundberg",
+    subject: { es: "Oso polar nadando", en: "Polar bear swimming" },
+    use: { es: "Portada y contacto", en: "Home cover and contact" },
+    title: "Ursus maritimus -San Diego Zoo, California, USA -swimming-8a.jpg",
+    author: "Brian Snelson",
+    license: "CC BY 2.0",
+    licenseUrl: BY_2,
+    source: "https://commons.wikimedia.org/wiki/File:Ursus_maritimus_-San_Diego_Zoo,_California,_USA_-swimming-8a.jpg",
+    changes: { es: "Recortada del fondo y teñida.", en: "Cut out from its background and tinted." },
+  },
+  {
+    subject: { es: "Tiburón azul", en: "Blue shark" },
+    use: { es: "Contacto", en: "Contact" },
+    title: "Tiburón azul (Prionace glauca), canal Fayal-Pico, islas Azores, Portugal, 2020-07-27, DD 31.jpg",
+    author: "Diego Delso",
+    license: "CC BY-SA 4.0",
+    licenseUrl: BY_SA_4,
+    source: "https://commons.wikimedia.org/wiki/File:Tibur%C3%B3n_azul_(Prionace_glauca),_canal_Fayal-Pico,_islas_Azores,_Portugal,_2020-07-27,_DD_31.jpg",
+    changes: { es: "Recortada del fondo y teñida.", en: "Cut out from its background and tinted." },
+  },
+  {
+    subject: { es: "Trucha ártica", en: "Arctic char" },
+    use: { es: "Contacto", en: "Contact" },
+    title: "Salvelinus alpinus.JPG",
+    author: "Zouavman Le Zouave",
+    license: "CC BY-SA 3.0",
+    licenseUrl: BY_SA_3,
+    source: "https://commons.wikimedia.org/wiki/File:Salvelinus_alpinus.JPG",
+    changes: { es: "Recortada del fondo y teñida.", en: "Cut out from its background and tinted." },
+  },
+  {
+    subject: { es: "Pizarra, caliza y roca en capas", en: "Slate, limestone and layered rock" },
+    use: { es: "Cabecera, pie, resultados y páginas de prueba", en: "Header, footer, results and proof pages" },
+    title: "Texturas dark_rock_02, marble_rock_02 y cliff_side",
+    author: "Poly Haven",
+    license: "CC0",
+    licenseUrl: CC0,
+    source: "https://polyhaven.com",
+    changes: tile,
+  },
+  {
+    subject: { es: "Selva cerrada", en: "Dense rainforest" },
+    use: { es: "Fondo de la sección de trabajo", en: "Background of the work section" },
+    title: "Rainforest at Singapore Botanic Gardens",
+    author: "Daniel Case",
     license: "CC BY-SA 2.0",
     licenseUrl: BY_SA_2,
-    source:
-      "https://commons.wikimedia.org/wiki/File:20170809_Bolivia_1521_Uyuni_sRGB_(37926739616).jpg",
-    changes: { es: "Contraste ajustado.", en: "Contrast adjusted." },
+    source: "https://www.flickr.com/photos/8272478@N04/54270940061",
+    changes: { es: "Oscurecida y recortada.", en: "Darkened and cropped." },
   },
   {
-    subject: {
-      es: "Hexágonos de sal al atardecer, Salar de Uyuni",
-      en: "Salt hexagons at sunset, Uyuni salt flat",
-    },
-    use: { es: "Página de servicios", en: "Services page" },
-    title: "Bolivia (4038148540).jpg",
-    author: "M M from Switzerland",
-    license: "CC BY-SA 2.0",
-    licenseUrl: BY_SA_2,
-    source: "https://commons.wikimedia.org/wiki/File:Bolivia_(4038148540).jpg",
-    changes: { es: "Solo cambio de tamaño.", en: "Resized only." },
+    subject: { es: "Selva con cascada", en: "Rainforest with a waterfall" },
+    use: { es: "Página de proyectos", en: "Projects page" },
+    title: "Waterfall Green",
+    author: "Skitter Photo",
+    license: "CC0",
+    licenseUrl: CC0,
+    source: "https://stocksnap.io/photo/waterfall-green-ADB384A0E3",
+    changes: { es: "Oscurecida y recortada.", en: "Darkened and cropped." },
   },
   {
-    subject: {
-      es: "Huellas de saurópodos en la pared de Cal Orck'o, Sucre",
-      en: "Sauropod tracks on the wall of Cal Orck'o, Sucre",
-    },
-    use: {
-      es: "Portada, resultados, y páginas de prueba",
-      en: "Home, results, and proof pages",
-    },
-    title: "Huellas de dinosaurios saurópodos en Cal Orcko, Sucre.jpg",
-    author: "Paleoninja",
-    license: "CC BY 4.0",
-    licenseUrl: BY_4,
-    source:
-      "https://commons.wikimedia.org/wiki/File:Huellas_de_dinosaurios_saur%C3%B3podos_en_Cal_Orcko,_Sucre.jpg",
-    changes: {
-      es: "Recortada (sin el cielo ni la persona del original), con menos color y más contraste.",
-      en: "Cropped (without the sky or the person in the original), with less colour and more contrast.",
-    },
+    subject: { es: "Corteza, tablones, musgo y papel", en: "Bark, planks, moss and paper" },
+    use: { es: "Tableros, etiquetas, botones y hojas de lectura", en: "Boards, tags, buttons and reading sheets" },
+    title: "Bark014, Moss002, Paper003 (ambientCG); bark_brown_02 y brown_planks_08 (Poly Haven)",
+    author: "ambientCG y Poly Haven",
+    license: "CC0",
+    licenseUrl: CC0,
+    source: "https://ambientcg.com",
+    changes: tile,
   },
   {
-    subject: {
-      es: "Camino a los Yungas de La Paz",
-      en: "Road to the Yungas of La Paz",
-    },
-    use: {
-      es: "Fondo de la pasarela y página de productos",
-      en: "Background of the catwalk and products page",
-    },
-    title: "03-Yungas Rd North-nX-12.jpg",
-    author: "PsamatheM",
-    license: "CC BY-SA 4.0",
-    licenseUrl: BY_SA_4,
-    source:
-      "https://commons.wikimedia.org/wiki/File:03-Yungas_Rd_North-nX-12.jpg",
-    changes: { es: "Oscurecida.", en: "Darkened." },
-  },
-  {
-    subject: {
-      es: "Puente en la ruta del Takesi, Yungas de La Paz",
-      en: "Footbridge on the Takesi trail, Yungas of La Paz",
-    },
-    use: { es: "Entrada de la pasarela", en: "Start of the catwalk" },
-    title: "Puente en la ruta Takesi.jpg",
-    author: "Saidalefotografia",
-    license: "CC BY-SA 4.0",
-    licenseUrl: BY_SA_4,
-    source:
-      "https://commons.wikimedia.org/wiki/File:Puente_en_la_ruta_Takesi.jpg",
-    changes: { es: "Solo cambio de tamaño.", en: "Resized only." },
-  },
-  {
-    subject: {
-      es: "Puente colgante del Curichi La Madre, Santa Cruz de la Sierra",
-      en: "Hanging bridge at Curichi La Madre, Santa Cruz de la Sierra",
-    },
-    use: { es: "Llegada y página de contacto", en: "Arrival and contact page" },
-    title: "Detalle puente colgante sendero Curichi La Madre.jpg",
-    author: "Alhen",
-    license: "CC BY-SA 4.0",
-    licenseUrl: BY_SA_4,
-    source:
-      "https://commons.wikimedia.org/wiki/File:Detalle_puente_colgante_sendero_Curichi_La_Madre.jpg",
-    changes: { es: "Recortada.", en: "Cropped." },
-  },
-  {
-    subject: { es: "Perezoso", en: "Sloth" },
-    use: { es: "Detrás del formulario", en: "Behind the contact form" },
-    title: "Bicho-preguiça (Folivora).jpg",
-    author: "Nortondefeis",
-    license: "CC BY-SA 4.0",
-    licenseUrl: BY_SA_4,
-    source:
-      "https://commons.wikimedia.org/wiki/File:Bicho-pregui%C3%A7a_(Folivora).jpg",
-    changes: {
-      es: "Recortado del fondo, con una mancha roja del labio atenuada.",
-      en: "Cut out from its background, with a red mark on the lip toned down.",
-    },
-  },
-  {
-    subject: {
-      es: "Jaguar del cartel de Hack Box Jungle",
-      en: "Jaguar on the Hack Box Jungle poster",
-    },
-    use: { es: "Cartel del producto", en: "Product poster" },
-    title:
-      "Jaguar - Panthera onca, Encontro das Aguas State Park, Brazil, October 26, 2024",
+    subject: { es: "Jaguar", en: "Jaguar" },
+    use: { es: "Tarjeta de Electrorex", en: "Electrorex card" },
+    title: "Jaguar - Panthera onca, Encontro das Aguas State Park, Brazil, October 26, 2024",
     author: "Judy Gallagher",
     license: "CC BY 2.0",
     licenseUrl: BY_2,
     source: "https://www.flickr.com/photos/52450054@N04/54116321038",
-    changes: {
-      es: "Recortado y combinado en el cartel.",
-      en: "Cut out and combined into the poster.",
-    },
+    changes: cut,
+  },
+  {
+    subject: { es: "Guacamayos rojos", en: "Scarlet macaws" },
+    use: { es: "Tarjeta de Michi Hack", en: "Michi Hack card" },
+    title: "Scarlet Macaw",
+    author: "Michael Gwyther-Jones",
+    license: "CC BY 2.0",
+    licenseUrl: BY_2,
+    source: "https://www.flickr.com/photos/12587661@N06/51735460527",
+    changes: cut,
+  },
+  {
+    subject: { es: "Tucán toco", en: "Toco toucan" },
+    use: { es: "Tarjeta de Hack Box Jungle", en: "Hack Box Jungle card" },
+    title: "Toco Toucan - Ramphastos toco, Brazil, November 5, 2024",
+    author: "Judy Gallagher",
+    license: "CC BY 2.0",
+    licenseUrl: BY_2,
+    source: "https://www.flickr.com/photos/52450054@N04/54119939048",
+    changes: cut,
+  },
+  {
+    subject: { es: "Mariposa morfo azul", en: "Blue morpho butterfly" },
+    use: { es: "Tarjeta de Backlog Pictures", en: "Backlog Pictures card" },
+    title: "Blue Morpho (Morpho peleides)",
+    author: "Bernard DUPONT",
+    license: "CC BY-SA 2.0",
+    licenseUrl: BY_SA_2,
+    source: "https://www.flickr.com/photos/65695019@N07/51548741771",
+    changes: cut,
+  },
+  {
+    subject: { es: "Rana de ojos rojos", en: "Red-eyed tree frog" },
+    use: { es: "Tarjeta de Ant Scribble", en: "Ant Scribble card" },
+    title: "Red-eyed Tree Frog (Agalychnis callidryas)",
+    author: "rawpixel",
+    license: "CC0",
+    licenseUrl: CC0,
+    source: "https://www.rawpixel.com/image/3339343/free-photo-image-frog-tree-public-domain",
+    changes: cut,
+  },
+  {
+    subject: { es: "Hoja de monstera", en: "Monstera leaf" },
+    use: { es: "Sección de trabajo", en: "Work section" },
+    title: "Monstera Deliciosa",
+    author: "Brett Jordan",
+    license: "CC BY 2.0",
+    licenseUrl: BY_2,
+    source: "https://www.flickr.com/photos/55497864@N00/52192363573",
+    changes: cut,
+  },
+  {
+    subject: { es: "Hoja tropical", en: "Tropical leaf" },
+    use: { es: "Sección de trabajo", en: "Work section" },
+    title: "20220323_113042",
+    author: "MaxwellFury",
+    license: "CC0",
+    licenseUrl: CC0,
+    source: "https://www.flickr.com/photos/142802911@N08/52016371717",
+    changes: cut,
+  },
+  {
+    subject: { es: "Ondas en la arena", en: "Ripples in sand" },
+    use: { es: "Fondo de servicios", en: "Background of the services section" },
+    title: "161 - Sandy Lines (7175397263).jpg",
+    author: "Matthew Dillon",
+    license: "CC BY-SA 2.0",
+    licenseUrl: BY_SA_2,
+    source: "https://commons.wikimedia.org/wiki/File:161_-_Sandy_Lines_(7175397263).jpg",
+    changes: { es: "Oscurecida y recortada.", en: "Darkened and cropped." },
+  },
+  {
+    subject: { es: "Ondas en una duna del Néguev", en: "Ripples on a dune in the Negev" },
+    use: { es: "Letras y botones de arena", en: "Sand letters and buttons" },
+    title: "Complex Ripples in Sand Dune in Negev Desert.jpg",
+    author: "Hezi Yizhaq",
+    license: "CC BY 3.0",
+    licenseUrl: BY_3,
+    source: "https://commons.wikimedia.org/wiki/File:Complex_Ripples_in_Sand_Dune_in_Negev_Desert.jpg",
+    changes: tile,
+  },
+  {
+    subject: { es: "Césped y tablas de madera", en: "Grass and wooden boards" },
+    use: { es: "Sección Sobre mí", en: "About section" },
+    title: "Grass004 (ambientCG); oak_wood_planks y wood_plank_wall (Poly Haven)",
+    author: "ambientCG y Poly Haven",
+    license: "CC0",
+    licenseUrl: CC0,
+    source: "https://ambientcg.com/view?id=Grass004",
+    changes: tile,
   },
 ];
 

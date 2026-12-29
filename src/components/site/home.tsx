@@ -3,286 +3,329 @@ import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import type { Locale } from "@/data/projects";
 import { getProduct, products, results, services } from "@/data/showcase";
-import { Altimeter } from "./altimeter";
-import { Photo } from "./photo";
-import { ResultRow } from "./results";
-import { RunwayPass } from "./runway";
+import { BiomeMotion } from "./biome-motion";
+import { ProductActions, ProductVideo } from "./runway";
 import { channels, SiteShell } from "./shell";
 
+/**
+ * Portada: seis biomas, uno por trabajo. Cada uno tiene un material real y
+ * todo lo que se toca está hecho de ese material (ver biomas.css y DISENO.md).
+ * Los textos salen de /cv/portafolio/TEXTOS-SITIO.md.
+ */
 const copy = {
   es: {
     role: "Developer Full Stack Web3",
-    line: "Hago el producto completo, de la interfaz al contrato, en Solana y Stellar.",
-    services: "Servicios",
-    contact: "Contacto",
-    start:
-      "Estás en la cumbre del Huayna Potosí, a 6.088 m. Esta página baja por Bolivia hasta Santa Cruz de la Sierra, donde vivo: 416 m.",
-    altimeter: "Altímetro: tramos de la página",
-    places: {
-      cumbre: "Huayna Potosí",
-      salar: "Salar de Uyuni",
-      huellas: "Valles de Sucre",
-      pasarela: "Yungas",
-      llano: "Santa Cruz de la Sierra",
-    },
-    servicesTitle: "Lo que hago",
-    servicesIntro:
-      "Cinco cosas que ya hice en productos que existen. Cada una lleva a la prueba.",
-    allServices: "Ver los servicios en detalle",
-    seeProof: "Míralo en",
-    resultsTitle: "Dejé huella",
-    resultsIntro:
-      "Tres selecciones públicas de 2026. Cada una con la página donde figura mi nombre y la del resultado oficial.",
-    resultsMore: "Ver la prueba completa",
-    resultsCaption: "Huellas de dinosaurio en la pared de Cal Orck'o, Sucre.",
-    runwayTitle: "La pasarela",
-    runwayIntro:
-      "Cinco productos terminados pasan uno por uno. Dale play, y si te gusta, pruébalo.",
-    runwayCaption: "Pasarela en la ruta del Takesi, Yungas de La Paz.",
-    allProjects: "Ver todos los proyectos",
-    arrivalCaption:
-      "Puente del Curichi La Madre, una reserva dentro de la ciudad.",
-    aboutTitle: "Aquí vivo",
-    about:
-      "Soy Rodrigo Ricaldez Martinez, Developer Full Stack Web3 en Santa Cruz de la Sierra, Bolivia. Busco proyectos y equipos donde haya mucho por construir.",
-    stack:
-      "Trabajo con TypeScript, React, Next.js, React Native, Rust, Solana (Anchor), Stellar (Soroban), Node.js y PostgreSQL.",
-    languages:
-      "Idiomas: español (nativo). Inglés: lo leo y lo escribo para trabajar; mi conversación es básica.",
-    contactTitle: "Escríbeme",
-    direct: "O directo por",
-    sloth: "El perezoso lee, pero no contesta. Contesta Rodrigo.",
+    line: "Armo el producto completo: la app, el backend y el contrato. En Solana y Stellar.",
+    motto: "Si no existe, se crea.",
+    seeWork: "Ver mi trabajo",
+    write: "Escribirme",
+    place: "Santa Cruz de la Sierra, Bolivia",
     portrait: "Rodrigo Ricaldez Martinez",
+    figures: "Tres resultados comprobables",
+    cover: {
+      "scf-45": ["1 de 8", "premiados", "Stellar Community Fund #45, con Pollar"],
+      "the-bridge": ["1 de 13", "seleccionadas", "The Bridge Accelerator, con Pollar"],
+      dev3pack: ["#38", "de más de 380 proyectos", "Dev3pack Global Hackathon, con Hivework"],
+    },
+    resultsTitle: "Resultados que puedes comprobar",
+    resultsIntro:
+      "Participé en tres selecciones públicas en 2026. Cada una tiene dos links: donde figura mi nombre en el equipo y el resultado oficial.",
+    fullProof: "Ver la prueba completa",
+    workTitle: "Lo que he construido",
+    workIntro:
+      "Cinco productos terminados. Cada uno con su video y un link para probarlo.",
+    builtWith: "Hecho con",
+    more: "Conocer más",
+    allProjects: "Ver todos los proyectos",
+    servicesTitle: "En qué te puedo ayudar",
+    servicesIntro:
+      "Cosas que ya hice en productos que existen. Cada una lleva a un ejemplo.",
+    seeIn: "Míralo en",
+    allServices: "Ver los servicios en detalle",
+    aboutTitle: "Sobre mí",
+    about:
+      "Soy Rodrigo, de Santa Cruz de la Sierra, Bolivia. Hago productos Web3 de punta a punta y me gustan las hackatones: ahí aprendí a terminar las cosas rápido y a mostrarlas funcionando. Busco proyectos y equipos donde haya mucho por construir.",
+    facts: [
+      [
+        "Estudio",
+        "Técnico Superior en Electrónica e Ingeniería de Sistemas, en la Escuela Militar de Ingeniería.",
+      ],
+      [
+        "Trabajo con",
+        "TypeScript, React, Next.js, React Native, Rust, Solana (Anchor), Stellar (Soroban), Node.js y PostgreSQL.",
+      ],
+      [
+        "Idiomas",
+        "Español (nativo). Inglés: lo leo y lo escribo para trabajar; mi conversación es básica.",
+      ],
+    ],
+    community: "Comunidad",
+    communityText:
+      "Figuro como host en Luma de dos eventos Web3 en Santa Cruz:",
+    communityAnd: "y",
+    chess: "Fuera del código",
+    chessText: "Ajedrez. Título Arena Candidate Master de",
+    cv: "Descargar mi CV (PDF)",
+    contactTitle: "Escríbeme",
+    contactIntro: "Cuéntame qué quieres construir. Respondo por correo.",
+    direct: "También por",
+    bear: "El oso baja a chismear cada vez que alguien escribe.",
   },
   en: {
     role: "Full Stack Web3 Developer",
-    line: "I build the whole product, from the interface to the contract, on Solana and Stellar.",
-    services: "Services",
-    contact: "Contact",
-    start:
-      "You are on the summit of Huayna Potosí, at 6,088 m. This page goes down through Bolivia to Santa Cruz de la Sierra, where I live: 416 m.",
-    altimeter: "Altimeter: sections of this page",
-    places: {
-      cumbre: "Huayna Potosí",
-      salar: "Uyuni salt flat",
-      huellas: "Sucre valleys",
-      pasarela: "Yungas",
-      llano: "Santa Cruz de la Sierra",
-    },
-    servicesTitle: "What I do",
-    servicesIntro:
-      "Five things I have already done in products that exist. Each one links to the proof.",
-    allServices: "See the services in detail",
-    seeProof: "See it in",
-    resultsTitle: "I left tracks",
-    resultsIntro:
-      "Three public selections from 2026. Each one with the page that lists my name and the official result.",
-    resultsMore: "See the full proof",
-    resultsCaption: "Dinosaur tracks on the wall of Cal Orck'o, Sucre.",
-    runwayTitle: "The catwalk",
-    runwayIntro:
-      "Five finished products walk by, one at a time. Press play, and if you like it, try it.",
-    runwayCaption: "Catwalk on the Takesi trail, Yungas of La Paz.",
-    allProjects: "See every project",
-    arrivalCaption: "Curichi La Madre bridge, a reserve inside the city.",
-    aboutTitle: "I live here",
-    about:
-      "I am Rodrigo Ricaldez Martinez, a Full Stack Web3 Developer in Santa Cruz de la Sierra, Bolivia. I am looking for projects and teams with a lot left to build.",
-    stack:
-      "I work with TypeScript, React, Next.js, React Native, Rust, Solana (Anchor), Stellar (Soroban), Node.js and PostgreSQL.",
-    languages:
-      "Languages: Spanish (native). English: I read and write it for work; my spoken English is basic.",
-    contactTitle: "Write to me",
-    direct: "Or straight on",
-    sloth: "The sloth reads, but never replies. Rodrigo does.",
+    line: "I build the whole product: the app, the backend and the contract. On Solana and Stellar.",
+    motto: "If it doesn't exist, I build it.",
+    seeWork: "See my work",
+    write: "Write to me",
+    place: "Santa Cruz de la Sierra, Bolivia",
     portrait: "Rodrigo Ricaldez Martinez",
+    figures: "Three results you can check",
+    cover: {
+      "scf-45": ["1 of 8", "awarded", "Stellar Community Fund #45, with Pollar"],
+      "the-bridge": ["1 of 13", "selected", "The Bridge Accelerator, with Pollar"],
+      dev3pack: ["#38", "of more than 380 projects", "Dev3pack Global Hackathon, with Hivework"],
+    },
+    resultsTitle: "Results you can check",
+    resultsIntro:
+      "I took part in three public selections in 2026. Each has two links: where my name appears on the team, and the official result.",
+    fullProof: "See the full proof",
+    workTitle: "What I have built",
+    workIntro:
+      "Five finished products. Each with its video and a link to try it.",
+    builtWith: "Built with",
+    more: "Learn more",
+    allProjects: "See all projects",
+    servicesTitle: "How I can help",
+    servicesIntro:
+      "Things I have already done in products that exist. Each one links to an example.",
+    seeIn: "See it in",
+    allServices: "See the services in detail",
+    aboutTitle: "About me",
+    about:
+      "I'm Rodrigo, from Santa Cruz de la Sierra, Bolivia. I build Web3 products end to end and I like hackathons: that's where I learned to finish things fast and show them working. I'm looking for projects and teams with a lot left to build.",
+    facts: [
+      [
+        "Studying",
+        "Electronics (Técnico Superior) and Systems Engineering, at Escuela Militar de Ingeniería.",
+      ],
+      [
+        "I work with",
+        "TypeScript, React, Next.js, React Native, Rust, Solana (Anchor), Stellar (Soroban), Node.js and PostgreSQL.",
+      ],
+      [
+        "Languages",
+        "Spanish (native). English: I read and write it for work; my spoken English is basic.",
+      ],
+    ],
+    community: "Community",
+    communityText:
+      "I'm listed as a host on Luma for two Web3 events in Santa Cruz:",
+    communityAnd: "and",
+    chess: "Outside of code",
+    chessText: "Chess. Arena Candidate Master title,",
+    cv: "Download my CV (PDF)",
+    contactTitle: "Write to me",
+    contactIntro: "Tell me what you want to build. I reply by email.",
+    direct: "Also on",
+    bear: "The bear swims down to snoop every time someone writes.",
   },
 } as const;
 
-function Summit({ locale }: { locale: Locale }) {
-  const t = copy[locale];
+/** Un animal por producto: la misma calcomanía lo acompaña en su tarjeta. */
+const stickers: Record<string, { src: string; w: number; h: number }> = {
+  electrorex: { src: "/bio/jaguar.webp", w: 760, h: 666 },
+  "michi-hack": { src: "/bio/guacamayos.webp", w: 700, h: 538 },
+  "hack-box-jungle": { src: "/bio/tucan.webp", w: 700, h: 354 },
+  "backlog-pictures": { src: "/bio/mariposa.webp", w: 520, h: 262 },
+  "ant-scribble": { src: "/bio/rana.webp", w: 520, h: 301 },
+};
 
+function Sticker({
+  src,
+  w,
+  h,
+  className,
+}: {
+  src: string;
+  w: number;
+  h: number;
+  className: string;
+}) {
   return (
-    <section
-      className="cumbre"
-      id="cumbre"
-      data-metres-from="6088"
-      data-metres-to="3656"
-    >
-      <Photo
-        className="cumbre-foto"
-        name="cumbre"
-        sizes="(max-width: 760px) 200vw, 100vw"
-        eager
-      />
-      <h1>
-        <span>Rodrigo</span> <span>Ricaldez</span> <span>Martinez</span>
-      </h1>
-      <Photo
-        className="cumbre-foto cumbre-frente"
-        name="cumbre-frente"
-        sizes="(max-width: 760px) 200vw, 100vw"
-        eager
-      />
-      <div className="cumbre-texto">
-        <p className="cumbre-rol">{t.role}</p>
-        <p>{t.line}</p>
-        <div className="acciones">
-          <Link className="boton" href={`/${locale}/services`}>
-            {t.services}
-          </Link>
-          <Link className="boton boton-segundo" href={`/${locale}/contact`}>
-            {t.contact}
-          </Link>
-        </div>
-      </div>
-      <p className="cumbre-lugar">{t.start}</p>
-    </section>
+    <Image
+      className={className}
+      src={src}
+      alt=""
+      width={w}
+      height={h}
+      loading="lazy"
+      aria-hidden="true"
+    />
   );
 }
 
-/**
- * Mar de nubes de los Yungas, en dos capas. Se cruza dos veces: al dejar la
- * cumbre y al entrar a la selva. No ocupa lugar: flota sobre la unión de dos
- * tramos.
- */
-function Clouds() {
-  return (
-    <div className="nubes" aria-hidden="true">
-      <Photo className="nubes-lejos" name="nubes" sizes="150vw" />
-      <Photo className="nubes-cerca" name="nubes" sizes="190vw" />
-    </div>
-  );
-}
-
-function SaltFlat({ locale }: { locale: Locale }) {
+function Cover({ locale }: { locale: Locale }) {
   const t = copy[locale];
 
   return (
-    <section
-      className="salar"
-      id="salar"
-      data-metres-from="3656"
-      data-metres-to="2790"
-    >
-      <Photo className="salar-horizonte" name="salar" sizes="100vw" />
-      <div className="contenido">
-        <header className="salar-titulo">
-          <h2>
-            <span>{t.servicesTitle}</span>
-          </h2>
-          <p data-gesto="baja">{t.servicesIntro}</p>
-        </header>
-
-        <ul className="oficios">
-          {services.map((service) => {
-            const product = getProduct(service.proof.productId);
-            if (!product) return null;
-
-            return (
-              <li key={service.id} data-gesto="fila">
-                <div className="oficio-texto">
-                  <h3>
-                    <Link href={`/${locale}/services#${service.id}`}>
-                      {service.name[locale]}
-                    </Link>
-                  </h3>
-                  <p>{service.line[locale]}</p>
-                </div>
-                <a className="oficio-prueba" href={`#${product.id}`}>
-                  <Image
-                    src={`/productos/${product.poster.name}.webp`}
-                    alt=""
-                    width={320}
-                    height={180}
-                    sizes="200px"
-                  />
-                  <span>
-                    {t.seeProof} <strong>{product.name}</strong>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-
-        <Link className="boton" href={`/${locale}/services`}>
-          {t.allServices}
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-function Tracks({ locale }: { locale: Locale }) {
-  const t = copy[locale];
-
-  return (
-    <section
-      className="huellas"
-      id="huellas"
-      data-metres-from="2790"
-      data-metres-to="1500"
-    >
-      <Photo className="huellas-pared" name="huellas" sizes="100vw" />
-      <div className="contenido">
-        <header>
-          <h2 data-gesto="pisa">{t.resultsTitle}</h2>
-          <p data-gesto="baja">{t.resultsIntro}</p>
-        </header>
-        {results.map((result) => (
-          <ResultRow
-            result={result}
-            locale={locale}
-            more={t.resultsMore}
-            key={result.id}
-          />
-        ))}
-        <p className="lugar">{t.resultsCaption}</p>
-      </div>
-    </section>
-  );
-}
-
-function Runway({ locale }: { locale: Locale }) {
-  const t = copy[locale];
-
-  return (
-    <section
-      className="pasarela"
-      id="pasarela"
-      data-metres-from="1500"
-      data-metres-to="440"
-    >
-      <div className="pasarela-fondo" aria-hidden="true">
-        <Photo name="selva" sizes="100vw" />
-      </div>
-
-      <header className="pasarela-entrada">
-        <div>
-          <h2>{t.runwayTitle}</h2>
-          <p data-gesto="baja">{t.runwayIntro}</p>
-        </div>
-        <figure>
-          <div className="ventana">
-            <Photo
-              name="takesi"
-              locale={locale}
-              sizes="(max-width: 900px) 100vw, 50vw"
-            />
+    <section className="b-portada" data-bioma="hielo">
+      <div className="b-portada-foto" aria-hidden="true" />
+      <div className="b-portada-cuerpo">
+        <div className="b-portada-texto">
+          <p className="b-rol">{t.role}</p>
+          <h1 className="b-nombre" data-mat="hielo">
+            <span>Rodrigo</span>
+            <span>Ricaldez</span>
+            <span>Martinez</span>
+          </h1>
+          <p className="b-linea">{t.line}</p>
+          <div className="b-acciones">
+            <a className="b-btn" data-mat="hielo" href="#trabajo">
+              {t.seeWork}
+            </a>
+            <a className="b-btn" data-mat="pizarra" href="#contacto">
+              {t.write}
+            </a>
           </div>
-          <figcaption className="lugar">{t.runwayCaption}</figcaption>
-        </figure>
+        </div>
+
+        <div className="b-retrato">
+          <Image
+            className="b-retrato-foto"
+            src="/bio/rodrigo.webp"
+            alt={t.portrait}
+            width={920}
+            height={891}
+            priority
+            sizes="(max-width: 760px) 56vw, 420px"
+          />
+          <p className="b-lema">{t.motto}</p>
+          <p className="b-lugar">{t.place}</p>
+          <Image
+            className="b-oso"
+            src="/bio/oso.webp"
+            alt=""
+            width={640}
+            height={322}
+            aria-hidden="true"
+            priority
+          />
+        </div>
+      </div>
+
+      <ul className="b-cifras" aria-label={t.figures}>
+        {results.map((result) => {
+          const [figure, what, where] = t.cover[result.id];
+          return (
+            <li key={result.id}>
+              <Link className="b-placa" href={`/${locale}/proof/${result.id}`}>
+                <strong>{figure}</strong>
+                <span>
+                  <b>{what}</b> {where}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function Results({ locale }: { locale: Locale }) {
+  const t = copy[locale];
+
+  return (
+    <section className="b-seccion b-resultados" id="resultados" data-bioma="roca">
+      <header className="b-cabeza">
+        <h2 className="b-titulo" data-mat="caliza">
+          {t.resultsTitle}
+        </h2>
+        <p>{t.resultsIntro}</p>
       </header>
 
-      <div className="pasarela-pases">
-        {products.map((product) => (
-          <RunwayPass product={product} locale={locale} key={product.id} />
+      <div className="b-losas">
+        {results.map((result) => (
+          <article className="b-losa" key={result.id} data-llega>
+            <p className="b-losa-cifra">{t.cover[result.id][0]}</p>
+            <p className="b-losa-que">{result.figureLabel[locale]}</p>
+            <h3>{result.name}</h3>
+            <p className="b-losa-frase">{result.sentence[locale]}</p>
+            <div className="b-losa-links">
+              {result.links.slice(0, 2).map((link) => (
+                <a
+                  className="b-btn b-btn-chico"
+                  data-mat="pizarra"
+                  href={link.href}
+                  key={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {link.label[locale]}
+                </a>
+              ))}
+            </div>
+            <Link className="b-enlace" href={`/${locale}/proof/${result.id}`}>
+              {t.fullProof}
+              <span className="solo-lector">: {result.name}</span>
+            </Link>
+          </article>
         ))}
       </div>
+    </section>
+  );
+}
 
-      <p className="pasarela-salida">
-        <Link className="boton boton-segundo" href={`/${locale}/projects`}>
+function Work({ locale }: { locale: Locale }) {
+  const t = copy[locale];
+
+  return (
+    <section className="b-seccion b-trabajo" id="trabajo" data-bioma="selva">
+      <Sticker className="b-hoja b-hoja-a" src="/bio/hoja-a.webp" w={700} h={736} />
+      <Sticker className="b-hoja b-hoja-b" src="/bio/hoja-b.webp" w={700} h={562} />
+
+      <header className="b-cabeza">
+        <h2 className="b-titulo" data-mat="papel">
+          {t.workTitle}
+        </h2>
+        <p>{t.workIntro}</p>
+      </header>
+
+      <div className="b-productos">
+        {products.map((product) => {
+          const sticker = stickers[product.id];
+          return (
+            <article className="b-producto" id={product.id} key={product.id} data-llega>
+              <div className="b-tablero">
+                <ProductVideo product={product} locale={locale} />
+              </div>
+              <div className="b-hoja-papel">
+                {sticker ? (
+                  <Sticker className="b-calco" {...sticker} />
+                ) : null}
+                <h3>{product.name}</h3>
+                <p>{product.line[locale]}</p>
+                <ul className="b-tablitas" aria-label={t.builtWith}>
+                  {product.stack.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <ProductActions product={product} locale={locale} />
+                <Link
+                  className="b-enlace b-enlace-tinta"
+                  href={`/${locale}/projects/${product.id}`}
+                >
+                  {t.more}
+                  <span className="solo-lector">: {product.name}</span>
+                </Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <p className="b-cierre">
+        <Link className="b-btn" data-mat="tablones" href={`/${locale}/projects`}>
           {t.allProjects}
         </Link>
       </p>
@@ -290,7 +333,113 @@ function Runway({ locale }: { locale: Locale }) {
   );
 }
 
-/** Formulario con el perezoso asomado detrás. Es la única sorpresa del sitio. */
+function Services({ locale }: { locale: Locale }) {
+  const t = copy[locale];
+
+  return (
+    <section className="b-seccion b-servicios" id="servicios" data-bioma="desierto">
+      <header className="b-cabeza">
+        <h2 className="b-titulo" data-mat="arena">
+          {t.servicesTitle}
+        </h2>
+        <p>{t.servicesIntro}</p>
+      </header>
+
+      <ol className="b-tablillas">
+        {services.map((service, index) => {
+          const proof = getProduct(service.proof.productId);
+          return (
+            <li className="b-tablilla" key={service.id} data-llega>
+              <span className="b-tablilla-n" aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3>{service.name[locale]}</h3>
+              <p>{service.line[locale]}</p>
+              {proof ? (
+                <Link
+                  className="b-btn b-btn-chico"
+                  data-mat="arena"
+                  href={`/${locale}/projects/${proof.id}`}
+                >
+                  {t.seeIn} {proof.name}
+                </Link>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+
+      <p className="b-cierre">
+        <Link className="b-btn" data-mat="pizarra" href={`/${locale}/services`}>
+          {t.allServices}
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+/** Quién es, en el llano. También cierra la página de contacto. */
+export function About({ locale }: { locale: Locale }) {
+  const t = copy[locale];
+
+  return (
+    <section className="b-seccion b-sobre" id="sobre-mi" data-bioma="llano">
+      <div className="b-letrero" data-llega>
+        <h2 className="b-titulo" data-mat="tabla">
+          {t.aboutTitle}
+        </h2>
+        <p>{t.about}</p>
+        <a
+          className="b-btn"
+          data-mat="tabla"
+          href={`/cv/Rodrigo_Ricaldez_CV_${locale}.pdf`}
+          download
+        >
+          {t.cv}
+        </a>
+      </div>
+
+      <dl className="b-tablas">
+        {t.facts.map(([term, text]) => (
+          <div key={term} data-llega>
+            <dt>{term}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+        <div data-llega>
+          <dt>{t.community}</dt>
+          <dd>
+            {t.communityText}{" "}
+            <a href="https://luma.com/rnfuh5g6" target="_blank" rel="noreferrer">
+              Stellar Meet Up SCZ
+            </a>{" "}
+            {t.communityAnd}{" "}
+            <a href="https://luma.com/3nab3drv" target="_blank" rel="noreferrer">
+              Aleph Hackathon Santa Cruz #3
+            </a>
+            .
+          </dd>
+        </div>
+        <div data-llega>
+          <dt>{t.chess}</dt>
+          <dd>
+            {t.chessText}{" "}
+            <a
+              href="https://ratings.fide.com/profile/3342735"
+              target="_blank"
+              rel="noreferrer"
+            >
+              FIDE Online Arena
+            </a>
+            .
+          </dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+/** Formulario bajo el agua. El oso es la única sorpresa del sitio. */
 export function ContactPlate({
   locale,
   enabled,
@@ -301,11 +450,11 @@ export function ContactPlate({
   const t = copy[locale];
 
   return (
-    <div className="carta" data-gesto="carta">
-      <Photo className="carta-perezoso" name="perezoso" sizes="260px" />
-      <div className="carta-hoja">
+    <div className="b-carta">
+      <Sticker className="b-buzo" src="/bio/oso.webp" w={640} h={322} />
+      <div className="b-carta-hoja">
         <ContactForm locale={locale} enabled={enabled} />
-        <p className="carta-directo">
+        <p className="b-carta-directo">
           {t.direct}{" "}
           {channels.map((channel) => (
             <a
@@ -319,60 +468,28 @@ export function ContactPlate({
           ))}
         </p>
       </div>
-      <p className="carta-chiste">{t.sloth}</p>
+      <p className="b-carta-chiste">{t.bear}</p>
     </div>
   );
 }
 
-export function About({ locale }: { locale: Locale }) {
+function Contact({ locale, enabled }: { locale: Locale; enabled: boolean }) {
   const t = copy[locale];
 
   return (
-    <div className="quien" data-gesto="reparte">
-      <Image
-        src="/rodrigo.webp"
-        alt={t.portrait}
-        width={200}
-        height={200}
-        sizes="200px"
-      />
-      <p className="quien-texto">{t.about}</p>
-      <p>{t.stack}</p>
-      <p>{t.languages}</p>
-    </div>
-  );
-}
+    <section className="b-seccion b-contacto" id="contacto" data-bioma="mar">
+      <Sticker className="b-punta" src="/bio/punta.webp" w={1600} h={747} />
+      <Sticker className="b-tiburon" src="/bio/tiburon.webp" w={900} h={208} />
+      <Sticker className="b-pez b-pez-1" src="/bio/pez.webp" w={420} h={145} />
+      <Sticker className="b-pez b-pez-2" src="/bio/pez.webp" w={420} h={145} />
 
-function Lowlands({
-  locale,
-  contactEnabled,
-}: {
-  locale: Locale;
-  contactEnabled: boolean;
-}) {
-  const t = copy[locale];
-
-  return (
-    <section
-      className="llano"
-      id="llano"
-      data-metres-from="440"
-      data-metres-to="416"
-    >
-      <figure className="llano-puente">
-        <Photo name="puente" locale={locale} sizes="100vw" />
-        <figcaption className="lugar">{t.arrivalCaption}</figcaption>
-      </figure>
-      <div className="contenido llano-cuerpo">
-        <div>
-          <h2 data-gesto="abre">{t.aboutTitle}</h2>
-          <About locale={locale} />
-        </div>
-        <div>
-          <h2 data-gesto="abre">{t.contactTitle}</h2>
-          <ContactPlate locale={locale} enabled={contactEnabled} />
-        </div>
-      </div>
+      <header className="b-cabeza">
+        <h2 className="b-titulo" data-mat="hielo">
+          {t.contactTitle}
+        </h2>
+        <p>{t.contactIntro}</p>
+      </header>
+      <ContactPlate locale={locale} enabled={enabled} />
     </section>
   );
 }
@@ -384,25 +501,15 @@ export function Home({
   locale: Locale;
   contactEnabled: boolean;
 }) {
-  const t = copy[locale];
-  const stops = [
-    { id: "cumbre", metres: 6088, place: t.places.cumbre },
-    { id: "salar", metres: 3656, place: t.places.salar },
-    { id: "huellas", metres: 2790, place: t.places.huellas },
-    { id: "pasarela", metres: 1500, place: t.places.pasarela },
-    { id: "llano", metres: 416, place: t.places.llano },
-  ];
-
   return (
     <SiteShell locale={locale} path="">
-      <Altimeter locale={locale} stops={stops} label={t.altimeter} />
-      <Summit locale={locale} />
-      <Clouds />
-      <SaltFlat locale={locale} />
-      <Tracks locale={locale} />
-      <Clouds />
-      <Runway locale={locale} />
-      <Lowlands locale={locale} contactEnabled={contactEnabled} />
+      <BiomeMotion />
+      <Cover locale={locale} />
+      <Results locale={locale} />
+      <Work locale={locale} />
+      <Services locale={locale} />
+      <About locale={locale} />
+      <Contact locale={locale} enabled={contactEnabled} />
     </SiteShell>
   );
 }
