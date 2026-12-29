@@ -1032,6 +1032,9 @@
   z-index: -1;
   height: auto;
   opacity: 0.75;
+  /* Las fotos miran a la izquierda y los animales cruzan hacia la derecha:
+     van espejadas para que naden de frente. */
+  scale: -1 1;
 }
 .b-tiburon {
   top: 46%;

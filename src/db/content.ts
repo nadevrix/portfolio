@@ -105,7 +105,10 @@ async function loadDatabaseProjects(): Promise<Project[]> {
 const getCachedDatabaseProjects = unstable_cache(
   loadDatabaseProjects,
   ["portfolio-projects"],
-  { revalidate: 300, tags: ["portfolio-projects"] },
+  // The projects only change when they are seeded, and a deploy follows that.
+  // A short window made every visited page rewrite its cache entry all day,
+  // which eats the 1,000 daily KV writes of the free plan.
+  { revalidate: 86_400, tags: ["portfolio-projects"] },
 );
 
 export async function getPortfolioProjects(): Promise<Project[]> {

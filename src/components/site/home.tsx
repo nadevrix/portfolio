@@ -48,7 +48,7 @@ const copy = {
     facts: [
       [
         "Estudio",
-        "Ingeniería de Sistemas y Técnico Superior en Electrónica, en la Escuela Militar de Ingeniería.",
+        "Dos carreras a la vez en la Escuela Militar de Ingeniería: Ingeniería en Sistemas y Técnico Superior en Sistemas Electrónicos.",
       ],
       [
         "Trabajo con",
@@ -102,7 +102,7 @@ const copy = {
     facts: [
       [
         "Studying",
-        "Systems Engineering and Electronics (Técnico Superior), at Escuela Militar de Ingeniería.",
+        "Two programs at the same time at the Military School of Engineering (EMI): Systems Engineering, and a Higher Technical Degree in Electronic Systems.",
       ],
       [
         "I work with",
