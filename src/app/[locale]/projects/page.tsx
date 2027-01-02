@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RunwayPass } from "@/components/site/runway";
+import { Shelf } from "@/components/site/shelf";
 import { SiteShell } from "@/components/site/shell";
 import { localize, type Locale, type Project } from "@/data/projects";
 import { products } from "@/data/showcase";
@@ -14,7 +15,8 @@ const copy = {
   es: {
     title: "Productos",
     intro:
-      "Primero los terminados, con su video. Abajo está el resto: experimentos, especificaciones y trabajo en equipo.",
+      "Primero los que ya funcionan, con su video. Abajo está el resto: experimentos, especificaciones y trabajo en equipo.",
+    jump: "Ir a un producto",
     own: "Más proyectos míos",
     ownIntro: "Prototipos, juegos y especificaciones que hice solo.",
     team: "En equipo",
@@ -23,7 +25,8 @@ const copy = {
   en: {
     title: "Products",
     intro:
-      "First the finished ones, with their video. The rest is below: experiments, specifications and team work.",
+      "First the ones that already work, with their video. The rest is below: experiments, specifications and team work.",
+    jump: "Go to a product",
     own: "More projects of mine",
     ownIntro: "Prototypes, games and specifications I made on my own.",
     team: "In a team",
@@ -79,6 +82,10 @@ export default async function ProjectsPage({ params }: PageProps) {
           <p>{t.intro}</p>
         </div>
       </header>
+
+      <div className="contenido">
+        <Shelf locale={locale} label={t.jump} anchors />
+      </div>
 
       <div className="contenido pases-pagina">
         {products.map((product) => (

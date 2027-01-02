@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import type { Locale } from "@/data/projects";
 import { formatDuration, type Product } from "@/data/showcase";
+import { Animal } from "./shelf";
 import { VideoStage } from "./video-stage";
 
 const copy = {
@@ -23,6 +24,32 @@ const copy = {
     more: "Learn more",
   },
 } as const;
+
+/** El cartel de un producto, con el mismo nombre de transición que su video. */
+export function ProductPoster({
+  product,
+  locale,
+}: {
+  product: Product;
+  locale: Locale;
+}) {
+  return (
+    <ViewTransition
+      name={`pantalla-${product.id}`}
+      share="pantalla"
+      default="none"
+    >
+      <Image
+        src={`/productos/${product.poster.name}.webp`}
+        alt={product.poster.alt[locale]}
+        width={1280}
+        height={720}
+        sizes="(max-width: 960px) 100vw, 640px"
+        loading="lazy"
+      />
+    </ViewTransition>
+  );
+}
 
 export function ProductVideo({
   product,
@@ -116,8 +143,11 @@ export function RunwayPass({
       >
         {product.name}
       </Name>
-      <ProductVideo product={product} locale={locale} />
-      <div className="pase-datos" data-gesto="reparte">
+      <div className="b-tablero">
+        <ProductVideo product={product} locale={locale} />
+      </div>
+      <div className="b-hoja-papel pase-datos" data-gesto="reparte">
+        <Animal product={product} className="b-calco" />
         <p className="pase-linea">{product.line[locale]}</p>
         <div>
           <p className="pase-hecho">

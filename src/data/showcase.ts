@@ -27,10 +27,49 @@ export type Product = {
   repo: string;
   video: { id: string; seconds: number; title: string };
   poster: { name: string; alt: Text };
+  /** Su animal: una foto recortada que lo acompaña en todo el sitio. */
+  animal: { src: string; w: number; h: number };
   stack: string[];
 };
 
 export const products: Product[] = [
+  {
+    id: "word-in",
+    name: "Word In",
+    line: {
+      es: "Una voz para personas sordas en llamadas de grupo. Haces señas y la llamada te escucha; los demás hablan y lees quién dijo qué.",
+      en: "A voice for Deaf people in group calls. You sign and the call hears you; the others talk and you read who said what.",
+    },
+    story: {
+      es: [
+        "En una llamada, la app muestra a quien hace ruido. Quien hace señas no suena, y cuando termina de escribir en el chat ya cambiaron de tema. Word In avisa «Ana is signing» apenas suben las manos y guarda el turno antes de traducir la primera palabra.",
+        "Después dice la frase por partes, mientras la persona sigue haciendo señas. Lee la lengua de señas americana (ASL) con la API de Sign-Speak. Es una extensión de Chrome y también un programa de escritorio.",
+      ],
+      en: [
+        "In a call, the app shows whoever makes noise. Someone who signs makes none, and by the time they finish typing in the chat the topic is gone. Word In says \"Ana is signing\" the moment the hands go up, and saves the turn before translating the first word.",
+        "Then it speaks the sentence in parts while the person keeps signing. It reads American Sign Language (ASL) with the Sign-Speak API. It is a Chrome extension and also a desktop program.",
+      ],
+    },
+    note: {
+      es: "Todavía no lo probaron personas sordas. Para usarlo hace falta un código de acceso, porque leer señas cuesta por minuto.",
+      en: "Deaf people have not tested it yet. Using it takes an access code, because reading signs costs money per minute.",
+    },
+    repo: "https://github.com/nadevrix/word-in",
+    video: {
+      id: "iZkKu6HmdTg",
+      seconds: 159,
+      title: "Word In: a voice for Deaf people in group calls",
+    },
+    poster: {
+      name: "word-in",
+      alt: {
+        es: "Llamada de cuatro personas con Word In: la luz cae sobre Ana, que hace señas, y abajo se lee «I ordered two pizzas»",
+        en: "Call with four people using Word In: the light falls on Ana, who signs, and below it reads \"I ordered two pizzas\"",
+      },
+    },
+    animal: { src: "/bio/panda.webp", w: 436, h: 700 },
+    stack: ["JavaScript", "Chrome Extension", "Electron", "WebRTC", "Cloudflare", "Sign-Speak API"],
+  },
   {
     id: "electrorex",
     name: "Electrorex",
@@ -69,7 +108,131 @@ export const products: Product[] = [
         en: "Electrorex simulator: an amber wallet, an ESP32 board and a gate that opens when someone pays",
       },
     },
+    animal: { src: "/bio/jaguar.webp", w: 467, h: 640 },
     stack: ["Next.js", "Node.js", "PostgreSQL", "Solidity", "Three.js", "Cloudflare"],
+  },
+  {
+    id: "chamelotgame",
+    name: "ChamelotGame",
+    line: {
+      es: "Juegos web gratis donde eres la misma persona, con la misma ropa, en todos. Quien hace el juego vende mejoras y cobra en USDC.",
+      en: "Free web games where you are the same person, in the same clothes, in every one. Whoever makes the game sells upgrades and is paid in USDC.",
+    },
+    story: {
+      es: [
+        "Eliges la ropa una vez. Cada juego pregunta qué llevas puesto y lo dibuja a su manera: en 3D, en píxeles, cosido en una pelota, recortado en papel o escrito con letras.",
+        "Todo juego se puede terminar gratis. Si compras una mejora, un contrato en Soroban le paga a quien hizo el juego en el mismo momento. Cualquiera puede subir el suyo en un ZIP.",
+      ],
+      en: [
+        "You choose your clothes once. Each game asks what you are wearing and draws it its own way: in 3D, in pixels, stitched into a ball, cut out of paper or typed with letters.",
+        "Every game is free to finish. If you buy an upgrade, a Soroban contract pays whoever made the game in the same moment. Anyone can upload their own as a ZIP.",
+      ],
+    },
+    note: {
+      es: "Los pagos corren en la red de prueba de Stellar: el dinero no es real. Hay una wallet de prueba para quien no tiene una.",
+      en: "Payments run on the Stellar test network: the money is not real. There is a test wallet for anyone without one.",
+    },
+    tryIt: {
+      href: "https://chamelotgame.pages.dev",
+      label: { es: "Jugar ahora", en: "Play now" },
+    },
+    repo: "https://github.com/nadevrix/chamelotgame",
+    video: {
+      id: "cBE2bUCnfm4",
+      seconds: 56,
+      title: "ChamelotGame: dress once, play everything",
+    },
+    poster: {
+      name: "chamelotgame",
+      alt: {
+        es: "El mismo personaje, con sombrero de flores y lentes de corazón, dibujado de cinco maneras en cinco juegos",
+        en: "The same character, with a flowered hat and heart glasses, drawn five ways in five games",
+      },
+    },
+    animal: { src: "/bio/camaleon.webp", w: 851, h: 430 },
+    stack: ["JavaScript", "Three.js", "Rust", "Soroban", "Stellar"],
+  },
+  {
+    id: "yarnvasion",
+    name: "Yarnvasion",
+    line: {
+      es: "Juego de fiesta en el navegador. Unos extraterrestres de lana cambian la prueba cada diez segundos y el último en pie vuelve a casa.",
+      en: "A party game in the browser. Knitted aliens switch the test every ten seconds and the last one standing goes home.",
+    },
+    story: {
+      es: [
+        "Son seis pruebas en orden al azar: pisos calientes, láseres, hielo, una pizza que se acaba, un ventilador y una balsa suelta. Se juega contra bots, contra el reloj o en línea con hasta doce personas.",
+        "En una sala privada los celulares se conectan directo entre ellos. Los personajes están modelados en Blender y cubiertos con fotos de tejido real.",
+      ],
+      en: [
+        "There are six tests in random order: hot tiles, lasers, ice, a pizza that runs out, a fan and a loose raft. You play against bots, against the clock or online with up to twelve people.",
+        "In a private room the phones connect straight to each other. The characters are modeled in Blender and covered with photos of real knitting.",
+      ],
+    },
+    note: {
+      es: "Gratis, sin cuenta y sin instalar nada. Funciona en celular y en computadora.",
+      en: "Free, with no account and nothing to install. It works on phones and computers.",
+    },
+    tryIt: {
+      href: "https://nadevrix.itch.io/yarnvasion",
+      label: { es: "Jugar en itch.io", en: "Play on itch.io" },
+    },
+    repo: "https://github.com/nadevrix/yarnvasion",
+    video: {
+      id: "K6c0LMIa_-o",
+      seconds: 62,
+      title: "Yarnvasion: a knitted party game in the browser",
+    },
+    poster: {
+      name: "yarnvasion",
+      alt: {
+        es: "Un muñeco tejido corre para escapar de un láser mientras un reloj marca nueve",
+        en: "A knitted doll runs from a laser while a clock shows nine",
+      },
+    },
+    animal: { src: "/bio/oveja.webp", w: 665, h: 560 },
+    stack: ["JavaScript", "Three.js", "WebRTC", "Cloudflare Workers", "Blender"],
+  },
+  {
+    id: "muscle-paint",
+    name: "Muscle Paint",
+    line: {
+      es: "Un entrenador que mira cómo te deja cada ejercicio. Lee tu pulso y tu respiración con la cámara y pinta los músculos que trabajaste.",
+      en: "A trainer that looks at how each exercise leaves you. It reads your pulse and breathing with the camera and paints the muscles you worked.",
+    },
+    story: {
+      es: [
+        "Haces el ejercicio con la cámara apagada. Después te sientas y la app lee cómo te recuperas. Si todavía te falta el aire, el siguiente ejercicio es más liviano y el descanso más largo.",
+        "Es la misma app en el navegador, en Android y en la computadora. El video no sale de tu equipo; el pulso y la respiración sí llegan a Presage, que hace la lectura, y la app lo dice antes de prender la cámara.",
+      ],
+      en: [
+        "You do the move with the camera off. Then you sit down and the app reads how you recover. If you are still out of breath, the next move gets lighter and the rest gets longer.",
+        "It is the same app in the browser, on Android and on the desktop. The video never leaves your device; pulse and breathing do reach Presage, who makes the reading, and the app says so before the camera turns on.",
+      ],
+    },
+    note: {
+      es: "En la web las señales son simuladas. La lectura real está en las apps de Android y de escritorio. No diagnostica nada.",
+      en: "On the web the signals are simulated. The real reading is in the Android and desktop apps. It does not diagnose anything.",
+    },
+    tryIt: {
+      href: "https://musclepaint.pages.dev/app/",
+      label: { es: "Abrir en el navegador", en: "Open in the browser" },
+    },
+    repo: "https://github.com/nadevrix/muscle-paint",
+    video: {
+      id: "_oWRQ0HHyd4",
+      seconds: 138,
+      title: "Muscle Paint: a trainer that watches you rest, not your reps",
+    },
+    poster: {
+      name: "muscle-paint",
+      alt: {
+        es: "Escultura de yeso con el pecho, el abdomen y los muslos pintados de rojo",
+        en: "Plaster sculpture with the chest, the abdomen and the thighs painted red",
+      },
+    },
+    animal: { src: "/bio/gorila.webp", w: 346, h: 700 },
+    stack: ["React Native", "Expo", "TypeScript", "Electron", "Kotlin"],
   },
   {
     id: "michi-hack",
@@ -109,6 +272,7 @@ export const products: Product[] = [
         en: "Michi Hack home page: a green cat with three eyes and five other cats peeking over the moon",
       },
     },
+    animal: { src: "/bio/guacamayos.webp", w: 700, h: 538 },
     stack: ["Gno", "React", "TypeScript", "Vite"],
   },
   {
@@ -149,6 +313,7 @@ export const products: Product[] = [
         en: "A jaguar in profile next to a line of code marked as critical",
       },
     },
+    animal: { src: "/bio/tucan.webp", w: 700, h: 354 },
     stack: ["Python", "Docker", "JavaScript", "Cloudflare Workers", "OpenMinion"],
   },
   {
@@ -185,6 +350,7 @@ export const products: Product[] = [
         en: "Frame of the video made by the app: a blue and orange travel cup over water",
       },
     },
+    animal: { src: "/bio/mariposa.webp", w: 520, h: 262 },
     stack: ["Atlassian Forge", "Rovo", "JavaScript", "Three.js"],
   },
   {
@@ -225,9 +391,13 @@ export const products: Product[] = [
         en: "Ant Scribble poster: an ant with a pencil next to a formula circled in red",
       },
     },
+    animal: { src: "/bio/rana.webp", w: 520, h: 301 },
     stack: ["React Native", "Expo", "TypeScript", "Cloudflare Workers", "Claude API"],
   },
 ];
+
+/** Los que van en grande en la portada; el resto forma el mural. */
+export const FEATURED = 3;
 
 export function getProduct(id: string) {
   return products.find((product) => product.id === id);

@@ -35,6 +35,10 @@ const cut: Text = {
   es: "Recortada del fondo.",
   en: "Cut out from its background.",
 };
+const cutLight: Text = {
+  es: "Recortada del fondo y aclarada.",
+  en: "Cut out from its background and brightened.",
+};
 const tile: Text = {
   es: "Usada como textura: recortada y repetida.",
   en: "Used as a texture: cropped and tiled.",
@@ -134,11 +138,11 @@ export const credits: Credit[] = [
   {
     subject: { es: "Jaguar", en: "Jaguar" },
     use: { es: "Tarjeta de Electrorex", en: "Electrorex card" },
-    title: "Jaguar - Panthera onca, Encontro das Aguas State Park, Brazil, October 26, 2024",
-    author: "Judy Gallagher",
-    license: "CC BY 2.0",
-    licenseUrl: BY_2,
-    source: "https://www.flickr.com/photos/52450054@N04/54116321038",
+    title: "Jaguar Ašok - Panthera onca Zoo Hodonin.jpg",
+    author: "Bohuna Mikulicová",
+    license: "CC BY-SA 3.0",
+    licenseUrl: BY_SA_3,
+    source: "https://commons.wikimedia.org/wiki/File:Jaguar_A%C5%A1ok_-_Panthera_onca_Zoo_Hodonin.jpg",
     changes: cut,
   },
   {
@@ -180,6 +184,46 @@ export const credits: Credit[] = [
     licenseUrl: CC0,
     source: "https://www.rawpixel.com/image/3339343/free-photo-image-frog-tree-public-domain",
     changes: cut,
+  },
+  {
+    subject: { es: "Panda rojo Futa, de pie", en: "Futa the red panda, standing" },
+    use: { es: "Tarjeta de Word In", en: "Word In card" },
+    title: "Futa red panda Chiba Zoological Park 2010 04.jpg",
+    author: "KQuhen",
+    license: "CC BY-SA 4.0",
+    licenseUrl: BY_SA_4,
+    source: "https://commons.wikimedia.org/wiki/File:Futa_red_panda_Chiba_Zoological_Park_2010_04.jpg",
+    changes: cut,
+  },
+  {
+    subject: { es: "Camaleón pantera", en: "Panther chameleon" },
+    use: { es: "Tarjeta de ChamelotGame", en: "ChamelotGame card" },
+    title: "Panther chameleon (Furcifer pardalis) male Nosy Be.jpg",
+    author: "Charles J. Sharp",
+    license: "CC BY-SA 4.0",
+    licenseUrl: BY_SA_4,
+    source: "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+    changes: cut,
+  },
+  {
+    subject: { es: "Oveja de nariz negra del Valais", en: "Valais Blacknose sheep" },
+    use: { es: "Tarjeta de Yarnvasion", en: "Yarnvasion card" },
+    title: "Valais Blacknose sheep 2.jpg",
+    author: "Tiia Monto",
+    license: "CC BY-SA 3.0",
+    licenseUrl: BY_SA_3,
+    source: "https://commons.wikimedia.org/wiki/File:Valais_Blacknose_sheep_2.jpg",
+    changes: cutLight,
+  },
+  {
+    subject: { es: "Gorila de espalda plateada", en: "Silverback gorilla" },
+    use: { es: "Tarjeta de Muscle Paint", en: "Muscle Paint card" },
+    title: "Silverback gorilla at Taronga Zoo, Sydney 2021.jpg",
+    author: "Pbernd0910",
+    license: "CC BY-SA 4.0",
+    licenseUrl: BY_SA_4,
+    source: "https://commons.wikimedia.org/wiki/File:Silverback_gorilla_at_Taronga_Zoo,_Sydney_2021.jpg",
+    changes: cutLight,
   },
   {
     subject: { es: "Hoja de monstera", en: "Monstera leaf" },
@@ -246,7 +290,7 @@ export const productCredits = {
 export const clipCredits = {
   href: "https://hack-box-jungle.pages.dev/credits.txt",
   text: {
-    es: "Los recortes mudos de la pasarela salen de los videos publicados de cada producto. En el de Hack Box Jungle se ven fotos de animales con licencia libre; la lista, con autores y licencias, está en los créditos de Hack Box Jungle.",
-    en: "The silent clips on the catwalk come from the published video of each product. The one for Hack Box Jungle shows freely licensed animal photos; the list, with authors and licenses, is in the Hack Box Jungle credits.",
+    es: "Los recortes mudos de la pasarela salen de los videos publicados de cada producto. En el de Hack Box Jungle se ven fotos de animales con licencia libre; la lista, con autores y licencias, está en los créditos de Hack Box Jungle. Dentro de Word In, ChamelotGame y Muscle Paint hay imágenes hechas con IA.",
+    en: "The silent clips on the catwalk come from the published video of each product. The one for Hack Box Jungle shows freely licensed animal photos; the list, with authors and licenses, is in the Hack Box Jungle credits. Word In, ChamelotGame and Muscle Paint contain images made with AI.",
   },
 };

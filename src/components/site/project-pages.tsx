@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { localize, type Locale, type Project } from "@/data/projects";
 import type { Product } from "@/data/showcase";
+import { ProductData } from "./json-ld";
 import { ProductActions, ProductVideo } from "./runway";
+import { Animal, Shelf } from "./shelf";
 import { SiteShell } from "./shell";
 
 const copy = {
@@ -17,6 +19,7 @@ const copy = {
     role: "Rol",
     network: "Red",
     links: "Enlaces",
+    others: "Otros productos",
   },
   en: {
     back: "All products",
@@ -29,6 +32,7 @@ const copy = {
     role: "Role",
     network: "Network",
     links: "Links",
+    others: "Other products",
   },
 } as const;
 
@@ -48,33 +52,47 @@ export function ProductPage({
       path={`/projects/${product.id}`}
       active="projects"
     >
+      <ProductData product={product} locale={locale} />
       <article className="contenido ficha">
         <Link className="volver" href={`/${locale}/projects`}>
           {t.back}
         </Link>
-        <h1
-          className="pase-nombre"
-          style={{ "--letras": product.name.length } as React.CSSProperties}
-        >
-          {product.name}
-        </h1>
-        <ProductVideo product={product} locale={locale} eager />
+        {/* El animal está parado sobre el tablero, al lado del nombre. */}
+        <div className="ficha-nombre">
+          <h1
+            className="pase-nombre"
+            style={{ "--letras": product.name.length } as React.CSSProperties}
+          >
+            {product.name}
+          </h1>
+          <Animal product={product} className="ficha-animal" />
+        </div>
+        <div className="b-tablero">
+          <ProductVideo product={product} locale={locale} eager />
+        </div>
 
         <div className="ficha-cuerpo">
-          <div>
+          <div className="b-hoja-papel">
             <p className="entrada">{product.line[locale]}</p>
             {product.story[locale].map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div>
+          <div className="ficha-lado">
             <ProductActions product={product} locale={locale} />
             <h2>{t.before}</h2>
             <p>{product.note[locale]}</p>
             <h2>{t.madeWith}</h2>
-            <p>{product.stack.join(", ")}</p>
+            <ul className="b-tablitas">
+              {product.stack.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
         </div>
+
+        <h2 className="ficha-otros">{t.others}</h2>
+        <Shelf locale={locale} label={t.others} current={product.id} />
       </article>
     </SiteShell>
   );
@@ -115,7 +133,7 @@ export function ProjectPage({
         ) : null}
 
         <div className="ficha-cuerpo">
-          <div>
+          <div className="b-hoja-papel">
             <p className="entrada">{localize(project.description, locale)}</p>
             <h2>{t.context}</h2>
             <p>{localize(project.caseStudy.context, locale)}</p>
@@ -133,7 +151,7 @@ export function ProjectPage({
             </ol>
           </div>
 
-          <div>
+          <div className="ficha-lado">
             <h2>{t.links}</h2>
             <ul className="pruebas">
               {project.links.map((link) => (

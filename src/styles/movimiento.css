@@ -354,7 +354,8 @@
 
   .franja-pasarela h1,
   .lisa > h1,
-  .ficha > h1 {
+  .ficha > h1,
+  .ficha-nombre > h1 {
     animation: cruza 900ms var(--asienta) 80ms backwards;
   }
 
@@ -839,7 +840,7 @@
       animation-timeline: --pase;
     }
 
-    .pase .pantalla {
+    .pase .b-tablero {
       transform-origin: 50% 80%;
       animation: pasa-pantalla linear both;
       animation-timeline: --pase;

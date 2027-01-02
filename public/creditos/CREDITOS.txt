@@ -78,10 +78,10 @@ Corteza, tablones, musgo y papel
 
 Jaguar
   Uso: Tarjeta de Electrorex
-  Título original: Jaguar - Panthera onca, Encontro das Aguas State Park, Brazil, October 26, 2024
-  Autor: Judy Gallagher
-  Licencia: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
-  Origen: https://www.flickr.com/photos/52450054@N04/54116321038
+  Título original: Jaguar Ašok - Panthera onca Zoo Hodonin.jpg
+  Autor: Bohuna Mikulicová
+  Licencia: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Jaguar_A%C5%A1ok_-_Panthera_onca_Zoo_Hodonin.jpg
   Cambios: Recortada del fondo.
 
 Guacamayos rojos
@@ -115,6 +115,38 @@ Rana de ojos rojos
   Licencia: CC0 (https://creativecommons.org/publicdomain/zero/1.0)
   Origen: https://www.rawpixel.com/image/3339343/free-photo-image-frog-tree-public-domain
   Cambios: Recortada del fondo.
+
+Panda rojo Futa, de pie
+  Uso: Tarjeta de Word In
+  Título original: Futa red panda Chiba Zoological Park 2010 04.jpg
+  Autor: KQuhen
+  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Futa_red_panda_Chiba_Zoological_Park_2010_04.jpg
+  Cambios: Recortada del fondo.
+
+Camaleón pantera
+  Uso: Tarjeta de ChamelotGame
+  Título original: Panther chameleon (Furcifer pardalis) male Nosy Be.jpg
+  Autor: Charles J. Sharp
+  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg
+  Cambios: Recortada del fondo.
+
+Oveja de nariz negra del Valais
+  Uso: Tarjeta de Yarnvasion
+  Título original: Valais Blacknose sheep 2.jpg
+  Autor: Tiia Monto
+  Licencia: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Valais_Blacknose_sheep_2.jpg
+  Cambios: Recortada del fondo y aclarada.
+
+Gorila de espalda plateada
+  Uso: Tarjeta de Muscle Paint
+  Título original: Silverback gorilla at Taronga Zoo, Sydney 2021.jpg
+  Autor: Pbernd0910
+  Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  Origen: https://commons.wikimedia.org/wiki/File:Silverback_gorilla_at_Taronga_Zoo,_Sydney_2021.jpg
+  Cambios: Recortada del fondo y aclarada.
 
 Hoja de monstera
   Uso: Sección de trabajo
@@ -161,7 +193,7 @@ Cartel de Michi Hack
   https://michi-hack.pages.dev/credits
 
 Videos de la pasarela
-  Los recortes mudos de la pasarela salen de los videos publicados de cada producto. En el de Hack Box Jungle se ven fotos de animales con licencia libre; la lista, con autores y licencias, está en los créditos de Hack Box Jungle.
+  Los recortes mudos de la pasarela salen de los videos publicados de cada producto. En el de Hack Box Jungle se ven fotos de animales con licencia libre; la lista, con autores y licencias, está en los créditos de Hack Box Jungle. Dentro de Word In, ChamelotGame y Muscle Paint hay imágenes hechas con IA.
   https://hack-box-jungle.pages.dev/credits.txt
 
 Letras: Anybody e Instrument Sans, SIL Open Font License 1.1.

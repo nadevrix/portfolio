@@ -32,6 +32,10 @@ export async function generateMetadata({
       title: `${product.name}, Rodrigo Ricaldez Martinez`,
       description: product.line[language],
       path: `/projects/${product.id}`,
+      image: {
+        url: `/og/${product.id}.jpg`,
+        alt: `${product.name}, Rodrigo Ricaldez Martinez`,
+      },
     });
   }
 

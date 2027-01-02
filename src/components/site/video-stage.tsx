@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { allowsClips } from "@/lib/clips";
 
 type VideoStageProps = {
   id: string;
@@ -15,18 +16,6 @@ type VideoStageProps = {
 };
 
 const YOUTUBE = "https://www.youtube-nocookie.com";
-
-/** Con menos movimiento, ahorro de datos o red lenta queda el cartel. */
-function allowsClips() {
-  const { connection } = navigator as Navigator & {
-    connection?: { saveData?: boolean; effectiveType?: string };
-  };
-  return (
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-    !connection?.saveData &&
-    !connection?.effectiveType?.includes("2g")
-  );
-}
 
 /**
  * Muestra el cartel. Al entrar en pantalla corre un recorte mudo del producto y

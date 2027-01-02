@@ -2,9 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import type { Locale } from "@/data/projects";
-import { getProduct, products, results, services } from "@/data/showcase";
+import {
+  FEATURED,
+  getProduct,
+  products,
+  results,
+  services,
+} from "@/data/showcase";
 import { BiomeMotion } from "./biome-motion";
-import { ProductActions, ProductVideo } from "./runway";
+import { PersonData } from "./json-ld";
+import { PreviewCard } from "./preview-card";
+import { ProductActions, ProductPoster, ProductVideo } from "./runway";
+import { Animal } from "./shelf";
 import { channels, SiteShell } from "./shell";
 
 /**
@@ -33,7 +42,7 @@ const copy = {
     fullProof: "Ver la prueba completa",
     workTitle: "Lo que he construido",
     workIntro:
-      "Cinco productos terminados. Cada uno con su video y un link para probarlo.",
+      "Nueve productos que ya funcionan, cada uno con su video y su código. Siete se abren desde el navegador.",
     builtWith: "Hecho con",
     more: "Conocer más",
     allProjects: "Ver todos los proyectos",
@@ -87,7 +96,7 @@ const copy = {
     fullProof: "See the full proof",
     workTitle: "What I have built",
     workIntro:
-      "Five finished products. Each with its video and a link to try it.",
+      "Nine products that already work, each with its video and its code. Seven of them open in the browser.",
     builtWith: "Built with",
     more: "Learn more",
     allProjects: "See all projects",
@@ -122,15 +131,6 @@ const copy = {
     bear: "The bear swims down to snoop every time someone writes.",
   },
 } as const;
-
-/** Un animal por producto: la misma calcomanía lo acompaña en su tarjeta. */
-const stickers: Record<string, { src: string; w: number; h: number }> = {
-  electrorex: { src: "/bio/jaguar.webp", w: 760, h: 666 },
-  "michi-hack": { src: "/bio/guacamayos.webp", w: 700, h: 538 },
-  "hack-box-jungle": { src: "/bio/tucan.webp", w: 700, h: 354 },
-  "backlog-pictures": { src: "/bio/mariposa.webp", w: 520, h: 262 },
-  "ant-scribble": { src: "/bio/rana.webp", w: 520, h: 301 },
-};
 
 function Sticker({
   src,
@@ -284,36 +284,53 @@ function Work({ locale }: { locale: Locale }) {
       </header>
 
       <div className="b-productos">
-        {products.map((product) => {
-          const sticker = stickers[product.id];
-          return (
-            <article className="b-producto" id={product.id} key={product.id} data-llega>
-              <div className="b-tablero">
-                <ProductVideo product={product} locale={locale} />
-              </div>
-              <div className="b-hoja-papel">
-                {sticker ? (
-                  <Sticker className="b-calco" {...sticker} />
-                ) : null}
-                <h3>{product.name}</h3>
-                <p>{product.line[locale]}</p>
-                <ul className="b-tablitas" aria-label={t.builtWith}>
-                  {product.stack.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <ProductActions product={product} locale={locale} />
-                <Link
-                  className="b-enlace b-enlace-tinta"
-                  href={`/${locale}/projects/${product.id}`}
-                >
-                  {t.more}
-                  <span className="solo-lector">: {product.name}</span>
+        {products.slice(0, FEATURED).map((product) => (
+          <article className="b-producto" id={product.id} key={product.id} data-llega>
+            <div className="b-tablero">
+              <ProductVideo product={product} locale={locale} />
+            </div>
+            <div className="b-hoja-papel">
+              <Animal product={product} className="b-calco" />
+              <h3>{product.name}</h3>
+              <p>{product.line[locale]}</p>
+              <ul className="b-tablitas" aria-label={t.builtWith}>
+                {product.stack.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <ProductActions product={product} locale={locale} />
+              <Link
+                className="b-enlace b-enlace-tinta"
+                href={`/${locale}/projects/${product.id}`}
+              >
+                {t.more}
+                <span className="solo-lector">: {product.name}</span>
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="b-mural">
+        {products.slice(FEATURED).map((product) => (
+          <PreviewCard
+            className="b-cuadro"
+            clip={`/productos/${product.poster.name}.mp4`}
+            id={product.id}
+            key={product.id}
+            poster={<ProductPoster product={product} locale={locale} />}
+            animal={<Animal product={product} className="b-calco" />}
+          >
+            <div className="b-hoja-papel">
+              <h3>
+                <Link href={`/${locale}/projects/${product.id}`}>
+                  {product.name}
                 </Link>
-              </div>
-            </article>
-          );
-        })}
+              </h3>
+              <p>{product.line[locale]}</p>
+            </div>
+          </PreviewCard>
+        ))}
       </div>
 
       <p className="b-cierre">
@@ -481,6 +498,7 @@ export function Home({
 }) {
   return (
     <SiteShell locale={locale} path="">
+      <PersonData locale={locale} />
       <BiomeMotion />
       <Cover locale={locale} />
       <Results locale={locale} />
