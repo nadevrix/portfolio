@@ -6,6 +6,11 @@
 // lets Pages serve them directly as static files.
 const PUBLIC_HOST = "nadevrix.pages.dev";
 
+// Proves to Google Search Console that the site is ours. Answered here because
+// static hosting would redirect it to an address without ".html". Keep it: if it
+// goes away, the site loses its verification.
+const GOOGLE_FILE = "google4b62fe43ca844735.html";
+
 // Only paths the site can answer go through. Scanners asking for /.env,
 // /wp-admin and the like get a plain 404 without waking the Next.js server.
 const KNOWN_PATH = new RegExp(
@@ -35,6 +40,12 @@ export default {
       url.protocol = "https:";
       url.port = "";
       return Response.redirect(url.toString(), 301);
+    }
+
+    if (url.pathname === `/${GOOGLE_FILE}`) {
+      return new Response(`google-site-verification: ${GOOGLE_FILE}`, {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
     }
 
     // The home address picks the language: Spanish for browsers that prefer it,
